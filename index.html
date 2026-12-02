@@ -237,7 +237,7 @@
             <h2 id="showcase-heading" data-copy="secShowcase">我的作品</h2>
           </div>
           <div class="gallery-controls">
-            <span class="gallery-hint" data-copy="galleryHint">视频进教程 · 图片看提示词</span>
+            <span class="gallery-hint" data-copy="galleryHint">点击看原片与提示词</span>
             <button type="button" class="gal-btn" id="gallery-prev" aria-label="向左滚动">←</button>
             <button type="button" class="gal-btn" id="gallery-next" aria-label="向右滚动">→</button>
           </div>
@@ -375,27 +375,29 @@
     </main>
   </div>
 
-  <!-- Image Prompt Inspection Dialog -->
+  <!-- Unified Work Viewer Dialog (Full Video Player OR Full Image + Prompt) -->
   <dialog class="prompt-dialog" id="prompt-dialog" aria-labelledby="prompt-title">
     <div class="prompt-head">
       <div>
         <span class="prompt-model" id="prompt-model">MODEL</span>
-        <h2 id="prompt-title">作品提示词</h2>
+        <h2 id="prompt-title">作品详情</h2>
       </div>
       <button type="button" class="video-close" id="prompt-close" aria-label="Close">×</button>
     </div>
-    <div class="prompt-stage">
-      <img id="prompt-img" src="assets/h3-model-study.webp" alt="">
+    <div class="prompt-stage" id="prompt-stage">
+      <img id="prompt-img" src="assets/works/h3-rooftop.webp" alt="">
     </div>
     <div class="prompt-body">
-      <div class="prompt-bar">
-        <span class="prompt-label">PROMPT</span>
-        <button type="button" class="copy-prompt-btn" id="copy-prompt-btn" data-copy="copyPrompt">复制提示词</button>
+      <div class="prompt-section" id="prompt-section">
+        <div class="prompt-bar">
+          <span class="prompt-label">PROMPT</span>
+          <button type="button" class="copy-prompt-btn" id="copy-prompt-btn" data-copy="copyPrompt">复制提示词</button>
+        </div>
+        <pre class="prompt-code" id="prompt-text"></pre>
       </div>
-      <pre class="prompt-code" id="prompt-text"></pre>
       <div class="prompt-foot">
         <span id="prompt-note"></span>
-        <a id="prompt-tutorial-link" href="#" target="_blank" rel="noopener noreferrer" hidden data-copy="promptSeeTutorial">看对应教程 ↗</a>
+        <a class="tutorial-tag-btn" id="prompt-tutorial-link" href="#" target="_blank" rel="noopener noreferrer" hidden data-copy="promptSeeTutorial">去看看对应教程 ↗</a>
       </div>
     </div>
   </dialog>

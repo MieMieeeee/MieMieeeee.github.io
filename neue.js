@@ -25,18 +25,19 @@ const SHOWCASE_ITEMS = [
     type: "video",
     previewVideo: "assets/feature.mp4",
     image: "assets/hero-frame.webp",
+    model: "MiniMax H3 · Multi-Shot",
     pos: "50% 50%",
     zh: {
       title: "咖啡馆双猫 · 多镜头短片",
       sub: "MiniMax H3",
-      url: "minimax-h3.html",
-      external: false,
+      note: "本地 ComfyUI 多镜头循环工作流实测片段",
+      tutorialUrl: "minimax-h3.html",
     },
     en: {
       title: "Two Cats in a Café · Multi-Shot",
       sub: "MiniMax H3",
-      url: "minimax-h3.html",
-      external: false,
+      note: "Local ComfyUI multi-shot context-loop clip",
+      tutorialUrl: "minimax-h3.html",
     },
   },
   {
@@ -63,18 +64,19 @@ const SHOWCASE_ITEMS = [
     type: "video",
     previewVideo: "assets/works/h3-speed-pika.mp4",
     image: "assets/works/h3-speed-pika.webp",
+    model: "MiniMax H3 · Pika 6-Step",
     pos: "50% 42%",
     zh: {
       title: "教室动画 · Pika 6 步加速",
       sub: "MiniMax H3 加速实测",
-      url: "https://www.bilibili.com/video/BV1AsxD6JEJJ",
-      external: true,
+      note: "Pika 6 步加速 LoRA 实测效果片段",
+      tutorialUrl: "https://www.bilibili.com/video/BV1AsxD6JEJJ",
     },
     en: {
       title: "Classroom Anime · Pika 6-Step",
       sub: "MiniMax H3 Speed-Up",
-      url: "https://www.youtube.com/watch?v=NgwWu4gIXeo",
-      external: true,
+      note: "Sample output from Pika 6-step LoRA speed-up benchmark",
+      tutorialUrl: "https://www.youtube.com/watch?v=NgwWu4gIXeo",
     },
   },
   {
@@ -101,18 +103,19 @@ const SHOWCASE_ITEMS = [
     type: "video",
     previewVideo: "assets/works/relayvsr-2x.mp4",
     image: "assets/works/relayvsr-2x.webp",
+    model: "RelayVSR · 2× Upscale",
     pos: "50% 22%",
     zh: {
       title: "RelayVSR 视频 2× 超清放大",
       sub: "视频放大横评实测",
-      url: "https://www.bilibili.com/video/BV1sDWu6YEY3",
-      external: true,
+      note: "RelayVSR 2 倍超清视频放大实测片段",
+      tutorialUrl: "https://www.bilibili.com/video/BV1sDWu6YEY3",
     },
     en: {
       title: "RelayVSR 2× Video Upscaling",
       sub: "Upscaling Showdown",
-      url: "https://www.youtube.com/watch?v=jglJJOo88kc",
-      external: true,
+      note: "Sample output from the RelayVSR 2× video upscaling test",
+      tutorialUrl: "https://www.youtube.com/watch?v=jglJJOo88kc",
     },
   },
   {
@@ -288,7 +291,7 @@ const english = {
   heroSecondaryCta: "Downloads & guides",
   pillBilibili: "Bilibili",
   secShowcase: "My Works",
-  galleryHint: "Videos → Tutorials · Images → Prompts",
+  galleryHint: "Click to watch clips & view prompts",
   secTutorials: "My Tutorials",
   moreTutorials: "Browse all videos on YouTube ↗",
   secResources: "My Resources",
@@ -313,7 +316,7 @@ const english = {
   heroPoem: "Before the dream of spring grass fades, autumn whispers in the leaves by the steps.",
   resetBits: "Reset stickers",
   copyPrompt: "Copy prompt",
-  promptSeeTutorial: "Watch tutorial ↗",
+  promptSeeTutorial: "Watch full tutorial ↗",
 };
 
 const motionReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -877,11 +880,12 @@ function startPersonalNotes() {
 }
 
 /* ============================================================================
-   MY WORKS: SEAMLESS AUTO-SCROLL + DRAG + TRACKPAD + ARROWS + PROMPT LIGHTBOX
+   MY WORKS: SEAMLESS AUTO-SCROLL + DRAG + ARROWS + UNIFIED VIDEO/IMAGE LIGHTBOX
    ============================================================================ */
 const galleryTrack = document.getElementById("gallery-track");
 const promptDialog = document.getElementById("prompt-dialog");
-const promptImg = document.getElementById("prompt-img");
+const promptStage = document.getElementById("prompt-stage");
+const promptSection = document.getElementById("prompt-section");
 const promptModel = document.getElementById("prompt-model");
 const promptTitle = document.getElementById("prompt-title");
 const promptText = document.getElementById("prompt-text");
@@ -902,16 +906,36 @@ function pauseGalleryBriefly(ms = 1800) {
   galleryPauseUntil = Math.max(galleryPauseUntil, performance.now() + ms);
 }
 
-function openPromptModal(item) {
-  if (!promptDialog) return;
+function openWorkModal(item) {
+  if (!promptDialog || !promptStage) return;
   const info = item[language];
+  const isVideo = item.type === "video";
   SoundFX.tick();
-  currentPromptString = info.prompt || "";
-  if (promptImg) { promptImg.src = item.image; promptImg.alt = info.title; }
-  if (promptModel) promptModel.textContent = item.model || "AI IMAGE";
+
+  if (isVideo && item.previewVideo) {
+    const vid = document.createElement("video");
+    vid.src = item.previewVideo;
+    vid.poster = item.image;
+    vid.controls = true;
+    vid.autoplay = true;
+    vid.loop = true;
+    vid.playsInline = true;
+    promptStage.replaceChildren(vid);
+  } else {
+    const img = document.createElement("img");
+    img.src = item.image;
+    img.alt = info.title;
+    promptStage.replaceChildren(img);
+  }
+
+  if (promptModel) promptModel.textContent = item.model || (isVideo ? "AI VIDEO" : "AI IMAGE");
   if (promptTitle) promptTitle.textContent = info.title;
+
+  currentPromptString = info.prompt || "";
+  if (promptSection) promptSection.hidden = !currentPromptString;
   if (promptText) promptText.textContent = currentPromptString;
   if (promptNote) promptNote.textContent = info.note || "";
+
   if (promptTutorialLink) {
     if (info.tutorialUrl) {
       promptTutorialLink.href = info.tutorialUrl;
@@ -936,6 +960,11 @@ function openPromptModal(item) {
 
 document.getElementById("prompt-close")?.addEventListener("click", () => promptDialog?.close());
 promptDialog?.addEventListener("click", e => { if (e.target === promptDialog) promptDialog.close(); });
+promptDialog?.addEventListener("close", () => {
+  // Stop video playback cleanly when closing
+  const vid = promptStage?.querySelector("video");
+  if (vid) { vid.pause(); vid.removeAttribute("src"); vid.load(); }
+});
 
 copyPromptBtn?.addEventListener("click", async () => {
   if (!currentPromptString) return;
@@ -961,18 +990,9 @@ copyPromptBtn?.addEventListener("click", async () => {
 function buildWorkCard(item, isClone) {
   const info = item[language];
   const isVideo = item.type === "video";
-  const card = document.createElement(isVideo ? "a" : "button");
+  const card = document.createElement("button");
+  card.type = "button";
   card.className = `work-card ${isVideo ? "work-video" : "work-image"}`;
-
-  if (isVideo) {
-    card.href = info.url;
-    if (info.external) {
-      card.target = "_blank";
-      card.rel = "noopener noreferrer";
-    }
-  } else {
-    card.type = "button";
-  }
 
   if (isClone) {
     card.setAttribute("aria-hidden", "true");
@@ -982,9 +1002,6 @@ function buildWorkCard(item, isClone) {
   const badgeText = isVideo
     ? (language === "en" ? "▶ VIDEO" : "▶ 视频")
     : (language === "en" ? "✦ PROMPT" : "✦ 提示词");
-  const actionText = isVideo
-    ? (language === "en" ? "Tutorial ↗" : "进教程 ↗")
-    : (language === "en" ? "View prompt" : "看提示词");
 
   const objPos = item.pos ? ` style="object-position:${item.pos}"` : "";
   const mediaMarkup = item.previewVideo
@@ -1000,7 +1017,6 @@ function buildWorkCard(item, isClone) {
       <span class="work-title">${info.title}</span>
       <div class="work-sub">
         <span>${info.sub}</span>
-        <span class="work-action">${actionText}</span>
       </div>
     </div>
   `;
@@ -1015,11 +1031,7 @@ function buildWorkCard(item, isClone) {
 
   card.addEventListener("click", e => {
     if (galleryDragged) { e.preventDefault(); return; }
-    if (!isVideo) {
-      openPromptModal(item);
-    } else {
-      SoundFX.tick();
-    }
+    openWorkModal(item);
   });
 
   return card;
