@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="neue.css">
+  <script>document.documentElement.classList.add("js-rise");setTimeout(function(){document.documentElement.classList.add("ready")},1800);</script>
   <script src="neue.js" defer></script>
 </head>
 <body>
@@ -151,12 +152,12 @@
         <h1 id="hero-headline" class="hero-name rise" style="--d: 150ms" data-copy="displayName">黎黎原上咩</h1>
 
         <p class="hero-sub rise" style="--d: 220ms">
-          <span data-copy="heroSubPrefix">B 站 / YouTube 的 </span><span class="accent" data-copy="heroSubAccent">AI 视觉创作者</span><span data-copy="heroSubSuffix">，分享用开源模型做 AI 图片与视频的保姆级教程、一键整合包和自研工具。</span>
+          <span data-copy="heroSubPrefix">嗨，你好呀~~ 想用 AI 做图、做视频的话，咱们可以一起从第一张图玩起。这里有我录的教程、制作的 </span><span class="accent">ComfyUI</span><span data-copy="heroSubSuffix"> 整合包，还有一些折腾着折腾着就做出来的小工具。随便逛逛，说不定正好有你用得上的呢~</span>
         </p>
 
         <!-- Inline Animated Excalidraw Lamb Writing "mie" & Booping the Cobalt Dot -->
         <div class="sig-center rise" style="--d: 280ms">
-          <div class="sheep-sig-canvas" id="sheep-sig-canvas" role="button" tabindex="0" aria-label="重播小羊签名或轻拍小羊">
+          <div class="sheep-sig-canvas" id="sheep-sig-canvas" role="button" tabindex="0" aria-label="重播小羊签名或轻拍小羊" data-label="labelSheep">
             <span class="sheep-baa" id="sheep-baa" aria-hidden="true">咩~ ✦</span>
             <svg class="sheep-sig-svg" viewBox="0 0 264 78" aria-hidden="true">
               <defs>
@@ -196,14 +197,18 @@
           </div>
         </div>
 
-        <!-- Dual Primary Entry Pill -->
+        <!-- 3-Way Primary Entry Pill -->
         <div class="action-pill rise" style="--d: 340ms">
           <a class="pill-cta" href="#tutorials">
             <span data-copy="heroPrimaryCta">看我的教程</span>
             <span aria-hidden="true">↓</span>
           </a>
           <a class="pill-secondary" href="#resources">
-            <span data-copy="heroSecondaryCta">下载与资料</span>
+            <span data-copy="heroSecondaryCta">资源下载</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a class="pill-secondary" href="#open-source">
+            <span data-copy="heroThirdCta">我的开源工具</span>
             <span aria-hidden="true">↓</span>
           </a>
         </div>
@@ -224,12 +229,12 @@
         </div>
 
         <!-- Depth-of-Field Rolling Personal Notes (Active Center Sharp, Prev/Next Gently Blurred) -->
-        <div class="notes-drum rise" id="notes-drum" style="--d: 440ms" role="button" tabindex="0" aria-label="近期随记，点击切下一条">
+        <div class="notes-drum rise" id="notes-drum" style="--d: 440ms" role="button" tabindex="0" aria-label="近期随记，点击切下一条" data-label="labelNotes">
           <div class="notes-track" id="notes-track"></div>
         </div>
       </section>
 
-      <!-- Section 01: Horizontal Works Showcase (Auto-Scroll + Drag + Arrows; Videos -> Tutorials, Images -> Prompts) -->
+      <!-- Section 01: Horizontal Works Showcase (Auto-Scroll + Drag + Arrows; Videos & Images open Viewer) -->
       <section class="paper-section rise" style="--d: 490ms" id="showcase" aria-labelledby="showcase-heading">
         <div class="sec-head">
           <div class="sec-title-group">
@@ -238,24 +243,24 @@
           </div>
           <div class="gallery-controls">
             <span class="gallery-hint" data-copy="galleryHint">点击看原片与提示词</span>
-            <button type="button" class="gal-btn" id="gallery-prev" aria-label="向左滚动">←</button>
-            <button type="button" class="gal-btn" id="gallery-next" aria-label="向右滚动">→</button>
+            <button type="button" class="gal-btn" id="gallery-prev" aria-label="向左滚动" data-label="labelPrev">←</button>
+            <button type="button" class="gal-btn" id="gallery-next" aria-label="向右滚动" data-label="labelNext">→</button>
           </div>
         </div>
 
         <div class="gallery-viewport">
-          <div class="gallery-track" id="gallery-track" tabindex="0" aria-label="横向作品展示栏"></div>
+          <div class="gallery-track" id="gallery-track" tabindex="0" aria-label="横向作品展示栏" data-label="labelGallery"></div>
         </div>
       </section>
 
-      <!-- Section 02: My Tutorials (Chronological Newest -> Oldest, ZH = Bilibili Only, EN = YouTube Only) -->
+      <!-- Section 02: My Tutorials (ZH = Bilibili Only, EN = YouTube Only) -->
       <section class="paper-section rise" style="--d: 540ms" id="tutorials" aria-labelledby="tutorials-heading">
         <div class="sec-head">
           <div class="sec-title-group">
             <span class="sec-num">02</span>
             <h2 id="tutorials-heading" data-copy="secTutorials">我的教程</h2>
           </div>
-          <div class="cat-filters" id="tutorial-filters" role="group" aria-label="教程分类"></div>
+          <div class="cat-filters" id="tutorial-filters" role="group" aria-label="教程分类" data-label="labelFilters"></div>
         </div>
 
         <div class="video-rows" id="tutorial-list"></div>
@@ -382,7 +387,7 @@
         <span class="prompt-model" id="prompt-model">MODEL</span>
         <h2 id="prompt-title">作品详情</h2>
       </div>
-      <button type="button" class="video-close" id="prompt-close" aria-label="Close">×</button>
+      <button type="button" class="video-close" id="prompt-close" aria-label="关闭" data-label="labelClose">×</button>
     </div>
     <div class="prompt-stage" id="prompt-stage">
       <img id="prompt-img" src="assets/works/h3-rooftop.webp" alt="">

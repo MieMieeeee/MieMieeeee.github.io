@@ -939,20 +939,69 @@ dialog?.querySelector(".video-close")?.addEventListener("click", () => dialog.cl
 dialog?.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
 dialog?.addEventListener("close", () => embedSlot.replaceChildren());
 
+async function tryCopyText(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {}
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    ta.style.pointerEvents = "none";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return Boolean(ok);
+  } catch {
+    return false;
+  }
+}
+
 for (const chip of document.querySelectorAll(".pwd-chip")) {
-  chip.addEventListener("click", e => {
+  let resetTimer = 0;
+  chip.addEventListener("click", async e => {
     e.preventDefault();
     e.stopPropagation();
     const code = chip.dataset.code || chip.textContent.trim();
-    if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
-    SoundFX.sparkle();
-    const prev = chip.textContent;
-    chip.classList.add("copied");
-    chip.textContent = language === "en" ? "Copied" : "已复制";
-    setTimeout(() => {
+    chip.textContent = code; // Always keep the actual code intact and selectable
+
+    let statusEl = chip.parentElement?.querySelector(".pwd-status");
+    if (!statusEl && chip.parentElement) {
+      statusEl = document.createElement("span");
+      statusEl.className = "pwd-status";
+      statusEl.setAttribute("role", "status");
+      statusEl.setAttribute("aria-live", "polite");
+      chip.insertAdjacentElement("afterend", statusEl);
+    }
+
+    const copied = await tryCopyText(code);
+    clearTimeout(resetTimer);
+
+    if (copied) {
+      SoundFX.sparkle();
+      chip.classList.add("copied");
+      if (statusEl) {
+        statusEl.classList.remove("failed");
+        statusEl.textContent = language === "en" ? "Copied ✓" : "已复制 ✓";
+      }
+    } else {
       chip.classList.remove("copied");
-      chip.textContent = prev;
-    }, 1200);
+      if (statusEl) {
+        statusEl.classList.add("failed");
+        statusEl.textContent = language === "en" ? "Select to copy" : "请手动复制";
+      }
+    }
+
+    resetTimer = setTimeout(() => {
+      chip.classList.remove("copied");
+      if (statusEl) statusEl.textContent = "";
+    }, 1800);
   });
 }
 

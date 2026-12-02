@@ -286,11 +286,11 @@ const english = {
   docTitle: "SweetValberry · AI Video & Image Tutorials, ComfyUI Tools",
   eyebrow: "AI CREATION · TUTORIALS · OPEN SOURCE",
   displayName: "SweetValberry",
-  heroSubPrefix: "AI video & image creator on YouTube & Bilibili — sharing ",
-  heroSubAccent: "ComfyUI",
-  heroSubSuffix: " tutorials, one-click local bundles, and open-source tools.",
-  heroPrimaryCta: "Watch my tutorials",
-  heroSecondaryCta: "Downloads & guides",
+  heroSubPrefix: "Hi there~ Want to make AI images and videos? Let's start from your very first frame together. Here you'll find my video tutorials, prepacked ",
+  heroSubSuffix: " bundles, and little tools I built along the way. Look around — you might just find something handy~",
+  heroPrimaryCta: "Watch tutorials",
+  heroSecondaryCta: "Resources",
+  heroThirdCta: "Open-source tools",
   pillBilibili: "Bilibili",
   secShowcase: "My Works",
   galleryHint: "Click to watch clips & view prompts",
@@ -319,6 +319,13 @@ const english = {
   resetBits: "Reset stickers",
   copyPrompt: "Copy prompt",
   promptSeeTutorial: "Watch full tutorial ↗",
+  labelSheep: "Replay lamb signature or pet the lamb",
+  labelNotes: "Personal notes, click for next",
+  labelPrev: "Scroll left",
+  labelNext: "Scroll right",
+  labelGallery: "Horizontal works gallery",
+  labelFilters: "Tutorial categories",
+  labelClose: "Close",
 };
 
 const motionReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -562,7 +569,7 @@ if (sheetCanvas) {
   }
 }
 
-setTimeout(() => document.body.classList.add("ready"), motionReduced.matches ? 0 : 480);
+setTimeout(() => document.documentElement.classList.add("ready"), motionReduced.matches ? 0 : 480);
 
 /* ============================================================================
    DRAGGABLE & THROWABLE COLLAGE CUTOUTS (Always visible beneath foreground text,
@@ -970,22 +977,39 @@ promptDialog?.addEventListener("close", () => {
   if (vid) { vid.pause(); vid.removeAttribute("src"); vid.load(); }
 });
 
+let copyPromptTimer = 0;
 copyPromptBtn?.addEventListener("click", async () => {
   if (!currentPromptString) return;
-  try {
-    await navigator.clipboard.writeText(currentPromptString);
-  } catch {
-    const ta = document.createElement("textarea");
-    ta.value = currentPromptString;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    ta.remove();
+  let copied = false;
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    try {
+      await navigator.clipboard.writeText(currentPromptString);
+      copied = true;
+    } catch {}
   }
-  SoundFX.sparkle();
-  copyPromptBtn.classList.add("copied");
-  copyPromptBtn.textContent = language === "en" ? "Copied ✓" : "已复制 ✓";
-  setTimeout(() => {
+  if (!copied) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = currentPromptString;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      copied = Boolean(document.execCommand("copy"));
+      ta.remove();
+    } catch {}
+  }
+  clearTimeout(copyPromptTimer);
+  if (copied) {
+    SoundFX.sparkle();
+    copyPromptBtn.classList.add("copied");
+    copyPromptBtn.textContent = language === "en" ? "Copied ✓" : "已复制 ✓";
+  } else {
+    copyPromptBtn.classList.remove("copied");
+    copyPromptBtn.textContent = language === "en" ? "Copy failed" : "复制失败";
+  }
+  copyPromptTimer = setTimeout(() => {
     copyPromptBtn.classList.remove("copied");
     copyPromptBtn.textContent = language === "en" ? "Copy prompt" : "复制提示词";
   }, 1600);
@@ -1005,7 +1029,7 @@ function buildWorkCard(item, isClone) {
 
   const badgeText = isVideo
     ? (language === "en" ? "▶ VIDEO" : "▶ 视频")
-    : (language === "en" ? "✦ PROMPT" : "✦ 提示词");
+    : (language === "en" ? "✦ IMAGE" : "✦ 图片");
 
   const objPos = item.pos ? ` style="object-position:${item.pos}"` : "";
   const previewSrc = info.video || item.previewVideo;
@@ -1143,7 +1167,11 @@ if (galleryTrack) {
    BILINGUAL TUTORIAL LIST (Curated Short Titles, Stable Keyboard Focus)
    ============================================================================ */
 const copyTargets = [...document.querySelectorAll("[data-copy]")];
-const chinese = Object.fromEntries(copyTargets.map(el => [el.dataset.copy, el.textContent]));
+const labelTargets = [...document.querySelectorAll("[data-label]")];
+const chinese = {
+  ...Object.fromEntries(copyTargets.map(el => [el.dataset.copy, el.textContent])),
+  ...Object.fromEntries(labelTargets.map(el => [el.dataset.label, el.getAttribute("aria-label") || ""])),
+};
 const langButtons = [...document.querySelectorAll("[data-lang]")];
 const filterRoot = document.getElementById("tutorial-filters");
 const tutorialListRoot = document.getElementById("tutorial-list");
@@ -1206,6 +1234,9 @@ function setLanguage(next) {
   document.documentElement.lang = next === "en" ? "en" : "zh-CN";
   for (const el of copyTargets) {
     if (dict[el.dataset.copy] !== undefined) el.textContent = dict[el.dataset.copy];
+  }
+  for (const el of labelTargets) {
+    if (dict[el.dataset.label] !== undefined) el.setAttribute("aria-label", dict[el.dataset.label]);
   }
   for (const btn of langButtons) btn.setAttribute("aria-pressed", String(btn.dataset.lang === next));
   if (moreTutorialsLink) {

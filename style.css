@@ -987,8 +987,18 @@ section[id], .dl-row[id] { scroll-margin-top: 72px; }
   font-family: var(--mono);
   font-size: 11px;
   cursor: pointer;
+  user-select: all;
+  transition: background 160ms ease, color 160ms ease;
 }
 .pwd-chip.copied { background: var(--accent); color: #fff; }
+.pwd-status {
+  margin-left: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1d8f5f;
+  white-space: nowrap;
+}
+.pwd-status.failed { color: #b54708; }
 
 .prompt-cols {
   display: grid;
