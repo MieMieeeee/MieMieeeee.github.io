@@ -32,14 +32,14 @@ const SHOWCASE_ITEMS = [
       sub: "MiniMax H3",
       video: "assets/works/h3-cats-zh.mp4",
       note: "本地 ComfyUI 多镜头循环工作流成片（中文配音）",
-      tutorialUrl: "minimax-h3.html",
+      tutorialUrl: "https://www.bilibili.com/video/BV1YKhb6SEqt/",
     },
     en: {
       title: "Office Cats · Multi-Shot Short",
       sub: "MiniMax H3",
       video: "assets/works/h3-cats-en.mp4",
       note: "Local ComfyUI multi-shot context-loop clip (English audio)",
-      tutorialUrl: "minimax-h3.html",
+      tutorialUrl: "https://www.youtube.com/watch?v=jBM7JPZhyqQ",
     },
   },
   {
@@ -277,8 +277,8 @@ const TUTORIALS_EN = [
     title: "MiniMax H3: From One Line to a Full Video",
     desc: "Turn a single premise into a multi-shot short with local ComfyUI loops.",
     tag: "WORKFLOW",
-    url: "minimax-h3.html",
-    external: false,
+    url: "https://www.youtube.com/watch?v=jBM7JPZhyqQ",
+    external: true,
   },
 ];
 
