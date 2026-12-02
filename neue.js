@@ -23,20 +23,22 @@ const PERSONAL_NOTES = {
 const SHOWCASE_ITEMS = [
   {
     type: "video",
-    previewVideo: "assets/feature.mp4",
-    image: "assets/hero-frame.webp",
+    previewVideo: "assets/works/h3-cats-zh.mp4",
+    image: "assets/works/h3-cats.webp",
     model: "MiniMax H3 · Multi-Shot",
-    pos: "50% 50%",
+    pos: "50% 45%",
     zh: {
-      title: "咖啡馆双猫 · 多镜头短片",
+      title: "职场双猫 · 多镜头有声短片",
       sub: "MiniMax H3",
-      note: "本地 ComfyUI 多镜头循环工作流实测片段",
+      video: "assets/works/h3-cats-zh.mp4",
+      note: "本地 ComfyUI 多镜头循环工作流成片（中文配音）",
       tutorialUrl: "minimax-h3.html",
     },
     en: {
-      title: "Two Cats in a Café · Multi-Shot",
+      title: "Office Cats · Multi-Shot Short",
       sub: "MiniMax H3",
-      note: "Local ComfyUI multi-shot context-loop clip",
+      video: "assets/works/h3-cats-en.mp4",
+      note: "Local ComfyUI multi-shot context-loop clip (English audio)",
       tutorialUrl: "minimax-h3.html",
     },
   },
@@ -912,13 +914,15 @@ function openWorkModal(item) {
   const isVideo = item.type === "video";
   SoundFX.tick();
 
-  if (isVideo && item.previewVideo) {
+  const videoSrc = info.video || item.previewVideo;
+  if (isVideo && videoSrc) {
     const vid = document.createElement("video");
-    vid.src = item.previewVideo;
+    vid.src = videoSrc;
     vid.poster = item.image;
     vid.controls = true;
     vid.autoplay = true;
     vid.loop = true;
+    vid.muted = false;
     vid.playsInline = true;
     promptStage.replaceChildren(vid);
   } else {
@@ -1004,8 +1008,9 @@ function buildWorkCard(item, isClone) {
     : (language === "en" ? "✦ PROMPT" : "✦ 提示词");
 
   const objPos = item.pos ? ` style="object-position:${item.pos}"` : "";
-  const mediaMarkup = item.previewVideo
-    ? `<video src="${item.previewVideo}" poster="${item.image}"${objPos} muted loop playsinline preload="metadata"></video>`
+  const previewSrc = info.video || item.previewVideo;
+  const mediaMarkup = previewSrc
+    ? `<video src="${previewSrc}" poster="${item.image}"${objPos} muted loop playsinline preload="metadata"></video>`
     : `<img src="${item.image}" alt="${info.title}"${objPos} loading="lazy" draggable="false">`;
 
   card.innerHTML = `
