@@ -131,15 +131,10 @@
           <circle cx="18.5" cy="15.2" r="1" fill="currentColor" stroke="none"/>
           <path d="M15 17.8 L16 18.7 L17 17.8" stroke-width="1.4"/>
         </svg>
-        <span>SweetValberry<sup>™</sup></span>
+        <span>SweetValberry</span>
       </a>
 
       <div class="bar-right">
-        <span class="live-pill">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span class="live-text" data-copy="liveStatus">持续更新中</span>
-        </span>
-
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" data-lang="zh" aria-pressed="true">中</button>
           <span aria-hidden="true">/</span>
@@ -228,9 +223,9 @@
           </a>
         </div>
 
-        <!-- Borderless Tag-Free Rolling Personal Notes (Supports Short Lines & Paragraphs) -->
-        <div class="ticker-wrap rise" style="--d: 440ms" aria-label="近期随记">
-          <div class="ticker-track" id="ticker-track"></div>
+        <!-- Single-Note Borderless Personal Thought (One Complete Thought at a Time) -->
+        <div class="note-stage rise" style="--d: 440ms" aria-label="近期随记" aria-live="polite">
+          <p class="note-line" id="note-line" role="button" tabindex="0" title="点击切下一条"></p>
         </div>
       </section>
 
@@ -373,7 +368,7 @@
         <p class="poem-line" data-copy="heroPoem">未觉池塘春草梦，阶前梧叶已秋声。</p>
         <div class="foot-meta">
           <button type="button" class="sound-pill" id="reset-bits" data-copy="resetBits">归位贴纸</button>
-          <button type="button" class="sound-pill" id="sound-toggle" aria-pressed="false">SOUND: OFF</button>
+          <button type="button" class="sound-pill" id="sound-toggle" aria-pressed="false">音效：关</button>
           <span>© 2026 SweetValberry · 黎黎原上咩</span>
         </div>
       </footer>

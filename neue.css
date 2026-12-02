@@ -97,6 +97,13 @@ section[id] { scroll-margin-top: 48px; }
   z-index: 25;
   pointer-events: none;
   overflow: hidden;
+  transition: opacity 320ms var(--ease);
+}
+.collage-layer.scrolled-away {
+  opacity: 0;
+}
+.collage-layer.scrolled-away .collage-bit {
+  pointer-events: none;
 }
 
 .collage-bit {
@@ -502,27 +509,35 @@ body.ready .rise {
 }
 .social-strip .dot-sep { color: var(--faint); }
 
-/* Borderless Tag-Free Rolling Personal Notes (Neue-style soft vertical fade, supports multi-line thoughts) */
-.ticker-wrap {
-  margin-top: 18px;
+/* Single-Note Borderless Personal Thought (One at a Time, Soft Vertical Glide) */
+.note-stage {
+  margin-top: 20px;
   width: min(500px, 100%);
-  height: 108px;
-  overflow: hidden;
-  mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
-}
-.ticker-track {
+  min-height: 46px;
   display: flex;
-  flex-direction: column;
-  will-change: transform;
+  align-items: center;
+  justify-content: center;
 }
-.ticker-row {
-  padding: 6px 8px;
+.note-line {
+  padding: 4px 10px;
   font-size: 13.5px;
-  line-height: 1.58;
+  line-height: 1.66;
   color: var(--muted);
   text-align: center;
   word-break: break-word;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 340ms ease, transform 340ms var(--ease), color 180ms ease;
+}
+.note-line:hover { color: var(--ink); }
+.note-line.out {
+  opacity: 0;
+  transform: translateY(-7px);
+}
+.note-line.pre-in {
+  opacity: 0;
+  transform: translateY(7px);
+  transition: none;
 }
 
 /* ============================================================================
@@ -1096,8 +1111,8 @@ body.ready .rise {
   }
   .pill-cta, .pill-secondary { flex: 1 1 0; height: 40px; padding: 0 10px; font-size: 13px; }
   .social-strip { margin-top: 10px; font-size: 12.5px; }
-  .ticker-wrap { height: 46px; margin-top: 10px; }
-  .ticker-row { font-size: 12px; padding: 4px 4px; line-height: 1.48; }
+  .note-stage { margin-top: 10px; min-height: 40px; }
+  .note-line { font-size: 12.5px; line-height: 1.54; padding: 2px 4px; }
   .paper-section { padding: 24px 0; }
   .gallery-hint { display: none; }
   .work-card { flex-basis: 238px; }

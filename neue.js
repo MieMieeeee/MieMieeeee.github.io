@@ -1,5 +1,5 @@
 /* ============================================================================
-   1. 首屏日常碎碎念（无标签，纯句子或一段话，随时增删修改）
+   1. 首屏日常碎碎念（无标签、一次只展示一条，支持短句或一段话，随时增删修改）
    ============================================================================ */
 const PERSONAL_NOTES = {
   zh: [
@@ -17,104 +17,188 @@ const PERSONAL_NOTES = {
 };
 
 /* ============================================================================
-   2. 我的作品（横向自动滚动 + 拖拽 + 箭头；视频进教程，图片看提示词）
-   以后有新作品直接往这里加即可
+   2. 我的作品（来自最近半年真实工程文件：视频直达对应教程，图片展示真实完整提示词）
+      中英文严格指向同一作品的对应平台教程
    ============================================================================ */
 const SHOWCASE_ITEMS = [
   {
     type: "video",
     previewVideo: "assets/feature.mp4",
     image: "assets/hero-frame.webp",
+    pos: "50% 50%",
     zh: {
-      title: "咖啡馆双猫 · MiniMax H3 多镜头短片",
-      sub: "MiniMax H3 案例",
+      title: "咖啡馆双猫 · 多镜头短片",
+      sub: "MiniMax H3",
       url: "minimax-h3.html",
       external: false,
     },
     en: {
-      title: "Two Cats in a Café · MiniMax H3 Multi-Shot",
-      sub: "MiniMax H3 Clip",
+      title: "Two Cats in a Café · Multi-Shot",
+      sub: "MiniMax H3",
       url: "minimax-h3.html",
       external: false,
     },
   },
   {
     type: "image",
-    image: "assets/h3-model-study.webp",
+    image: "assets/works/h3-rooftop.webp",
+    pos: "50% 50%",
     model: "MiniMax H3 Image · 4K",
     zh: {
-      title: "4K 真实肤质人像测试",
+      title: "天台落日与白床单",
       sub: "MiniMax H3 Image",
-      prompt: "Close-up editorial portrait photography, natural window daylight, realistic skin texture with subtle pores and fine stray hairs, shallow depth of field, 85mm lens f/1.8, soft film grain, unretouched organic tones, ultra-detailed 4K.",
-      note: "示例提示词结构 · 对应《MiniMax H3 Image 百科全书》4K 人像实测",
+      prompt: "An old city rooftop at dusk in late summer. Several clotheslines cross the foreground, with white sheets lifted by the wind into soft waves. Through the gaps, show dense distant rooftops, antennas, and a low pale-gold moon. On the right, a backlit person in a white shirt takes down laundry, visible as a clear profile silhouette. The concrete rooftop has warm-gray textures and shallow puddles. The sky transitions from rose pink to smoky purple, and sunset rim light passes through the fabric. Combine the authenticity of an everyday-life documentary with the poetic composition of a cinematic still. Use a 35 mm lens, natural wind, and slight film grain, without an excessive romantic filter.\nReal photographic and cinematic-still texture. Prioritize natural light and physically credible reflections, with a clear visual focal point and breathing room. Keep colors restrained with one or two narrative accents, finely realistic materials, and natural human gestures. Retain moderate 35 mm film grain, gentle highlight bloom, and realistic depth of field. The image should be refined, rewarding to look at, and capture a narrative moment. Avoid cheap-looking CG, plastic skin, excessive sharpening, HDR halos, randomly added objects, watermarks, borders, logos, or unnecessary text.",
+      note: "MiniMax H3 Image 本地直出原图提示词",
       tutorialUrl: "https://www.bilibili.com/video/BV1xty6zHEtA",
     },
     en: {
-      title: "4K Lifelike-Skin Portrait Study",
+      title: "Late-Summer Rooftop at Dusk",
       sub: "MiniMax H3 Image",
-      prompt: "Close-up editorial portrait photography, natural window daylight, realistic skin texture with subtle pores and fine stray hairs, shallow depth of field, 85mm lens f/1.8, soft film grain, unretouched organic tones, ultra-detailed 4K.",
-      note: "Sample prompt structure · From the MiniMax H3 Image 4K Encyclopedia",
+      prompt: "An old city rooftop at dusk in late summer. Several clotheslines cross the foreground, with white sheets lifted by the wind into soft waves. Through the gaps, show dense distant rooftops, antennas, and a low pale-gold moon. On the right, a backlit person in a white shirt takes down laundry, visible as a clear profile silhouette. The concrete rooftop has warm-gray textures and shallow puddles. The sky transitions from rose pink to smoky purple, and sunset rim light passes through the fabric. Combine the authenticity of an everyday-life documentary with the poetic composition of a cinematic still. Use a 35 mm lens, natural wind, and slight film grain, without an excessive romantic filter.\nReal photographic and cinematic-still texture. Prioritize natural light and physically credible reflections, with a clear visual focal point and breathing room. Keep colors restrained with one or two narrative accents, finely realistic materials, and natural human gestures. Retain moderate 35 mm film grain, gentle highlight bloom, and realistic depth of field. The image should be refined, rewarding to look at, and capture a narrative moment. Avoid cheap-looking CG, plastic skin, excessive sharpening, HDR halos, randomly added objects, watermarks, borders, logos, or unnecessary text.",
+      note: "Original ComfyUI prompt · MiniMax H3 Image 4K",
       tutorialUrl: "https://www.youtube.com/watch?v=61b_Es9ToqQ",
     },
   },
   {
     type: "video",
-    image: "assets/dance-work.webp",
+    previewVideo: "assets/works/h3-speed-pika.mp4",
+    image: "assets/works/h3-speed-pika.webp",
+    pos: "50% 42%",
     zh: {
-      title: "一键换角与锁声线 · 视频流程 v2.0",
-      sub: "MiniMax H3 v2.0 教程",
-      url: "https://www.bilibili.com/video/BV1s2nu6sEpD",
+      title: "教室动画 · Pika 6 步加速",
+      sub: "MiniMax H3 加速实测",
+      url: "https://www.bilibili.com/video/BV1AsxD6JEJJ",
       external: true,
     },
     en: {
-      title: "One Dance, Multiple Outfits · Loop Nodes",
-      sub: "ComfyUI Loop Workflow",
-      url: "https://www.youtube.com/watch?v=Icq6ZyZ_ivs",
+      title: "Classroom Anime · Pika 6-Step",
+      sub: "MiniMax H3 Speed-Up",
+      url: "https://www.youtube.com/watch?v=NgwWu4gIXeo",
       external: true,
     },
   },
   {
     type: "image",
-    image: "assets/h3-work.webp",
-    model: "MiniMax H3 · Storyboard Frame",
+    image: "assets/works/h3-flamingos.webp",
+    pos: "50% 50%",
+    model: "MiniMax H3 Image · 4K",
     zh: {
-      title: "午后骑单车的西装猫 · 分镜帧",
-      sub: "MiniMax H3 场景一致性",
-      prompt: "Two stylish anthropomorphic cats wearing tailored linen suits riding vintage bicycles down a sunlit European cobblestone street, dappled afternoon shadows through plane trees, warm 35mm cinema still, crisp motion details.",
-      note: "示例提示词 · MiniMax H3 场景一致性分镜参考",
-      tutorialUrl: "minimax-h3.html",
+      title: "盐湖晨曦与火烈鸟",
+      sub: "MiniMax H3 Image",
+      prompt: "In the shallows of a salt lake at dawn, five flamingos are spread across a broad, mirror-like water surface. The nearest bends its head to feed, the second stands on one leg, and three distant birds create a gentle rhythm of pink. The lake reflects a pale-pink sky and distant white salt crusts. Use an eye-level telephoto composition with water filling almost the entire frame and ample breathing room between the birds. Feather colors should have delicate gradations from grayish pink to coral pink. Water ripples, reflections, salt crusts, and bird legs must be realistic. Elegant nature photography, without crowded flocks or highly saturated cartoon colors.\nReal photographic and cinematic-still texture. Prioritize natural light and physically credible reflections, with a clear visual focal point and breathing room. Keep colors restrained with one or two narrative accents, finely realistic materials, and natural human gestures. Retain moderate 35 mm film grain, gentle highlight bloom, and realistic depth of field. The image should be refined, rewarding to look at, and capture a narrative moment. Avoid cheap-looking CG, plastic skin, excessive sharpening, HDR halos, randomly added objects, watermarks, borders, logos, or unnecessary text.",
+      note: "MiniMax H3 Image 本地直出原图提示词",
+      tutorialUrl: "https://www.bilibili.com/video/BV1xty6zHEtA",
     },
     en: {
-      title: "Suited Cats Cycling · Storyboard Frame",
-      sub: "MiniMax H3 Consistency",
-      prompt: "Two stylish anthropomorphic cats wearing tailored linen suits riding vintage bicycles down a sunlit European cobblestone street, dappled afternoon shadows through plane trees, warm 35mm cinema still, crisp motion details.",
-      note: "Example prompt · MiniMax H3 scene consistency reference",
-      tutorialUrl: "minimax-h3.html",
+      title: "Flamingos on a Dawn Salt Lake",
+      sub: "MiniMax H3 Image",
+      prompt: "In the shallows of a salt lake at dawn, five flamingos are spread across a broad, mirror-like water surface. The nearest bends its head to feed, the second stands on one leg, and three distant birds create a gentle rhythm of pink. The lake reflects a pale-pink sky and distant white salt crusts. Use an eye-level telephoto composition with water filling almost the entire frame and ample breathing room between the birds. Feather colors should have delicate gradations from grayish pink to coral pink. Water ripples, reflections, salt crusts, and bird legs must be realistic. Elegant nature photography, without crowded flocks or highly saturated cartoon colors.\nReal photographic and cinematic-still texture. Prioritize natural light and physically credible reflections, with a clear visual focal point and breathing room. Keep colors restrained with one or two narrative accents, finely realistic materials, and natural human gestures. Retain moderate 35 mm film grain, gentle highlight bloom, and realistic depth of field. The image should be refined, rewarding to look at, and capture a narrative moment. Avoid cheap-looking CG, plastic skin, excessive sharpening, HDR halos, randomly added objects, watermarks, borders, logos, or unnecessary text.",
+      note: "Original ComfyUI prompt · MiniMax H3 Image 4K",
+      tutorialUrl: "https://www.youtube.com/watch?v=61b_Es9ToqQ",
+    },
+  },
+  {
+    type: "video",
+    previewVideo: "assets/works/relayvsr-2x.mp4",
+    image: "assets/works/relayvsr-2x.webp",
+    pos: "50% 22%",
+    zh: {
+      title: "RelayVSR 视频 2× 超清放大",
+      sub: "视频放大横评实测",
+      url: "https://www.bilibili.com/video/BV1sDWu6YEY3",
+      external: true,
+    },
+    en: {
+      title: "RelayVSR 2× Video Upscaling",
+      sub: "Upscaling Showdown",
+      url: "https://www.youtube.com/watch?v=jglJJOo88kc",
+      external: true,
     },
   },
   {
     type: "image",
-    image: "assets/ltx-work.webp",
-    model: "LTX 2.3 · Local ComfyUI",
+    image: "assets/works/h3-noodle-poster.webp",
+    pos: "50% 30%",
+    model: "MiniMax H3 Image · Poster",
     zh: {
-      title: "五只睡衣小猫 · 本地直出质感",
-      sub: "LTX 2.3 模型实测",
-      prompt: "Five adorable kittens wearing pastel striped cotton pajamas sitting in a cozy row on a cream knitted blanket, warm bedside lamp glow, soft fur texture, cinematic shallow focus, natural candid composition.",
-      note: "示例提示词结构 · 对应 LTX 2.3 本地 ComfyUI 实测",
-      tutorialUrl: "https://www.bilibili.com/video/BV1NnXWBrEW7/",
+      title: "深海面馆 · 电影海报直出",
+      sub: "MiniMax H3 Image",
+      prompt: "A vertical 2:3 cinematic Chinese movie poster for the invented film \"深海面馆\", painted in a rich deep-teal-and-amber palette: the room sinks into deep teal-blue sea night, the lamp and the title glow warm amber, the steam and the whale phantom glow pale blue-white, cream and walnut brown fill the wood and paper props, with warm lamplight pooling over the counter and cool underwater light slanting from the window behind, crisp soft shadows under every object. Across the upper third the title \"深海面馆\" is written in large warm-amber brush calligraphy, each stroke carrying a soft glass-like glow as if neon shone behind wet paper, the stroke edges gently wavy as if seen through water, with a faint bloom, filling nearly the full width of the poster; directly beneath it, smaller and centered, one clean cream sans-serif line reads \"一碗热汤，藏着整片海洋\"; near the bottom, one medium amber line reads \"12月12日 全国上映\"; at the very bottom edge one thin pale-gray credits line reads \"出品 海光影业 · 导演 陈屿 · 领衔主演 林澜 周砚\". All lettering is Chinese only, and no other text appears anywhere on the poster. The center of the poster shows a late-night noodle counter: a large white ceramic bowl of noodles with a cracked egg and scattered scallion rings, bamboo chopsticks lifted mid-air above it, thick steam rising and curving into the translucent silhouette of a humpback whale that swims across the upper wall of the shop, its eye faintly catching the lamplight; a warm brass lamp hangs low over the bowl and casts a pool of amber light onto the counter; behind, a frosted window shows deep-blue underwater god rays falling into the room. The counter is populated rather than empty: a small ginger cat curled asleep on a round wooden stool at the lower right, three carved wooden fish ornaments hanging from strings at the upper right, a small chalkboard leaning at the left edge covered only in white line doodles of fish and waves with no writing on it, a stack of clean ceramic bowls, a kraft-paper bag of dried noodles, a small copper kettle at the back, and a few faint air bubbles drifting upward near the window. Every prop casts a soft shadow; the whale steam stays translucent so the wall and hanging fish behind it remain visible.",
+      note: "中文海报与字体排布实测原图提示词",
+      tutorialUrl: "https://www.bilibili.com/video/BV1xty6zHEtA",
     },
     en: {
-      title: "Five Kittens in Pajamas · Local Render",
-      sub: "LTX 2.3 Benchmark",
-      prompt: "Five adorable kittens wearing pastel striped cotton pajamas sitting in a cozy row on a cream knitted blanket, warm bedside lamp glow, soft fur texture, cinematic shallow focus, natural candid composition.",
-      note: "Sample prompt structure · From the LTX 2.3 Encyclopedia",
-      tutorialUrl: "https://www.youtube.com/watch?v=xEUpj51e2A8",
+      title: "Deep Sea Noodle Shop · Poster",
+      sub: "MiniMax H3 Image",
+      prompt: "A vertical 2:3 cinematic Chinese movie poster for the invented film \"深海面馆\", painted in a rich deep-teal-and-amber palette: the room sinks into deep teal-blue sea night, the lamp and the title glow warm amber, the steam and the whale phantom glow pale blue-white, cream and walnut brown fill the wood and paper props, with warm lamplight pooling over the counter and cool underwater light slanting from the window behind, crisp soft shadows under every object. Across the upper third the title \"深海面馆\" is written in large warm-amber brush calligraphy, each stroke carrying a soft glass-like glow as if neon shone behind wet paper, the stroke edges gently wavy as if seen through water, with a faint bloom, filling nearly the full width of the poster; directly beneath it, smaller and centered, one clean cream sans-serif line reads \"一碗热汤，藏着整片海洋\"; near the bottom, one medium amber line reads \"12月12日 全国上映\"; at the very bottom edge one thin pale-gray credits line reads \"出品 海光影业 · 导演 陈屿 · 领衔主演 林澜 周砚\". All lettering is Chinese only, and no other text appears anywhere on the poster. The center of the poster shows a late-night noodle counter: a large white ceramic bowl of noodles with a cracked egg and scattered scallion rings, bamboo chopsticks lifted mid-air above it, thick steam rising and curving into the translucent silhouette of a humpback whale that swims across the upper wall of the shop, its eye faintly catching the lamplight; a warm brass lamp hangs low over the bowl and casts a pool of amber light onto the counter; behind, a frosted window shows deep-blue underwater god rays falling into the room. The counter is populated rather than empty: a small ginger cat curled asleep on a round wooden stool at the lower right, three carved wooden fish ornaments hanging from strings at the upper right, a small chalkboard leaning at the left edge covered only in white line doodles of fish and waves with no writing on it, a stack of clean ceramic bowls, a kraft-paper bag of dried noodles, a small copper kettle at the back, and a few faint air bubbles drifting upward near the window. Every prop casts a soft shadow; the whale steam stays translucent so the wall and hanging fish behind it remain visible.",
+      note: "Original ComfyUI prompt · Chinese typography poster test",
+      tutorialUrl: "https://www.youtube.com/watch?v=61b_Es9ToqQ",
+    },
+  },
+  {
+    type: "image",
+    image: "assets/works/qwen-window.webp",
+    pos: "50% 24%",
+    model: "Qwen Image 2.1",
+    zh: {
+      title: "冬窗午后 · 人像质感",
+      sub: "Qwen Image 2.1",
+      prompt: "Create an editorial portrait of a beautiful young Asian lady in her early twenties, seated at a dark walnut table beside a large multi-pane winter window. Natural skin texture, long dark brown hair, pensive expression with reflective dark eyes. Wearing an oversized, fuzzy dusty-pink mohair sweater with delicate wool fibers catching soft rim light. One hand gently cups small purple blossoms over an open, ruffled paperback book. Foregound features a matte ceramic vessel with dried botanicals and an off-white teacup with soft condensation. Diffused overcast daylight streaming in from the window, soft feathered shadows, muted blush pink and walnut palette, shallow depth of field, subtle film grain, medium-format photography, calm atmosphere, no text or watermark.",
+      note: "Qwen Image 2.1 · Euler 25 步原图提示词",
+      tutorialUrl: "https://www.bilibili.com/video/BV1shaz6TEQh",
+    },
+    en: {
+      title: "Winter Window Editorial Portrait",
+      sub: "Qwen Image 2.1",
+      prompt: "Create an editorial portrait of a beautiful young Asian lady in her early twenties, seated at a dark walnut table beside a large multi-pane winter window. Natural skin texture, long dark brown hair, pensive expression with reflective dark eyes. Wearing an oversized, fuzzy dusty-pink mohair sweater with delicate wool fibers catching soft rim light. One hand gently cups small purple blossoms over an open, ruffled paperback book. Foregound features a matte ceramic vessel with dried botanicals and an off-white teacup with soft condensation. Diffused overcast daylight streaming in from the window, soft feathered shadows, muted blush pink and walnut palette, shallow depth of field, subtle film grain, medium-format photography, calm atmosphere, no text or watermark.",
+      note: "Original ComfyUI prompt · Qwen Image 2.1 (Euler 25 steps)",
+      tutorialUrl: "",
+    },
+  },
+  {
+    type: "image",
+    image: "assets/works/h3-gongbi.webp",
+    pos: "50% 42%",
+    model: "MiniMax H3 Image · 工笔",
+    zh: {
+      title: "临流照影 · 古绢工笔画",
+      sub: "MiniMax H3 Image",
+      prompt: "A Chinese gongbi meticulous-brush painting on aged silk, vertical composition. A white pelican stands at the edge of a quiet pond, its neck curved gracefully down toward the water, where its reflection mirrors the curve. Fine precise ink lines define each feather; delicate layers of white pigment and pale umber washes model the body; a touch of pale vermilion tints the beak pouch and the lotus buds at the lower right. A few slender reeds cross the upper left. In the upper right corner, four Chinese characters \"临流照影\" are written in elegant regular-script calligraphy in ink. Silk texture visible throughout, traditional museum mounting borders in pale blue-gray. No other text, seals or signatures appear in the painting.",
+      note: "古绢工笔与楷书落款直出原图提示词",
+      tutorialUrl: "https://www.bilibili.com/video/BV1xty6zHEtA",
+    },
+    en: {
+      title: "Reflection by the Pond · Gongbi Silk",
+      sub: "MiniMax H3 Image",
+      prompt: "A Chinese gongbi meticulous-brush painting on aged silk, vertical composition. A white pelican stands at the edge of a quiet pond, its neck curved gracefully down toward the water, where its reflection mirrors the curve. Fine precise ink lines define each feather; delicate layers of white pigment and pale umber washes model the body; a touch of pale vermilion tints the beak pouch and the lotus buds at the lower right. A few slender reeds cross the upper left. In the upper right corner, four Chinese characters \"临流照影\" are written in elegant regular-script calligraphy in ink. Silk texture visible throughout, traditional museum mounting borders in pale blue-gray. No other text, seals or signatures appear in the painting.",
+      note: "Original ComfyUI prompt · Chinese Gongbi silk painting",
+      tutorialUrl: "https://www.youtube.com/watch?v=61b_Es9ToqQ",
+    },
+  },
+  {
+    type: "image",
+    image: "assets/works/flux3-bookstore.webp",
+    pos: "50% 22%",
+    model: "Flux3 Klein",
+    zh: {
+      title: "午后书店 · 胶片感人像",
+      sub: "Flux3 Klein",
+      prompt: "moodyrealism Photorealistic, ultra-detailed portrait of a woman with medium-length wavy hair and warm skin, smiling gently at the camera and slightly turned to her left, standing in a cozy, sunlit bookstore filled with tall wooden bookshelves packed with books and illuminated by large windows. She wears a chunky textured off-white knit sweater that falls neatly across clean shoulder lines, natural makeup with defined eyes and rosy lips, and smooth skin showing subtle texture. Around her neck is a thin red strap connecting to a small structured handbag of supple textured leather, grippy finish, and red color, with a metallic lion-bag ring silhouette clasp and a plush penguin charm attached. Her left hand holds a book open, displaying tightly-printed interior text, while others browse in the distance creating soft ambient shadows and highlights that emphasize the warm atmosphere of the cobblestone or tiled floor and surrounding mixed-materials. Natural bright sunlight streams throughout, enhancing the inviting mood and detailed environment.",
+      note: "Flux3 Klein 本地生图原图提示词",
+      tutorialUrl: "https://www.bilibili.com/video/BV1ncnZ6nEvZ",
+    },
+    en: {
+      title: "Sunlit Bookstore Portrait",
+      sub: "Flux3 Klein",
+      prompt: "moodyrealism Photorealistic, ultra-detailed portrait of a woman with medium-length wavy hair and warm skin, smiling gently at the camera and slightly turned to her left, standing in a cozy, sunlit bookstore filled with tall wooden bookshelves packed with books and illuminated by large windows. She wears a chunky textured off-white knit sweater that falls neatly across clean shoulder lines, natural makeup with defined eyes and rosy lips, and smooth skin showing subtle texture. Around her neck is a thin red strap connecting to a small structured handbag of supple textured leather, grippy finish, and red color, with a metallic lion-bag ring silhouette clasp and a plush penguin charm attached. Her left hand holds a book open, displaying tightly-printed interior text, while others browse in the distance creating soft ambient shadows and highlights that emphasize the warm atmosphere of the cobblestone or tiled floor and surrounding mixed-materials. Natural bright sunlight streams throughout, enhancing the inviting mood and detailed environment.",
+      note: "Original ComfyUI prompt · Flux3 Klein",
+      tutorialUrl: "https://www.youtube.com/watch?v=mmKyhpA_3kA",
     },
   },
 ];
 
 /* ============================================================================
-   3. 我的教程（精选：1 条最新 + 近期高播放代表作，不显示日期与时长）
+   3. 我的教程（精炼单行标题：1 条最新 + 近期高播放代表作，不写日期与时长）
       中文版仅放 B 站，英文版仅放 YouTube
    ============================================================================ */
 const TUTORIAL_CATEGORIES = [
@@ -123,64 +207,62 @@ const TUTORIAL_CATEGORIES = [
   { key: "workflow", zh: "工作流与分享", en: "Workflows" },
 ];
 
-// 中文版：仅 B 站（1 条最新 + 近期播放最高的 3 期）
 const TUTORIALS_ZH = [
   {
     category: "workflow",
-    title: "从夯到拉，盘点我的 AI 订阅",
-    desc: "结合日常创作工作流，聊聊我实际在用、值得续费和踩过坑的 AI 订阅服务。",
+    title: "盘点我的 AI 订阅",
+    desc: "从夯到拉，结合日常创作聊聊哪些值得续费、哪些踩过坑。",
     tag: "最新",
     url: "https://www.bilibili.com/video/BV1qu1jzgEzw",
     external: true,
   },
   {
     category: "workflow",
-    title: "MiniMax H3 从想法到落地视频流程 v2.0：创建数字资产方便一键换角，锁定声线跨场景不出戏",
-    desc: "用数字资产库实现一键换角，跨镜头锁定角色声线，完整串联多镜头短片工作流。",
+    title: "MiniMax H3 视频流程 v2.0",
+    desc: "创建数字资产库实现一键换角，锁定角色声线跨场景不出戏。",
     tag: "精选 · 工作流",
     url: "https://www.bilibili.com/video/BV1s2nu6sEpD",
     external: true,
   },
   {
     category: "encyclopedia",
-    title: "Qwen Image 2.1 百科全书：同时支持生图和编辑，效果不错，显存需求低，运行速度快，值得一用！",
-    desc: "全面拆解 Qwen Image 2.1 的生图与图像编辑表现、低显存配置及本地工作流。",
+    title: "Qwen Image 2.1 百科全书",
+    desc: "同时支持生图与图像编辑，显存需求低、速度快的本地实用模型。",
     tag: "精选 · 模型实测",
     url: "https://www.bilibili.com/video/BV1shaz6TEQh",
     external: true,
   },
   {
     category: "encyclopedia",
-    title: "MiniMax H3 加速方案大横评：推荐 Pika 6 步 或 FastH3 Omni 做一阶段采样，TaoMate 3 步做二阶段放大",
-    desc: "实测多套 MiniMax H3 加速组合，把采样耗时压缩到原本的五分之一左右。",
+    title: "MiniMax H3 加速方案大横评",
+    desc: "推荐 Pika 6 步或 FastH3 Omni 做一采，TaoMate 3 步做二采放大。",
     tag: "精选 · 模型实测",
     url: "https://www.bilibili.com/video/BV1AsxD6JEJJ",
     external: true,
   },
 ];
 
-// 英文版：仅 YouTube（1 条最新 + 近期代表作）
 const TUTORIALS_EN = [
   {
     category: "encyclopedia",
-    title: "MiniMax H3 Image: Generate a 4K Ultra-Clear, Lifelike-Skin Image Without Stepping on Any Landmines",
-    desc: "Complete ComfyUI walkthrough for sharp 4K portraits and natural skin texture.",
+    title: "MiniMax H3 Image 4K Encyclopedia",
+    desc: "Generate ultra-clear 4K portraits with lifelike skin without stepping on landmines.",
     tag: "LATEST",
     url: "https://www.youtube.com/watch?v=61b_Es9ToqQ",
     external: true,
   },
   {
     category: "encyclopedia",
-    title: "How to Upscale a Video? Is the RelayVSR Worth Trying? vs RTX VSR, SeedVR2, and Second-Pass Sampling",
-    desc: "Side-by-side video upscaling showdown across RelayVSR, RTX VSR, SeedVR2, H3 & LTX.",
+    title: "Video Upscaling Showdown: RelayVSR",
+    desc: "Comparing RelayVSR, RTX VSR, SeedVR2, and H3 / LTX second-pass sampling.",
     tag: "POPULAR",
     url: "https://www.youtube.com/watch?v=jglJJOo88kc",
     external: true,
   },
   {
     category: "encyclopedia",
-    title: "FLUX3 Image Klein: A Cost-Effective Text-to-Image & Editing Model in the Same Lane as Qwen Image 2.1",
-    desc: "Hands-on review comparing FLUX3 Image Klein and Qwen Image 2.1 for local workflows.",
+    title: "FLUX3 Image Klein Encyclopedia",
+    desc: "Cost-effective text-to-image and editing model compared with Qwen Image 2.1.",
     tag: "POPULAR",
     url: "https://www.youtube.com/watch?v=mmKyhpA_3kA",
     external: true,
@@ -188,7 +270,7 @@ const TUTORIALS_EN = [
   {
     category: "workflow",
     title: "MiniMax H3: From One Line to a Full Video",
-    desc: "Turn a single premise into a multi-shot short with MiniMax H3 and local ComfyUI loops.",
+    desc: "Turn a single premise into a multi-shot short with local ComfyUI loops.",
     tag: "WORKFLOW",
     url: "minimax-h3.html",
     external: false,
@@ -197,7 +279,6 @@ const TUTORIALS_EN = [
 
 const english = {
   docTitle: "SweetValberry · AI Video & Image Tutorials, ComfyUI Tools",
-  liveStatus: "UPDATING",
   eyebrow: "AI CREATION · TUTORIALS · OPEN SOURCE",
   displayName: "SweetValberry",
   heroSubPrefix: "AI video & image creator on YouTube & Bilibili — sharing ",
@@ -238,10 +319,12 @@ const english = {
 const motionReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 /* ============================================================================
-   TINY WEB AUDIO SYNTH
+   TINY WEB AUDIO SYNTH (Bilingual Button Label)
    ============================================================================ */
+let language = "zh";
 let soundOn = false;
 let audioCtx = null;
+
 function ensureAudio() {
   if (!soundOn) return null;
   if (!audioCtx) {
@@ -294,10 +377,16 @@ const SoundFX = {
 };
 
 const soundBtn = document.getElementById("sound-toggle");
+function updateSoundLabel() {
+  if (!soundBtn) return;
+  soundBtn.setAttribute("aria-pressed", String(soundOn));
+  soundBtn.textContent = language === "en"
+    ? (soundOn ? "SOUND: ON" : "SOUND: OFF")
+    : (soundOn ? "音效：开" : "音效：关");
+}
 soundBtn?.addEventListener("click", () => {
   soundOn = !soundOn;
-  soundBtn.setAttribute("aria-pressed", String(soundOn));
-  soundBtn.textContent = soundOn ? "SOUND: ON" : "SOUND: OFF";
+  updateSoundLabel();
   if (soundOn) SoundFX.sparkle();
 });
 
@@ -471,24 +560,73 @@ if (sheetCanvas) {
 setTimeout(() => document.body.classList.add("ready"), motionReduced.matches ? 0 : 480);
 
 /* ============================================================================
-   DRAGGABLE & THROWABLE COLLAGE CUTOUTS WITH BOUNCE PHYSICS
+   DRAGGABLE & THROWABLE COLLAGE CUTOUTS (Stay clear of text column, fade on scroll,
+   and demand-driven physics loop so CPU stays idle when stickers rest)
    ============================================================================ */
+const collageLayer = document.querySelector(".collage-layer");
 const collageBits = [...document.querySelectorAll(".collage-bit")];
 const bitStates = [];
+let physicsRaf = 0;
 
 function homePositions() {
   const w = window.innerWidth;
   const h = window.innerHeight;
-  const paperHalf = Math.min(920, Math.max(740, w * 0.66)) * 0.5;
-  const leftEdge = Math.max(20, w * 0.5 - paperHalf);
-  const rightEdge = Math.min(w - 20, w * 0.5 + paperHalf);
+  const contentHalf = Math.min(690, w - 72) * 0.5;
+  const safeLeft = Math.max(12, w * 0.5 - contentHalf - 16);
+  const safeRight = Math.min(w - 12, w * 0.5 + contentHalf + 16);
 
   return {
-    "bit-01": { x: Math.max(18, leftEdge - 66), y: Math.max(74, h * 0.14) },
-    "bit-02": { x: Math.max(12, leftEdge - 102), y: Math.min(h - 190, h * 0.56) },
-    "bit-03": { x: Math.min(w - 210, rightEdge - 72), y: Math.min(h - 210, h * 0.58) },
-    "bit-04": { x: Math.min(w - 140, rightEdge - 36), y: Math.max(88, h * 0.17) },
+    "bit-01": { x: Math.max(12, safeLeft - 174), y: Math.max(68, h * 0.12) },
+    "bit-02": { x: Math.max(10, safeLeft - 168), y: Math.min(h - 160, h * 0.56) },
+    "bit-03": { x: Math.min(w - 210, safeRight), y: Math.min(h - 180, h * 0.56) },
+    "bit-04": { x: Math.min(w - 132, safeRight + 12), y: Math.max(82, h * 0.16) },
   };
+}
+
+function updateCollageScrollVisibility() {
+  if (!collageLayer) return;
+  const anyDragging = bitStates.some(s => s.dragging);
+  const away = window.scrollY > 220 && !anyDragging;
+  collageLayer.classList.toggle("scrolled-away", away);
+}
+
+function startPhysicsLoop() {
+  if (physicsRaf) return;
+  function step() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    let moving = false;
+
+    for (const s of bitStates) {
+      if (s.dragging) continue;
+      if (Math.abs(s.vx) > 0.08 || Math.abs(s.vy) > 0.08) {
+        moving = true;
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.94;
+        s.vy *= 0.94;
+
+        const rect = s.el.getBoundingClientRect();
+        const maxX = Math.max(12, vw - rect.width - 8);
+        const maxY = Math.max(12, vh - rect.height - 8);
+        if (s.x < 8) { s.x = 8; s.vx = Math.abs(s.vx) * 0.62; SoundFX.bounce(Math.abs(s.vx)); }
+        else if (s.x > maxX) { s.x = maxX; s.vx = -Math.abs(s.vx) * 0.62; SoundFX.bounce(Math.abs(s.vx)); }
+        if (s.y < 8) { s.y = 8; s.vy = Math.abs(s.vy) * 0.62; SoundFX.bounce(Math.abs(s.vy)); }
+        else if (s.y > maxY) { s.y = maxY; s.vy = -Math.abs(s.vy) * 0.62; SoundFX.bounce(Math.abs(s.vy)); }
+
+        s.el.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0)`;
+      } else {
+        s.vx = 0; s.vy = 0;
+      }
+    }
+
+    if (moving) {
+      physicsRaf = requestAnimationFrame(step);
+    } else {
+      physicsRaf = 0;
+    }
+  }
+  physicsRaf = requestAnimationFrame(step);
 }
 
 if (collageBits.length) {
@@ -543,6 +681,9 @@ if (collageBits.length) {
       el.classList.remove("grabbing");
       state.vx = Math.max(-28, Math.min(28, state.vx));
       state.vy = Math.max(-28, Math.min(28, state.vy));
+      if (Math.abs(state.vx) > 0.08 || Math.abs(state.vy) > 0.08) {
+        startPhysicsLoop();
+      }
       if (!state.moved && id === "bit-04") {
         const lambWrap = el.querySelector(".bit-lamb");
         const baaEl = el.querySelector(".bit-lamb-baa");
@@ -551,41 +692,19 @@ if (collageBits.length) {
         SoundFX.sparkle();
         setTimeout(() => lambWrap?.classList.remove("baa"), 1200);
       }
+      updateCollageScrollVisibility();
     }
     el.addEventListener("pointerup", release);
     el.addEventListener("pointercancel", release);
   });
 
-  (function stepPhysics() {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    for (const s of bitStates) {
-      if (s.dragging) continue;
-      if (Math.abs(s.vx) > 0.08 || Math.abs(s.vy) > 0.08) {
-        s.x += s.vx;
-        s.y += s.vy;
-        s.vx *= 0.94;
-        s.vy *= 0.94;
-
-        const rect = s.el.getBoundingClientRect();
-        const maxX = Math.max(12, vw - rect.width - 8);
-        const maxY = Math.max(12, vh - rect.height - 8);
-        if (s.x < 8) { s.x = 8; s.vx = Math.abs(s.vx) * 0.62; SoundFX.bounce(Math.abs(s.vx)); }
-        else if (s.x > maxX) { s.x = maxX; s.vx = -Math.abs(s.vx) * 0.62; SoundFX.bounce(Math.abs(s.vx)); }
-        if (s.y < 8) { s.y = 8; s.vy = Math.abs(s.vy) * 0.62; SoundFX.bounce(Math.abs(s.vy)); }
-        else if (s.y > maxY) { s.y = maxY; s.vy = -Math.abs(s.vy) * 0.62; SoundFX.bounce(Math.abs(s.vy)); }
-
-        s.el.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0)`;
-      } else {
-        s.vx = 0; s.vy = 0;
-      }
-    }
-    requestAnimationFrame(stepPhysics);
-  })();
+  window.addEventListener("scroll", updateCollageScrollVisibility, { passive: true });
+  updateCollageScrollVisibility();
 
   document.getElementById("reset-bits")?.addEventListener("click", () => {
     const nextHomes = homePositions();
     SoundFX.sparkle();
+    window.scrollTo({ top: 0, behavior: "smooth" });
     for (const s of bitStates) {
       const target = nextHomes[s.id];
       if (!target) continue;
@@ -692,46 +811,59 @@ if (sheepCanvas && miePath && mieDot && sheepActor) {
 }
 
 /* ============================================================================
-   BORDERLESS TAG-FREE ROLLING PERSONAL NOTES (Supports Multi-Line Paragraphs)
+   SINGLE-NOTE BORDERLESS PERSONAL THOUGHTS (One Complete Note at a Time)
    ============================================================================ */
-const tickerWrap = document.querySelector(".ticker-wrap");
-const tickerTrack = document.getElementById("ticker-track");
+const noteLine = document.getElementById("note-line");
 let noteTimer = 0;
 let noteIdx = 0;
 let notesPaused = false;
 
-tickerWrap?.addEventListener("mouseenter", () => { notesPaused = true; });
-tickerWrap?.addEventListener("mouseleave", () => { notesPaused = false; });
+noteLine?.addEventListener("mouseenter", () => { notesPaused = true; });
+noteLine?.addEventListener("mouseleave", () => { notesPaused = false; });
+
+function showSingleNote(nextIdx, immediate = false) {
+  if (!noteLine) return;
+  const list = PERSONAL_NOTES[language];
+  noteIdx = ((nextIdx % list.length) + list.length) % list.length;
+
+  if (immediate || motionReduced.matches) {
+    noteLine.classList.remove("out", "pre-in");
+    noteLine.textContent = list[noteIdx];
+    return;
+  }
+
+  noteLine.classList.add("out");
+  setTimeout(() => {
+    noteLine.textContent = list[noteIdx];
+    noteLine.classList.remove("out");
+    noteLine.classList.add("pre-in");
+    void noteLine.offsetHeight;
+    noteLine.classList.remove("pre-in");
+  }, 320);
+}
+
+noteLine?.addEventListener("click", () => {
+  SoundFX.tick();
+  showSingleNote(noteIdx + 1);
+});
+noteLine?.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    SoundFX.tick();
+    showSingleNote(noteIdx + 1);
+  }
+});
 
 function startPersonalNotes() {
-  if (!tickerTrack) return;
+  if (!noteLine) return;
   clearInterval(noteTimer);
   noteIdx = 0;
-  const list = PERSONAL_NOTES[language];
-  const doubled = [...list, ...list];
-  tickerTrack.style.transition = "none";
-  tickerTrack.style.transform = "translateY(0)";
-  tickerTrack.innerHTML = doubled.map((text, idx) => {
-    const hiddenAttr = idx >= list.length ? ' aria-hidden="true"' : "";
-    return `<div class="ticker-row"${hiddenAttr}>${text}</div>`;
-  }).join("");
-
+  noteLine.title = language === "en" ? "Click for next note" : "点击切下一条";
+  showSingleNote(0, true);
   if (motionReduced.matches) return;
   noteTimer = setInterval(() => {
-    if (notesPaused) return;
-    noteIdx++;
-    const targetEl = tickerTrack.children[noteIdx];
-    const offset = targetEl ? targetEl.offsetTop : 0;
-    tickerTrack.style.transition = "transform 720ms cubic-bezier(0.5, 0, 0.1, 1)";
-    tickerTrack.style.transform = `translateY(${-offset}px)`;
-    if (noteIdx >= list.length) {
-      setTimeout(() => {
-        tickerTrack.style.transition = "none";
-        noteIdx = 0;
-        tickerTrack.style.transform = "translateY(0)";
-      }, 740);
-    }
-  }, 3600);
+    if (!notesPaused) showSingleNote(noteIdx + 1);
+  }, 4600);
 }
 
 /* ============================================================================
@@ -844,9 +976,10 @@ function buildWorkCard(item, isClone) {
     ? (language === "en" ? "Tutorial ↗" : "进教程 ↗")
     : (language === "en" ? "View prompt" : "看提示词");
 
+  const objPos = item.pos ? ` style="object-position:${item.pos}"` : "";
   const mediaMarkup = item.previewVideo
-    ? `<video src="${item.previewVideo}" poster="${item.image}" muted loop playsinline preload="metadata"></video>`
-    : `<img src="${item.image}" alt="${info.title}" loading="lazy" draggable="false">`;
+    ? `<video src="${item.previewVideo}" poster="${item.image}"${objPos} muted loop playsinline preload="metadata"></video>`
+    : `<img src="${item.image}" alt="${info.title}"${objPos} loading="lazy" draggable="false">`;
 
   card.innerHTML = `
     <div class="work-media">
@@ -894,7 +1027,6 @@ function renderGallery() {
   if (!galleryTrack) return;
   galleryTrack.innerHTML = "";
   SHOWCASE_ITEMS.forEach(item => galleryTrack.appendChild(buildWorkCard(item, false)));
-  // Append one seamless clone set for smooth infinite auto-scroll (hidden from Tab / AT)
   if (!motionReduced.matches) {
     SHOWCASE_ITEMS.forEach(item => galleryTrack.appendChild(buildWorkCard(item, true)));
   }
@@ -952,7 +1084,6 @@ if (galleryTrack) {
 
   window.addEventListener("resize", measureGalleryHalf, { passive: true });
 
-  // Gentle seamless auto-scroll loop (~34px/sec)
   let lastFrame = performance.now();
   (function autoScrollGallery(now) {
     const dt = Math.min(48, now - lastFrame);
@@ -982,7 +1113,7 @@ if (galleryTrack) {
 }
 
 /* ============================================================================
-   BILINGUAL TUTORIAL LIST (Curated: 1 Newest + Top Recent, No Dates/Times)
+   BILINGUAL TUTORIAL LIST (Curated Short Titles, Stable Keyboard Focus)
    ============================================================================ */
 const copyTargets = [...document.querySelectorAll("[data-copy]")];
 const chinese = Object.fromEntries(copyTargets.map(el => [el.dataset.copy, el.textContent]));
@@ -991,14 +1122,12 @@ const filterRoot = document.getElementById("tutorial-filters");
 const tutorialListRoot = document.getElementById("tutorial-list");
 const moreTutorialsLink = document.getElementById("more-tutorials-link");
 
-let language = "zh";
 let activeCategory = "all";
 
 function renderTutorials() {
   if (!filterRoot || !tutorialListRoot) return;
   const pool = language === "en" ? TUTORIALS_EN : TUTORIALS_ZH;
 
-  // Keep filter buttons stable in DOM so keyboard focus never drops on click/Enter
   if (filterRoot.children.length !== TUTORIAL_CATEGORIES.length) {
     filterRoot.innerHTML = "";
     for (const cat of TUTORIAL_CATEGORIES) {
@@ -1057,6 +1186,7 @@ function setLanguage(next) {
       ? "https://www.youtube.com/@SweetValberry/videos"
       : "https://space.bilibili.com/449342345/upload/video";
   }
+  updateSoundLabel();
   startPersonalNotes();
   renderGallery();
   renderTutorials();
