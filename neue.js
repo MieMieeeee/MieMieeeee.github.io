@@ -560,10 +560,9 @@ if (sheetCanvas) {
 setTimeout(() => document.body.classList.add("ready"), motionReduced.matches ? 0 : 480);
 
 /* ============================================================================
-   DRAGGABLE & THROWABLE COLLAGE CUTOUTS (Stay clear of text column, fade on scroll,
-   and demand-driven physics loop so CPU stays idle when stickers rest)
+   DRAGGABLE & THROWABLE COLLAGE CUTOUTS (Always visible beneath foreground text,
+   demand-driven physics loop so CPU stays idle when stickers rest)
    ============================================================================ */
-const collageLayer = document.querySelector(".collage-layer");
 const collageBits = [...document.querySelectorAll(".collage-bit")];
 const bitStates = [];
 let physicsRaf = 0;
@@ -581,13 +580,6 @@ function homePositions() {
     "bit-03": { x: Math.min(w - 210, safeRight), y: Math.min(h - 180, h * 0.56) },
     "bit-04": { x: Math.min(w - 132, safeRight + 12), y: Math.max(82, h * 0.16) },
   };
-}
-
-function updateCollageScrollVisibility() {
-  if (!collageLayer) return;
-  const anyDragging = bitStates.some(s => s.dragging);
-  const away = window.scrollY > 220 && !anyDragging;
-  collageLayer.classList.toggle("scrolled-away", away);
 }
 
 function startPhysicsLoop() {
@@ -692,19 +684,14 @@ if (collageBits.length) {
         SoundFX.sparkle();
         setTimeout(() => lambWrap?.classList.remove("baa"), 1200);
       }
-      updateCollageScrollVisibility();
     }
     el.addEventListener("pointerup", release);
     el.addEventListener("pointercancel", release);
   });
 
-  window.addEventListener("scroll", updateCollageScrollVisibility, { passive: true });
-  updateCollageScrollVisibility();
-
   document.getElementById("reset-bits")?.addEventListener("click", () => {
     const nextHomes = homePositions();
     SoundFX.sparkle();
-    window.scrollTo({ top: 0, behavior: "smooth" });
     for (const s of bitStates) {
       const target = nextHomes[s.id];
       if (!target) continue;
@@ -811,59 +798,82 @@ if (sheepCanvas && miePath && mieDot && sheepActor) {
 }
 
 /* ============================================================================
-   SINGLE-NOTE BORDERLESS PERSONAL THOUGHTS (One Complete Note at a Time)
+   DEPTH-OF-FIELD ROLLING PERSONAL NOTES (Sharp Center + Softly Blurred Prev/Next)
    ============================================================================ */
-const noteLine = document.getElementById("note-line");
+const notesDrum = document.getElementById("notes-drum");
+const notesTrack = document.getElementById("notes-track");
 let noteTimer = 0;
 let noteIdx = 0;
 let notesPaused = false;
+let noteSnapTimer = 0;
 
-noteLine?.addEventListener("mouseenter", () => { notesPaused = true; });
-noteLine?.addEventListener("mouseleave", () => { notesPaused = false; });
+notesDrum?.addEventListener("mouseenter", () => { notesPaused = true; });
+notesDrum?.addEventListener("mouseleave", () => { notesPaused = false; });
 
-function showSingleNote(nextIdx, immediate = false) {
-  if (!noteLine) return;
-  const list = PERSONAL_NOTES[language];
-  noteIdx = ((nextIdx % list.length) + list.length) % list.length;
+function positionNotesDrum(animate = true) {
+  if (!notesDrum || !notesTrack) return;
+  const children = [...notesTrack.children];
+  const activeEl = children[noteIdx];
+  if (!activeEl) return;
 
-  if (immediate || motionReduced.matches) {
-    noteLine.classList.remove("out", "pre-in");
-    noteLine.textContent = list[noteIdx];
-    return;
-  }
+  children.forEach((el, i) => el.classList.toggle("is-active", i === noteIdx));
+  const drumCenter = notesDrum.clientHeight * 0.5;
+  const itemCenter = activeEl.offsetTop + activeEl.offsetHeight * 0.5;
+  const y = drumCenter - itemCenter;
 
-  noteLine.classList.add("out");
-  setTimeout(() => {
-    noteLine.textContent = list[noteIdx];
-    noteLine.classList.remove("out");
-    noteLine.classList.add("pre-in");
-    void noteLine.offsetHeight;
-    noteLine.classList.remove("pre-in");
-  }, 320);
+  notesTrack.style.transition = animate
+    ? "transform 1150ms cubic-bezier(0.22, 1, 0.36, 1)"
+    : "none";
+  notesTrack.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
 }
 
-noteLine?.addEventListener("click", () => {
+function advanceNotes() {
+  if (!notesTrack) return;
+  const count = PERSONAL_NOTES[language].length;
+  noteIdx++;
+  positionNotesDrum(true);
+  clearTimeout(noteSnapTimer);
+  if (noteIdx >= count * 2) {
+    noteSnapTimer = setTimeout(() => {
+      noteIdx -= count;
+      positionNotesDrum(false);
+    }, 1180);
+  }
+}
+
+notesDrum?.addEventListener("click", () => {
   SoundFX.tick();
-  showSingleNote(noteIdx + 1);
+  advanceNotes();
 });
-noteLine?.addEventListener("keydown", e => {
+notesDrum?.addEventListener("keydown", e => {
   if (e.key === "Enter" || e.key === " ") {
     e.preventDefault();
     SoundFX.tick();
-    showSingleNote(noteIdx + 1);
+    advanceNotes();
   }
 });
+window.addEventListener("resize", () => positionNotesDrum(false), { passive: true });
 
 function startPersonalNotes() {
-  if (!noteLine) return;
+  if (!notesDrum || !notesTrack) return;
   clearInterval(noteTimer);
-  noteIdx = 0;
-  noteLine.title = language === "en" ? "Click for next note" : "点击切下一条";
-  showSingleNote(0, true);
+  clearTimeout(noteSnapTimer);
+  const list = PERSONAL_NOTES[language];
+  const tripled = [...list, ...list, ...list];
+  notesTrack.innerHTML = tripled.map((text, idx) => {
+    const isMiddle = idx >= list.length && idx < list.length * 2;
+    const hiddenAttr = isMiddle ? "" : ' aria-hidden="true"';
+    return `<div class="notes-item"${hiddenAttr}>${text}</div>`;
+  }).join("");
+  notesDrum.title = language === "en" ? "Click for next note" : "点击切下一条";
+
+  noteIdx = list.length;
+  requestAnimationFrame(() => positionNotesDrum(false));
+
   if (motionReduced.matches) return;
   noteTimer = setInterval(() => {
-    if (!notesPaused) showSingleNote(noteIdx + 1);
-  }, 4600);
+    if (!notesPaused) advanceNotes();
+  }, 6500);
 }
 
 /* ============================================================================
