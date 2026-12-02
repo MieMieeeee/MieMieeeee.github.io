@@ -1,16 +1,3 @@
-# Local drafts & archived previews (kept locally, excluded from GitHub Pages)
-legacy-index.html
-neue-edition/
-previews/
-
-# Unused legacy thumbnails in assets/
-assets/dance.jpg
-assets/ltx-23.jpg
-assets/outfit-swap.jpg
-assets/toolkit.jpg
-assets/tutorial.jpg
-assets/workflow.jpg
-
 # OS / Editor artifacts
 .DS_Store
 Thumbs.db
