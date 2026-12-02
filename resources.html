@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="黎黎原上咩的 ComfyUI 资源库。V9 整合包、模型库、提示词手记、云端镜像与开源工具。" data-description-en="SweetValberry's ComfyUI downloads, prompt guides, cloud images, and open-source projects.">
+  <meta name="theme-color" content="#3f88f8">
+  <title data-copy="libraryDocumentTitle">ComfyUI 资源库 · SweetValberry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-copy="skip">跳到主要内容</a>
+  <canvas class="pluck-canvas" id="pluck-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="top">
+    <a class="sheep-mark" href="index.html" aria-label="SweetValberry">
+      <svg viewBox="0 0 34 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 12.5 C7.5 8.5, 11 5.5, 14 7 C15.5 4.2, 20.5 4.2, 22 7 C25 5.5, 28.5 8.5, 27 12.5" />
+        <path d="M9.5 13 C5.5 12.5, 4.5 16.5, 8 17.5" />
+        <path d="M26.5 13 C30.5 12.5, 31.5 16.5, 28 17.5" />
+        <path d="M10 13.5 C9.5 20.5, 13.5 24, 18 24 C22.5 24, 26.5 20.5, 26 13.5" />
+        <circle cx="14.6" cy="16.8" r="1" fill="currentColor" stroke="none" />
+        <circle cx="21.4" cy="16.8" r="1" fill="currentColor" stroke="none" />
+        <path d="M16.6 19.8 Q18 21.2 19.4 19.8" stroke-width="1.35" />
+      </svg>
+      <span class="site-wordmark">SweetValberry<sup>™</sup></span>
+    </a>
+
+    <div class="header-right">
+      <nav class="top-nav" aria-label="主导航" data-label="navigation">
+        <a href="index.html#tutorials" data-copy="navVideos">教程</a>
+        <a href="resources.html" aria-current="page" data-copy="navResources">资源</a>
+        <a href="index.html#open-source" data-copy="navOss">开源</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="页面语言" data-label="language">
+        <button type="button" data-lang="zh" aria-pressed="true">中</button>
+        <span>/</span>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="sub-hero" aria-labelledby="library-title">
+      <a class="back-link" href="index.html">← <span data-copy="backHome">返回首页</span></a>
+      <h1 id="library-title" data-copy="libraryTitle">ComfyUI 资源库</h1>
+      <p data-copy="libraryIntro">把视频里提到的工具和资料收在一起：V9 整合包、按需模型库、云端算力镜像、飞书提示词手记与开源仓库。</p>
+      <nav class="jump-pills" aria-label="资源目录" data-label="resourceNav">
+        <a href="#downloads" data-copy="navDownloads">下载与排错</a>
+        <a href="#platform-mirrors" data-copy="navMirrors">平台镜像</a>
+        <a href="#prompts" data-copy="navPrompts">提示词手记</a>
+        <a href="#open-source" data-copy="navOpenSource">我写的工具</a>
+      </nav>
+    </section>
+
+    <!-- 1. Downloads -->
+    <section class="sub-section" id="downloads" aria-labelledby="downloads-title">
+      <div class="bundle-box">
+        <div class="bundle-head">
+          <div>
+            <h2 id="downloads-title" data-copy="bundleTitle">ComfyUI V9 整合包</h2>
+            <p data-copy="bundleDesc">预装常用自定义节点和示例工作流，附启动器与 WebUI 工作台。</p>
+          </div>
+          <a href="https://www.bilibili.com/video/BV1TFM96HEQR/" data-href-en="https://www.youtube.com/watch?v=FapN4rPN0kA" target="_blank" rel="noopener noreferrer" data-copy="bundleRelease">发布与安装说明 ↗</a>
+        </div>
+
+        <dl class="dl-list">
+          <div class="dl-row" id="bundle-files">
+            <dt><strong data-copy="bundleDownload">V9 整合包</strong><small data-copy="bundleVariants">性能版、兼容版、内置模型的省心包</small></dt>
+            <dd>
+              <a class="drive-btn" href="https://pan.quark.cn/s/4b98f758d6d4" target="_blank" rel="noopener noreferrer"><span data-copy="quarkDrive">夸克网盘</span> ↗</a>
+              <a class="drive-btn" href="https://pan.baidu.com/s/1-shiphL-2RSt51RqyLBzGA?pwd=ukhx" target="_blank" rel="noopener noreferrer"><span data-copy="baiduDrive">百度网盘</span><code class="pwd-chip" data-code="ukhx" title="点击复制提取码">ukhx</code>↗</a>
+            </dd>
+          </div>
+          <div class="dl-row" id="models-download">
+            <dt><strong data-copy="downloadModels">模型库</strong><small data-copy="downloadModelsDesc">按需下载底模、CLIP、VAE 和 LoRA</small></dt>
+            <dd>
+              <a class="drive-btn" href="https://pan.quark.cn/s/3be6eb0d7f65" target="_blank" rel="noopener noreferrer"><span data-copy="quarkDrive">夸克网盘</span> ↗</a>
+              <a class="drive-btn" href="https://pan.baidu.com/s/1tbd2wZ1doOkADB-SaSrGtQ?pwd=x6wh" target="_blank" rel="noopener noreferrer"><span data-copy="baiduDrive">百度网盘</span><code class="pwd-chip" data-code="x6wh" title="点击复制提取码">x6wh</code>↗</a>
+            </dd>
+          </div>
+          <div class="dl-row" id="workflow-download">
+            <dt><strong data-copy="downloadWorkflows">工作流合集</strong><small data-copy="downloadWorkflowsDesc">下载可直接导入 ComfyUI 的 JSON 工作流</small></dt>
+            <dd>
+              <a class="drive-btn" href="https://pan.quark.cn/s/59bafd8bf39d" target="_blank" rel="noopener noreferrer"><span data-copy="quarkDrive">夸克网盘</span> ↗</a>
+              <a class="drive-btn" href="https://pan.baidu.com/s/1Ya3XeqPIMU15RQd8Tie9FA?pwd=5r6r" target="_blank" rel="noopener noreferrer"><span data-copy="baiduDrive">百度网盘</span><code class="pwd-chip" data-code="5r6r" title="点击复制提取码">5r6r</code>↗</a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="index-list" style="margin-top: 18px;">
+        <a class="index-row" href="https://dcn8q5lcfe3s.feishu.cn/wiki/MadwwDudcidW3QkfLutc9ouxnte" target="_blank" rel="noopener noreferrer">
+          <div class="row-main">
+            <div class="row-title-line">
+              <span class="row-title" data-copy="bundleModels">查工作流所需模型</span>
+              <span class="row-tag">FEISHU</span>
+            </div>
+            <span class="row-desc" data-copy="bundleModelsDesc">按工作流查看 V9 模型下载清单（飞书）</span>
+          </div>
+          <span class="row-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="index-row" href="https://dcn8q5lcfe3s.feishu.cn/wiki/ELY2wwPgciIA56kS3eBciY4RnPd" target="_blank" rel="noopener noreferrer">
+          <div class="row-main">
+            <div class="row-title-line">
+              <span class="row-title" data-copy="bundleHelp">启动遇到问题</span>
+              <span class="row-tag">TROUBLESHOOT</span>
+            </div>
+            <span class="row-desc" data-copy="bundleHelpDesc">显卡驱动、依赖和启动闪退的排错说明（飞书）</span>
+          </div>
+          <span class="row-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. Cloud Mirrors -->
+    <section class="sub-section" id="platform-mirrors" aria-labelledby="mirror-title">
+      <div class="section-head">
+        <h2 id="mirror-title" data-copy="mirrorTitle">平台镜像</h2>
+        <a class="section-link" href="https://dcn8q5lcfe3s.feishu.cn/wiki/YOlYwnUYqiRTSOkdyXScQFaanPh" target="_blank" rel="noopener noreferrer" data-copy="mirrorDocs">镜像说明 ↗</a>
+      </div>
+      <div class="index-list">
+        <a class="index-row" href="https://account.qingjiaocloud.com/signin?inviteCode=LOGA5PQW" target="_blank" rel="noopener noreferrer">
+          <div class="row-main">
+            <div class="row-title-line">
+              <span class="row-title" data-copy="qingjiao">青椒云</span>
+              <span class="row-tag" data-copy="mirrorInvite">邀请链接</span>
+            </div>
+            <span class="row-desc" data-copy="qingjiaoDesc">ComfyUI 全能镜像，覆盖视频生成、换装和图像编辑。</span>
+          </div>
+          <span class="row-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="index-row" href="https://featurize.cn/images/f62d0a00-c131-4d14-9f1d-13b33cd8258c" target="_blank" rel="noopener noreferrer">
+          <div class="row-main">
+            <div class="row-title-line">
+              <span class="row-title">Featurize</span>
+              <span class="row-tag" data-copy="mirrorOpen">打开镜像</span>
+            </div>
+            <span class="row-desc" data-copy="featurizeDesc">视频生成镜像，包含 MiniMax H3 和 LTX 2.5。</span>
+          </div>
+          <span class="row-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="index-row" href="https://cephalon.cloud/share/register-landing?invite_id=meFXCp" target="_blank" rel="noopener noreferrer">
+          <div class="row-main">
+            <div class="row-title-line">
+              <span class="row-title" data-copy="cephalon">端脑云</span>
+              <span class="row-tag" data-copy="mirrorInvite">邀请链接</span>
+            </div>
+            <span class="row-desc" data-copy="cephalonDesc">ComfyUI 全能镜像，内容与 V6 整合包同步。</span>
+          </div>
+          <span class="row-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. Prompt Handbooks -->
+    <section class="sub-section" id="prompts" aria-labelledby="prompts-title">
+      <div class="section-head">
+        <h2 id="prompts-title" data-copy="promptTitle">提示词手记</h2>
+        <a class="section-link" href="https://dcn8q5lcfe3s.feishu.cn/wiki/QnTawvsUDinRU5k0t6rcOuvBnBc" target="_blank" rel="noopener noreferrer" data-copy="promptCatalog">打开飞书总目录 ↗</a>
+      </div>
+      <div class="prompt-cols">
+        <div class="prompt-box">
+          <h3 data-copy="promptImage">图像生成与编辑</h3>
+          <ul>
+            <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/NWDEwUb3ri6vCJkSumucFThHn8P" target="_blank" rel="noopener noreferrer"><span data-copy="promptH3Image">MiniMax H3 Image 提示词</span><span>↗</span></a></li>
+            <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/ZSFUwIp2GiQzGXkwKYWc7LtnnCc" target="_blank" rel="noopener noreferrer"><span data-copy="promptFlux3">Flux.3 Klein 提示词</span><span>↗</span></a></li>
+            <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/VtdQwpCMoicKsAkHr0zcTpW3npg" target="_blank" rel="noopener noreferrer"><span data-copy="promptNano">Nano Banana 图像编辑</span><span>↗</span></a></li>
+            <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/OMN2wI9PKi17fvk6ZD6cHUu8nKG" target="_blank" rel="noopener noreferrer"><span data-copy="promptKontext">Flux Kontext 提示词手册</span><span>↗</span></a></li>
+          </ul>
+          <details>
+            <summary data-copy="promptMoreImage">+ 更多图像提示词（7 篇）</summary>
+            <ul>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/GaYGwlH9fidMLekYSkgcOteknBc" target="_blank" rel="noopener noreferrer"><span data-copy="promptKontextSystem">生图和 Kontext 编辑指令</span><span>↗</span></a></li>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/YIW8w4Z8PiqEtBkdFbMcyFAonDd" target="_blank" rel="noopener noreferrer"><span data-copy="promptDessert">甜点动物提示词模板</span><span>↗</span></a></li>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/POJWw9qfMix4bskPOrcc6FhenBf" target="_blank" rel="noopener noreferrer"><span data-copy="promptFlux2Text">Flux 2 文生图系统指令</span><span>↗</span></a></li>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/JhBjwpuDOiMsBmknWnKcCVsDnue" target="_blank" rel="noopener noreferrer"><span data-copy="promptFlux2Reference">Flux 2 图像参考提示词</span><span>↗</span></a></li>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/Q1AEwKxbAi0JegkMFM9cX6S7nmc" target="_blank" rel="noopener noreferrer"><span data-copy="promptFlux2Klein">Flux.2 Klein 提示词</span><span>↗</span></a></li>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/OLLewKEPZiaT1RkKKqSc2GINn9d" target="_blank" rel="noopener noreferrer"><span data-copy="promptIdeogram">Ideogram 4 提示词</span><span>↗</span></a></li>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/Iniiwlt62iCN50kb2E6cfhnXnQt" target="_blank" rel="noopener noreferrer"><span data-copy="promptKrea">Krea 2 提示词</span><span>↗</span></a></li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="prompt-box">
+          <h3 data-copy="promptVideo">视频生成与转绘</h3>
+          <ul>
+            <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/T7oow83vaiFEH5kQaKHcTX3Snah" target="_blank" rel="noopener noreferrer"><span data-copy="promptH3Video">MiniMax H3 提示词指令</span><span>↗</span></a></li>
+            <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/FV0Iw56ptisRhck2VOac3eovnHd" target="_blank" rel="noopener noreferrer"><span data-copy="promptH3Examples">MiniMax H3 提示词示例</span><span>↗</span></a></li>
+            <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/ZhHxw4l9lihzuXkIRjQcCZ7jnud" target="_blank" rel="noopener noreferrer"><span data-copy="promptH3Context">H3 Context Loop 分镜指令</span><span>↗</span></a></li>
+            <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/PSquwLJnuigFd9kmjNPcpGrUnae" target="_blank" rel="noopener noreferrer"><span data-copy="promptLtx25">LTX 2.5 提示词润色</span><span>↗</span></a></li>
+            <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/JxnwwvuFJiBmMhkGPXwctq0Fnhh" target="_blank" rel="noopener noreferrer"><span data-copy="promptScail">SCAIL-2 提示词手册</span><span>↗</span></a></li>
+          </ul>
+          <details>
+            <summary data-copy="promptMoreVideo">+ 更多视频提示词（2 篇）</summary>
+            <ul>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/N6HywcQZPi2xe5kHOBYcfaOWnwh" target="_blank" rel="noopener noreferrer"><span data-copy="promptLtx2">LTX-2 系统提示词</span><span>↗</span></a></li>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/KozFwXhLuiUxNFkohrWcULxQnIb" target="_blank" rel="noopener noreferrer"><span data-copy="promptBernini">Bernini 节点系统提示词</span><span>↗</span></a></li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Open Source -->
+    <section class="sub-section" id="open-source" aria-labelledby="open-source-title">
+      <div class="section-head">
+        <h2 id="open-source-title" data-copy="openSourceTitle">我写的工具</h2>
+        <a class="section-link" href="https://github.com/MieMieeeee" target="_blank" rel="noopener noreferrer" data-copy="allRepos">全部 GitHub 仓库 ↗</a>
+      </div>
+      <div class="index-list">
+        <a class="index-row" href="https://github.com/MieMieeeee/ComfyUI-Mie-Package-Launcher" target="_blank" rel="noopener noreferrer">
+          <div class="row-main">
+            <div class="row-title-line">
+              <span class="row-title" data-copy="launcherTitle">ComfyUI 整合包启动器</span>
+              <span class="row-tag">GITHUB</span>
+            </div>
+            <span class="row-desc" data-copy="launcherDesc">图形化启动、切换预设与管理插件</span>
+          </div>
+          <span class="row-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="index-row" href="https://github.com/MieMieeeee/ComfyUI-MieNodes" target="_blank" rel="noopener noreferrer">
+          <div class="row-main">
+            <div class="row-title-line">
+              <span class="row-title">ComfyUI-MieNodes</span>
+              <span class="row-tag">GITHUB</span>
+            </div>
+            <span class="row-desc" data-copy="nodesDesc">用于循环、批处理的 ComfyUI 节点</span>
+          </div>
+          <span class="row-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="index-row" href="https://github.com/MieMieeeee/comfyui-agent-skill" target="_blank" rel="noopener noreferrer">
+          <div class="row-main">
+            <div class="row-title-line">
+              <span class="row-title">ComfyUI Agent Skill</span>
+              <span class="row-tag">GITHUB</span>
+            </div>
+            <span class="row-desc" data-copy="agentDesc">让 AI Agent 运行本地 ComfyUI 工作流</span>
+          </div>
+          <span class="row-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="telemetry-footer" style="margin-top: 44px;">
+      <div class="tele-row">
+        <div class="tele-group">
+          <span><i class="tele-dot" aria-hidden="true"></i>SWEETVALBERRY LIBRARY</span>
+          <span id="tele-time">--:--:--</span>
+        </div>
+        <button type="button" class="sound-btn" id="sound-toggle" aria-pressed="false">SOUND: OFF</button>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

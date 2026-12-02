@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-copy="docTitle">黎黎原上咩 · AI 视频教程与 ComfyUI 工具</title>
+  <meta name="description" content="黎黎原上咩（SweetValberry）：AI 视频教程创作者，分享作品提示词、ComfyUI V9 整合包与开源工具。">
+  <meta name="theme-color" content="#3f88f8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="neue.css">
+  <script src="neue.js" defer></script>
+</head>
+<body>
+  <!-- Fixed Backdrop: Cobalt Blueprint Cutting Mat + Procedural Torn Cream Sheet -->
+  <div class="backdrop-layer" aria-hidden="true">
+    <canvas id="blueprint-canvas"></canvas>
+    <canvas id="sheet-canvas"></canvas>
+  </div>
+
+  <!-- Tactile Paper-Fiber Grain Overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Draggable & Throwable Mixed-Media Collage Cutouts Along the Torn Rims -->
+  <div class="collage-layer" aria-hidden="true">
+    <!-- Cutout 1: Perforated Cream Memo Stub + Avatar Photo -->
+    <div class="collage-bit drift-a" data-bit="bit-01">
+      <div class="bit-drift">
+        <div class="bit-memo">
+          <div class="bit-memo-photo">
+            <img src="assets/avatar.jpg" alt="" width="150" height="150" draggable="false">
+          </div>
+          <div class="bit-memo-cap">
+            <span>MIE · 2026</span>
+            <span>NO.01</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cutout 2: Hand-Torn Meadow-Green & Blush-Pink Stitched Waveform Scrap -->
+    <div class="collage-bit drift-b" data-bit="bit-02">
+      <div class="bit-drift">
+        <div class="bit-wave">
+          <svg viewBox="0 0 180 124" width="168" height="116" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 34 L28 28 L52 33 L76 25 L106 30 L138 23 L166 28 L172 52 L168 88 L174 106 L142 114 L108 109 L72 115 L36 108 L12 113 L6 78 Z" fill="#f4b5b0"/>
+            <path d="M16 18 L44 12 L74 19 L104 11 L136 16 L160 12 L166 44 L161 78 L165 98 L132 103 L96 97 L62 104 L26 96 L12 100 L16 62 Z" fill="#6cc882"/>
+            <path d="M16 18 L44 12 L74 19 L104 11 L136 16 L160 12" stroke="rgba(255,255,255,0.65)" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M24 27 H152" stroke="#fdfbf5" stroke-width="1.6" stroke-dasharray="5 5" stroke-linecap="round" opacity="0.9"/>
+            <path d="M22 90 H150" stroke="#fdfbf5" stroke-width="1.6" stroke-dasharray="5 5" stroke-linecap="round" opacity="0.9"/>
+            <path d="M24 58 L38 58 L46 39 L56 76 L67 44 L78 72 L89 34 L101 80 L113 46 L124 68 L134 52 L143 60 L154 60" stroke="#1d1b17" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="89" cy="34" r="3.2" fill="#fdfbf5" stroke="#1d1b17" stroke-width="1.8"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cutout 3: Multi-Layer Mixed-Media Torn Paper Swatch Collage -->
+    <div class="collage-bit drift-a" data-bit="bit-03">
+      <div class="bit-drift">
+        <div class="bit-patch">
+          <svg viewBox="0 0 216 154" width="204" height="145" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 24 L56 16 L98 22 L144 14 L188 22 L198 62 L192 104 L198 134 L156 142 L106 135 L58 144 L16 132 L12 86 Z" fill="#f7dc79"/>
+            <path d="M28 54 L88 48 L142 54 L184 47 L187 82 L140 88 L82 82 L24 88 Z" fill="#3b5bf0"/>
+            <path d="M128 20 L182 14 L204 34 L196 76 L146 72 L124 50 Z" fill="#f2845c"/>
+            <path d="M22 92 L76 86 L98 106 L90 138 L34 142 L14 118 Z" fill="#63c7b2"/>
+            <path d="M68 10 L122 6 L126 30 L72 34 Z" fill="#fdfbf5" opacity="0.92"/>
+            <path d="M40 68 H168" stroke="#fdfbf5" stroke-width="1.8" stroke-dasharray="6 5" stroke-linecap="round"/>
+            <path d="M138 36 L152 50 M152 36 L138 50" stroke="#1d1b17" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M164 38 L178 52 M178 38 L164 52" stroke="#1d1b17" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="56" cy="114" r="9" stroke="#1d1b17" stroke-width="2.2"/>
+            <circle cx="56" cy="114" r="3" fill="#1d1b17"/>
+            <text x="114" y="122" fill="#1d1b17" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" letter-spacing="1.2">V9 · CUT</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cutout 4: Die-Cut White-Bordered Excalidraw Lamb Sticker -->
+    <div class="collage-bit drift-b" data-bit="bit-04">
+      <div class="bit-drift">
+        <div class="bit-lamb">
+          <span class="bit-lamb-baa">咩~ ✦</span>
+          <svg viewBox="0 0 108 92" width="122" height="104" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <path id="sticker-lamb-wool" d="M16 28 Q16 20 25 21 Q29 13 36 18 Q43 12 49 19 Q58 17 62 25 Q66 29 61 35 Q67 41 61 47 Q59 54 50 53 Q45 58 38 54 Q32 59 25 53 Q16 55 13 47 Q6 44 10 36 Q8 31 16 28Z"/>
+              <clipPath id="sticker-lamb-clip"><use href="#sticker-lamb-wool"/></clipPath>
+            </defs>
+            <g transform="translate(10, 10)" stroke="#fdfbf5" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" fill="#fdfbf5">
+              <path d="M14 36 Q7 36 5 29 Q4 25 7 26 Q10 31 16 30"/>
+              <path d="M22 47 L21 61 Q17 62 18 65 L25 65 Q27 60 30 51 M44 51 L44 64 L50 65 Q52 64 49 61 L51 49 M55 48 Q57 52 64 54 L68 50 Q66 47 63 50 L61 46"/>
+              <use href="#sticker-lamb-wool"/>
+              <path d="M71 25 Q76 17 84 17 Q83 26 76 30Z"/>
+              <path d="M58 29 Q60 22 68 22 Q76 22 77 32 Q84 35 81 40 Q78 46 70 46 Q62 45 59 40 Q56 35 58 29Z"/>
+              <path d="M64 25 Q55 22 51 28 Q54 37 60 35 Q65 32 66 28"/>
+            </g>
+            <g transform="translate(10, 10)" stroke="#1d1b17" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M14 36 Q7 36 5 29 Q4 25 7 26 Q10 31 16 30" fill="#fffdfa"/>
+              <path d="M22 47 L21 61 Q17 62 18 65 L25 65 Q27 60 30 51 M44 51 L44 64 L50 65 Q52 64 49 61 L51 49 M55 48 Q57 52 64 54 L68 50 Q66 47 63 50 L61 46" fill="#fffdfa"/>
+              <use href="#sticker-lamb-wool" fill="#fffdfa" stroke="none"/>
+              <path d="M8 49 28 61 M9 43 36 60 M14 41 45 60 M20 39 55 60 M28 39 63 58 M35 37 68 55 M43 36 69 51 M53 37 69 47" clip-path="url(#sticker-lamb-clip)" fill="none" stroke="#3b5bf0" stroke-width="1" opacity=".52"/>
+              <use href="#sticker-lamb-wool" fill="none"/>
+              <path d="M16 25 Q20 18 26 20 Q31 13 37 17 M11 38 Q7 46 15 48 M27 55 Q32 60 39 56 Q45 58 51 54" fill="none" stroke-width="1" opacity=".45"/>
+              <path d="M71 25 Q76 17 84 17 Q83 26 76 30Z" fill="#fffdfa"/>
+              <path d="M58 29 Q60 22 68 22 Q76 22 77 32 Q84 35 81 40 Q78 46 70 46 Q62 45 59 40 Q56 35 58 29Z" fill="#fffdfa"/>
+              <path d="M64 25 Q55 22 51 28 Q54 37 60 35 Q65 32 66 28" fill="#f7d5d2"/>
+              <path d="M56 29 59 32 M59 27 62 30" stroke="#c93b55" stroke-width="1.05"/>
+              <path d="M64 23 Q63 18 67 18 Q71 18 72 21 Q75 20 75 23" fill="#fffdfa"/>
+              <path d="M22 32 Q25 28 28 31 M36 25 Q40 21 43 24 M34 42 Q38 39 40 42" fill="none" stroke-width="1.55"/>
+              <path d="m74 39 3 1.8 3-2" fill="none" stroke-width="1.45"/>
+              <path d="m69 36 2 1.2m-3.2 .3 1.7 1.2" stroke="#c93b55" stroke-width="1.1"/>
+              <path d="M71 31.5q1.9-.2 1.8 1.7-.2 1.6-1.55 1.3-1.3-.2-1.15-1.7.1-.8.9-1.3Z" fill="#1d1b17" stroke="none"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Foreground Editorial Page on the Continuous Torn Paper Sheet -->
+  <div class="page" id="top">
+    <header class="bar rise" style="--d: 40ms">
+      <a class="brand" href="#top" aria-label="SweetValberry">
+        <svg viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 10 C7 6, 12 4, 15 6 C17 3.5, 22 4.5, 22 8.5 C25 8.5, 26 12, 23.5 14"/>
+          <path d="M10 12.5 C8.5 16.5, 11 21, 16 21 C21 21, 23.5 16.5, 22 12.5"/>
+          <path d="M9.5 12 C6.2 11.5, 4.5 13.5, 6 15.5 C7.2 16.8, 9 15.8, 10 14.5"/>
+          <path d="M22.5 12 C25.8 11.5, 27.5 13.5, 26 15.5 C24.8 16.8, 23 15.8, 22 14.5"/>
+          <circle cx="13.5" cy="15.2" r="1" fill="currentColor" stroke="none"/>
+          <circle cx="18.5" cy="15.2" r="1" fill="currentColor" stroke="none"/>
+          <path d="M15 17.8 L16 18.7 L17 17.8" stroke-width="1.4"/>
+        </svg>
+        <span>SweetValberry<sup>™</sup></span>
+      </a>
+
+      <div class="bar-right">
+        <span class="live-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="live-text" data-copy="liveStatus">持续更新中</span>
+        </span>
+
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="zh" aria-pressed="true">中</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="sheet-column">
+      <!-- Clean, Airy Centered Hero -->
+      <section class="hero" aria-labelledby="hero-headline">
+        <p class="eyebrow rise" style="--d: 80ms" data-copy="eyebrow">AI 创作 · 教程 · 开源工具</p>
+
+        <h1 id="hero-headline" class="hero-name rise" style="--d: 150ms" data-copy="displayName">黎黎原上咩</h1>
+
+        <p class="hero-sub rise" style="--d: 220ms">
+          <span data-copy="heroSubPrefix">B 站 / YouTube 的 </span><span class="accent" data-copy="heroSubAccent">AI 视觉创作者</span><span data-copy="heroSubSuffix">，分享用开源模型做 AI 图片与视频的保姆级教程、一键整合包和自研工具。</span>
+        </p>
+
+        <!-- Inline Animated Excalidraw Lamb Writing "mie" & Booping the Cobalt Dot -->
+        <div class="sig-center rise" style="--d: 280ms">
+          <div class="sheep-sig-canvas" id="sheep-sig-canvas" role="button" tabindex="0" aria-label="重播小羊签名或轻拍小羊">
+            <span class="sheep-baa" id="sheep-baa" aria-hidden="true">咩~ ✦</span>
+            <svg class="sheep-sig-svg" viewBox="0 0 264 78" aria-hidden="true">
+              <defs>
+                <path id="lamb-wool" d="M16 28 Q16 20 25 21 Q29 13 36 18 Q43 12 49 19 Q58 17 62 25 Q66 29 61 35 Q67 41 61 47 Q59 54 50 53 Q45 58 38 54 Q32 59 25 53 Q16 55 13 47 Q6 44 10 36 Q8 31 16 28Z"/>
+                <clipPath id="lamb-wool-clip"><use href="#lamb-wool"/></clipPath>
+              </defs>
+
+              <path id="mie-path" class="mie-stroke" d="M 16 54 C 20 30, 26 28, 28 52 C 33 28, 42 28, 45 52 C 51 28, 60 28, 63 52 C 69 54, 77 45, 82 32 C 81 44, 82 54, 90 54 C 101 54, 114 44, 118 35 C 122 27, 110 25, 106 36 C 102 48, 114 57, 134 51 C 142 48, 148 45, 154 46" />
+              <circle id="mie-dot" class="mie-dot" cx="84" cy="20" r="3.4" />
+
+              <g id="sheep-actor" class="sheep-actor" transform="translate(16, 56)">
+                <g class="lamb-body">
+                  <g transform="translate(-26, -40) scale(0.62)">
+                    <g stroke="#1d1b17" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round">
+                      <path d="M14 36 Q7 36 5 29 Q4 25 7 26 Q10 31 16 30" fill="#fffdfa"/>
+                      <path d="M22 47 L21 61 Q17 62 18 65 L25 65 Q27 60 30 51 M44 51 L44 64 L50 65 Q52 64 49 61 L51 49 M55 48 Q57 52 64 54 L68 50 Q66 47 63 50 L61 46" fill="#fffdfa"/>
+                      <use href="#lamb-wool" fill="#fffdfa" stroke="none"/>
+                      <path d="M8 49 28 61 M9 43 36 60 M14 41 45 60 M20 39 55 60 M28 39 63 58 M35 37 68 55 M43 36 69 51 M53 37 69 47" clip-path="url(#lamb-wool-clip)" fill="none" stroke="#3b5bf0" stroke-width="1" opacity=".5"/>
+                      <use href="#lamb-wool" fill="none"/>
+                      <path d="M16 25 Q20 18 26 20 Q31 13 37 17 M11 38 Q7 46 15 48 M27 55 Q32 60 39 56 Q45 58 51 54" fill="none" stroke-width="1" opacity=".45"/>
+                      <path class="lamb-ear-back" d="M71 25 Q76 17 84 17 Q83 26 76 30Z" fill="#fffdfa"/>
+                      <path d="M58 29 Q60 22 68 22 Q76 22 77 32 Q84 35 81 40 Q78 46 70 46 Q62 45 59 40 Q56 35 58 29Z" fill="#fffdfa"/>
+                      <g class="lamb-ear-front">
+                        <path d="M64 25 Q55 22 51 28 Q54 37 60 35 Q65 32 66 28" fill="#f7d5d2"/>
+                        <path d="M56 29 59 32 M59 27 62 30" stroke="#c93b55" stroke-width="1.05"/>
+                      </g>
+                      <path d="M64 23 Q63 18 67 18 Q71 18 72 21 Q75 20 75 23" fill="#fffdfa"/>
+                      <path d="M22 32 Q25 28 28 31 M36 25 Q40 21 43 24 M34 42 Q38 39 40 42" fill="none" stroke-width="1.55"/>
+                      <path d="m74 39 3 1.8 3-2" fill="none" stroke-width="1.45"/>
+                      <path d="m69 36 2 1.2m-3.2 .3 1.7 1.2" stroke="#c93b55" stroke-width="1.1"/>
+                    </g>
+                    <path class="lamb-eye" d="M71 31.5q1.9-.2 1.8 1.7-.2 1.6-1.55 1.3-1.3-.2-1.15-1.7.1-.8.9-1.3Z" fill="#1d1b17"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Dual Primary Entry Pill -->
+        <div class="action-pill rise" style="--d: 340ms">
+          <a class="pill-cta" href="#tutorials">
+            <span data-copy="heroPrimaryCta">看我的教程</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a class="pill-secondary" href="#resources">
+            <span data-copy="heroSecondaryCta">下载与资料</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <!-- Subtle Creator Profile Links -->
+        <div class="social-strip rise" style="--d: 390ms">
+          <a href="https://space.bilibili.com/449342345" target="_blank" rel="noopener noreferrer">
+            <span data-copy="pillBilibili">B 站</span> ↗
+          </a>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <a href="https://www.youtube.com/@SweetValberry" target="_blank" rel="noopener noreferrer">
+            YouTube ↗
+          </a>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <a href="https://github.com/MieMieeeee" target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+        </div>
+
+        <!-- Borderless Tag-Free Rolling Personal Notes (Supports Short Lines & Paragraphs) -->
+        <div class="ticker-wrap rise" style="--d: 440ms" aria-label="近期随记">
+          <div class="ticker-track" id="ticker-track"></div>
+        </div>
+      </section>
+
+      <!-- Section 01: Horizontal Works Showcase (Auto-Scroll + Drag + Arrows; Videos -> Tutorials, Images -> Prompts) -->
+      <section class="paper-section rise" style="--d: 490ms" id="showcase" aria-labelledby="showcase-heading">
+        <div class="sec-head">
+          <div class="sec-title-group">
+            <span class="sec-num">01</span>
+            <h2 id="showcase-heading" data-copy="secShowcase">我的作品</h2>
+          </div>
+          <div class="gallery-controls">
+            <span class="gallery-hint" data-copy="galleryHint">视频进教程 · 图片看提示词</span>
+            <button type="button" class="gal-btn" id="gallery-prev" aria-label="向左滚动">←</button>
+            <button type="button" class="gal-btn" id="gallery-next" aria-label="向右滚动">→</button>
+          </div>
+        </div>
+
+        <div class="gallery-viewport">
+          <div class="gallery-track" id="gallery-track" tabindex="0" aria-label="横向作品展示栏"></div>
+        </div>
+      </section>
+
+      <!-- Section 02: My Tutorials (Chronological Newest -> Oldest, ZH = Bilibili Only, EN = YouTube Only) -->
+      <section class="paper-section rise" style="--d: 540ms" id="tutorials" aria-labelledby="tutorials-heading">
+        <div class="sec-head">
+          <div class="sec-title-group">
+            <span class="sec-num">02</span>
+            <h2 id="tutorials-heading" data-copy="secTutorials">我的教程</h2>
+          </div>
+          <div class="cat-filters" id="tutorial-filters" role="group" aria-label="教程分类"></div>
+        </div>
+
+        <div class="video-rows" id="tutorial-list"></div>
+
+        <div class="list-more">
+          <a id="more-tutorials-link" href="https://space.bilibili.com/449342345/upload/video" target="_blank" rel="noopener noreferrer" data-copy="moreTutorials">去 B 站看全部视频 ↗</a>
+        </div>
+      </section>
+
+      <!-- Section 03: My Resources (Manila Folder Pocket Card) -->
+      <section class="paper-section rise" style="--d: 580ms" id="resources" aria-labelledby="res-heading">
+        <div class="sec-head">
+          <div class="sec-title-group">
+            <span class="sec-num">03</span>
+            <h2 id="res-heading" data-copy="secResources">我的资源</h2>
+          </div>
+        </div>
+
+        <div class="manila-folder">
+          <div class="folder-tab">
+            <span class="folder-tag-dot" aria-hidden="true"></span>
+            <span data-copy="folderTab">COMFYUI · V9 资源袋</span>
+          </div>
+
+          <div class="folder-body">
+            <div class="folder-head">
+              <div>
+                <strong data-copy="bundleTitle">ComfyUI V9 整合包</strong>
+                <small data-copy="bundleDesc">性能版 / 兼容版 / 省心版与配套启动器，开箱即用持续维护。</small>
+              </div>
+              <a class="folder-cta" href="resources.html#bundle-files" data-copy="bundleBtn">下载 V9 整合包 ↗</a>
+            </div>
+
+            <div class="folder-links">
+              <a class="folder-link" href="resources.html#models-download">
+                <div>
+                  <strong data-copy="resModels">模型库</strong>
+                  <small data-copy="resModelsDesc">底模、CLIP、VAE 与常用 LoRA</small>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <a class="folder-link" href="resources.html#workflow-download">
+                <div>
+                  <strong data-copy="resWorkflows">视频工作流</strong>
+                  <small data-copy="resWorkflowsDesc">拖进 ComfyUI 即用的 JSON</small>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <a class="folder-link" href="resources.html#platform-mirrors">
+                <div>
+                  <strong data-copy="resMirrors">云端镜像</strong>
+                  <small data-copy="resMirrorsDesc">青椒云 · Featurize · 端脑云</small>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <a class="folder-link" href="resources.html#prompts">
+                <div>
+                  <strong data-copy="resPrompts">提示词手册</strong>
+                  <small data-copy="resPromptsDesc">H3 · Flux Kontext · LTX 2.5</small>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 04: My Open Source -->
+      <section class="paper-section rise" style="--d: 620ms" id="open-source" aria-labelledby="oss-heading">
+        <div class="sec-head">
+          <div class="sec-title-group">
+            <span class="sec-num">04</span>
+            <h2 id="oss-heading" data-copy="secOss">我的开源</h2>
+          </div>
+          <a class="sec-link" href="https://github.com/MieMieeeee" target="_blank" rel="noopener noreferrer" data-copy="allRepos">全部 GitHub 仓库 ↗</a>
+        </div>
+
+        <div class="oss-grid">
+          <a class="oss-card" href="https://github.com/MieMieeeee/ComfyUI-Mie-Package-Launcher" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="oss-top"><span>LAUNCHER</span><span aria-hidden="true">↗</span></div>
+              <strong data-copy="launcherTitle">ComfyUI 整合包启动器</strong>
+              <small data-copy="launcherDesc">启动 ComfyUI、切换启动预设与管理自定义插件。</small>
+            </div>
+          </a>
+
+          <a class="oss-card" href="https://github.com/MieMieeeee/ComfyUI-MieNodes" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="oss-top"><span>NODES</span><span aria-hidden="true">↗</span></div>
+              <strong>ComfyUI-MieNodes</strong>
+              <small data-copy="nodesDesc">日常工作流里的循环、批处理与实用 ComfyUI 节点。</small>
+            </div>
+          </a>
+
+          <a class="oss-card" href="https://github.com/MieMieeeee/comfyui-agent-skill" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="oss-top"><span>AGENT CLI</span><span aria-hidden="true">↗</span></div>
+              <strong>comfyui-agent-skill</strong>
+              <small data-copy="agentDesc">让 AI Agent 通过命令行自动调度与运行本地 ComfyUI 工作流。</small>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Editorial Poem Footer + Sticker Reset & Sound Synth Toggle -->
+      <footer class="legal-foot rise" style="--d: 660ms">
+        <p class="poem-line" data-copy="heroPoem">未觉池塘春草梦，阶前梧叶已秋声。</p>
+        <div class="foot-meta">
+          <button type="button" class="sound-pill" id="reset-bits" data-copy="resetBits">归位贴纸</button>
+          <button type="button" class="sound-pill" id="sound-toggle" aria-pressed="false">SOUND: OFF</button>
+          <span>© 2026 SweetValberry · 黎黎原上咩</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Image Prompt Inspection Dialog -->
+  <dialog class="prompt-dialog" id="prompt-dialog" aria-labelledby="prompt-title">
+    <div class="prompt-head">
+      <div>
+        <span class="prompt-model" id="prompt-model">MODEL</span>
+        <h2 id="prompt-title">作品提示词</h2>
+      </div>
+      <button type="button" class="video-close" id="prompt-close" aria-label="Close">×</button>
+    </div>
+    <div class="prompt-stage">
+      <img id="prompt-img" src="assets/h3-model-study.webp" alt="">
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-bar">
+        <span class="prompt-label">PROMPT</span>
+        <button type="button" class="copy-prompt-btn" id="copy-prompt-btn" data-copy="copyPrompt">复制提示词</button>
+      </div>
+      <pre class="prompt-code" id="prompt-text"></pre>
+      <div class="prompt-foot">
+        <span id="prompt-note"></span>
+        <a id="prompt-tutorial-link" href="#" target="_blank" rel="noopener noreferrer" hidden data-copy="promptSeeTutorial">看对应教程 ↗</a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

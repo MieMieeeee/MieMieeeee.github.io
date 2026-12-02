@@ -1,0 +1,1074 @@
+/* ============================================================================
+   1. 首屏日常碎碎念（无标签，纯句子或一段话，随时增删修改）
+   ============================================================================ */
+const PERSONAL_NOTES = {
+  zh: [
+    "最近在折腾一个闹钟 APP，把每天起床的小仪式感一点点做出来，写着写着觉得挺有意思的。",
+    "今天有太阳，不过空气不好。",
+    "在尝试用 Agent 做视频，看看能不能把重复调参数的活儿交给它。",
+    "边喝冰美式边跑本地工作流，今天显存稳稳的。",
+  ],
+  en: [
+    "Tinkering with a little alarm clock app lately — turning morning routines into something playful has been surprisingly fun.",
+    "Sunny outside today, though the air isn't great.",
+    "Experimenting with AI agents to help make videos and automate repetitive workflow tweaks.",
+    "Iced coffee and local ComfyUI workflows — zero OOMs so far today.",
+  ],
+};
+
+/* ============================================================================
+   2. 我的作品（横向自动滚动 + 拖拽 + 箭头；视频进教程，图片看提示词）
+   以后有新作品直接往这里加即可
+   ============================================================================ */
+const SHOWCASE_ITEMS = [
+  {
+    type: "video",
+    previewVideo: "assets/feature.mp4",
+    image: "assets/hero-frame.webp",
+    zh: {
+      title: "咖啡馆双猫 · MiniMax H3 多镜头短片",
+      sub: "MiniMax H3 案例",
+      url: "minimax-h3.html",
+      external: false,
+    },
+    en: {
+      title: "Two Cats in a Café · MiniMax H3 Multi-Shot",
+      sub: "MiniMax H3 Clip",
+      url: "minimax-h3.html",
+      external: false,
+    },
+  },
+  {
+    type: "image",
+    image: "assets/h3-model-study.webp",
+    model: "MiniMax H3 Image · 4K",
+    zh: {
+      title: "4K 真实肤质人像测试",
+      sub: "MiniMax H3 Image",
+      prompt: "Close-up editorial portrait photography, natural window daylight, realistic skin texture with subtle pores and fine stray hairs, shallow depth of field, 85mm lens f/1.8, soft film grain, unretouched organic tones, ultra-detailed 4K.",
+      note: "示例提示词结构 · 对应《MiniMax H3 Image 百科全书》4K 人像实测",
+      tutorialUrl: "https://www.bilibili.com/video/BV1xty6zHEtA",
+    },
+    en: {
+      title: "4K Lifelike-Skin Portrait Study",
+      sub: "MiniMax H3 Image",
+      prompt: "Close-up editorial portrait photography, natural window daylight, realistic skin texture with subtle pores and fine stray hairs, shallow depth of field, 85mm lens f/1.8, soft film grain, unretouched organic tones, ultra-detailed 4K.",
+      note: "Sample prompt structure · From the MiniMax H3 Image 4K Encyclopedia",
+      tutorialUrl: "https://www.youtube.com/watch?v=61b_Es9ToqQ",
+    },
+  },
+  {
+    type: "video",
+    image: "assets/dance-work.webp",
+    zh: {
+      title: "一键换角与锁声线 · 视频流程 v2.0",
+      sub: "MiniMax H3 v2.0 教程",
+      url: "https://www.bilibili.com/video/BV1s2nu6sEpD",
+      external: true,
+    },
+    en: {
+      title: "One Dance, Multiple Outfits · Loop Nodes",
+      sub: "ComfyUI Loop Workflow",
+      url: "https://www.youtube.com/watch?v=Icq6ZyZ_ivs",
+      external: true,
+    },
+  },
+  {
+    type: "image",
+    image: "assets/h3-work.webp",
+    model: "MiniMax H3 · Storyboard Frame",
+    zh: {
+      title: "午后骑单车的西装猫 · 分镜帧",
+      sub: "MiniMax H3 场景一致性",
+      prompt: "Two stylish anthropomorphic cats wearing tailored linen suits riding vintage bicycles down a sunlit European cobblestone street, dappled afternoon shadows through plane trees, warm 35mm cinema still, crisp motion details.",
+      note: "示例提示词 · MiniMax H3 场景一致性分镜参考",
+      tutorialUrl: "minimax-h3.html",
+    },
+    en: {
+      title: "Suited Cats Cycling · Storyboard Frame",
+      sub: "MiniMax H3 Consistency",
+      prompt: "Two stylish anthropomorphic cats wearing tailored linen suits riding vintage bicycles down a sunlit European cobblestone street, dappled afternoon shadows through plane trees, warm 35mm cinema still, crisp motion details.",
+      note: "Example prompt · MiniMax H3 scene consistency reference",
+      tutorialUrl: "minimax-h3.html",
+    },
+  },
+  {
+    type: "image",
+    image: "assets/ltx-work.webp",
+    model: "LTX 2.3 · Local ComfyUI",
+    zh: {
+      title: "五只睡衣小猫 · 本地直出质感",
+      sub: "LTX 2.3 模型实测",
+      prompt: "Five adorable kittens wearing pastel striped cotton pajamas sitting in a cozy row on a cream knitted blanket, warm bedside lamp glow, soft fur texture, cinematic shallow focus, natural candid composition.",
+      note: "示例提示词结构 · 对应 LTX 2.3 本地 ComfyUI 实测",
+      tutorialUrl: "https://www.bilibili.com/video/BV1NnXWBrEW7/",
+    },
+    en: {
+      title: "Five Kittens in Pajamas · Local Render",
+      sub: "LTX 2.3 Benchmark",
+      prompt: "Five adorable kittens wearing pastel striped cotton pajamas sitting in a cozy row on a cream knitted blanket, warm bedside lamp glow, soft fur texture, cinematic shallow focus, natural candid composition.",
+      note: "Sample prompt structure · From the LTX 2.3 Encyclopedia",
+      tutorialUrl: "https://www.youtube.com/watch?v=xEUpj51e2A8",
+    },
+  },
+];
+
+/* ============================================================================
+   3. 我的教程（精选：1 条最新 + 近期高播放代表作，不显示日期与时长）
+      中文版仅放 B 站，英文版仅放 YouTube
+   ============================================================================ */
+const TUTORIAL_CATEGORIES = [
+  { key: "all", zh: "全部", en: "All" },
+  { key: "encyclopedia", zh: "模型实测", en: "Model tests" },
+  { key: "workflow", zh: "工作流与分享", en: "Workflows" },
+];
+
+// 中文版：仅 B 站（1 条最新 + 近期播放最高的 3 期）
+const TUTORIALS_ZH = [
+  {
+    category: "workflow",
+    title: "从夯到拉，盘点我的 AI 订阅",
+    desc: "结合日常创作工作流，聊聊我实际在用、值得续费和踩过坑的 AI 订阅服务。",
+    tag: "最新",
+    url: "https://www.bilibili.com/video/BV1qu1jzgEzw",
+    external: true,
+  },
+  {
+    category: "workflow",
+    title: "MiniMax H3 从想法到落地视频流程 v2.0：创建数字资产方便一键换角，锁定声线跨场景不出戏",
+    desc: "用数字资产库实现一键换角，跨镜头锁定角色声线，完整串联多镜头短片工作流。",
+    tag: "精选 · 工作流",
+    url: "https://www.bilibili.com/video/BV1s2nu6sEpD",
+    external: true,
+  },
+  {
+    category: "encyclopedia",
+    title: "Qwen Image 2.1 百科全书：同时支持生图和编辑，效果不错，显存需求低，运行速度快，值得一用！",
+    desc: "全面拆解 Qwen Image 2.1 的生图与图像编辑表现、低显存配置及本地工作流。",
+    tag: "精选 · 模型实测",
+    url: "https://www.bilibili.com/video/BV1shaz6TEQh",
+    external: true,
+  },
+  {
+    category: "encyclopedia",
+    title: "MiniMax H3 加速方案大横评：推荐 Pika 6 步 或 FastH3 Omni 做一阶段采样，TaoMate 3 步做二阶段放大",
+    desc: "实测多套 MiniMax H3 加速组合，把采样耗时压缩到原本的五分之一左右。",
+    tag: "精选 · 模型实测",
+    url: "https://www.bilibili.com/video/BV1AsxD6JEJJ",
+    external: true,
+  },
+];
+
+// 英文版：仅 YouTube（1 条最新 + 近期代表作）
+const TUTORIALS_EN = [
+  {
+    category: "encyclopedia",
+    title: "MiniMax H3 Image: Generate a 4K Ultra-Clear, Lifelike-Skin Image Without Stepping on Any Landmines",
+    desc: "Complete ComfyUI walkthrough for sharp 4K portraits and natural skin texture.",
+    tag: "LATEST",
+    url: "https://www.youtube.com/watch?v=61b_Es9ToqQ",
+    external: true,
+  },
+  {
+    category: "encyclopedia",
+    title: "How to Upscale a Video? Is the RelayVSR Worth Trying? vs RTX VSR, SeedVR2, and Second-Pass Sampling",
+    desc: "Side-by-side video upscaling showdown across RelayVSR, RTX VSR, SeedVR2, H3 & LTX.",
+    tag: "POPULAR",
+    url: "https://www.youtube.com/watch?v=jglJJOo88kc",
+    external: true,
+  },
+  {
+    category: "encyclopedia",
+    title: "FLUX3 Image Klein: A Cost-Effective Text-to-Image & Editing Model in the Same Lane as Qwen Image 2.1",
+    desc: "Hands-on review comparing FLUX3 Image Klein and Qwen Image 2.1 for local workflows.",
+    tag: "POPULAR",
+    url: "https://www.youtube.com/watch?v=mmKyhpA_3kA",
+    external: true,
+  },
+  {
+    category: "workflow",
+    title: "MiniMax H3: From One Line to a Full Video",
+    desc: "Turn a single premise into a multi-shot short with MiniMax H3 and local ComfyUI loops.",
+    tag: "WORKFLOW",
+    url: "minimax-h3.html",
+    external: false,
+  },
+];
+
+const english = {
+  docTitle: "SweetValberry · AI Video & Image Tutorials, ComfyUI Tools",
+  liveStatus: "UPDATING",
+  eyebrow: "AI CREATION · TUTORIALS · OPEN SOURCE",
+  displayName: "SweetValberry",
+  heroSubPrefix: "AI video & image creator on YouTube & Bilibili — sharing ",
+  heroSubAccent: "ComfyUI",
+  heroSubSuffix: " tutorials, one-click local bundles, and open-source tools.",
+  heroPrimaryCta: "Watch my tutorials",
+  heroSecondaryCta: "Downloads & guides",
+  pillBilibili: "Bilibili",
+  secShowcase: "My Works",
+  galleryHint: "Videos → Tutorials · Images → Prompts",
+  secTutorials: "My Tutorials",
+  moreTutorials: "Browse all videos on YouTube ↗",
+  secResources: "My Resources",
+  folderTab: "COMFYUI · V9 ARCHIVE",
+  bundleTitle: "ComfyUI V9 Bundle",
+  bundleDesc: "Performance, compatibility & preloaded editions with custom launcher.",
+  bundleBtn: "Download V9 bundle ↗",
+  resModels: "Model Library",
+  resModelsDesc: "Checkpoints, CLIP, VAEs & LoRAs",
+  resWorkflows: "Workflow JSONs",
+  resWorkflowsDesc: "Import-ready video workflows",
+  resMirrors: "Cloud GPU Mirrors",
+  resMirrorsDesc: "Qingjiao · Featurize · Cephalon",
+  resPrompts: "Prompt Handbooks",
+  resPromptsDesc: "H3 · Flux Kontext · LTX 2.5",
+  secOss: "Open Source",
+  allRepos: "All GitHub repos ↗",
+  launcherTitle: "ComfyUI Package Launcher",
+  launcherDesc: "Launch ComfyUI, switch presets & manage custom plugins.",
+  nodesDesc: "Everyday ComfyUI utility nodes for loops & batch workflows.",
+  agentDesc: "Let AI agents execute local ComfyUI workflows through a CLI.",
+  heroPoem: "Before the dream of spring grass fades, autumn whispers in the leaves by the steps.",
+  resetBits: "Reset stickers",
+  copyPrompt: "Copy prompt",
+  promptSeeTutorial: "Watch tutorial ↗",
+};
+
+const motionReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* ============================================================================
+   TINY WEB AUDIO SYNTH
+   ============================================================================ */
+let soundOn = false;
+let audioCtx = null;
+function ensureAudio() {
+  if (!soundOn) return null;
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+  return audioCtx;
+}
+const SoundFX = {
+  tick() {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(720, ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.025);
+    g.gain.setValueAtTime(0.032, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.03);
+    o.connect(g).connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + 0.032);
+  },
+  sparkle() {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    [659.25, 880, 1174.66].forEach((freq, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      const t = ctx.currentTime + i * 0.042;
+      o.type = "sine";
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.038, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+      o.connect(g).connect(ctx.destination);
+      o.start(t); o.stop(t + 0.18);
+    });
+  },
+  bounce(speed = 8) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine";
+    const vol = Math.min(0.045, Math.max(0.012, speed * 0.0022));
+    o.frequency.setValueAtTime(240 + Math.min(220, speed * 12), ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(110, ctx.currentTime + 0.055);
+    g.gain.setValueAtTime(vol, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.06);
+    o.connect(g).connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + 0.065);
+  },
+};
+
+const soundBtn = document.getElementById("sound-toggle");
+soundBtn?.addEventListener("click", () => {
+  soundOn = !soundOn;
+  soundBtn.setAttribute("aria-pressed", String(soundOn));
+  soundBtn.textContent = soundOn ? "SOUND: ON" : "SOUND: OFF";
+  if (soundOn) SoundFX.sparkle();
+});
+
+/* ============================================================================
+   ANIMATED BLUEPRINT GRID
+   ============================================================================ */
+const gridCanvas = document.getElementById("blueprint-canvas");
+if (gridCanvas) {
+  const ctx = gridCanvas.getContext("2d");
+  let w = 0, h = 0;
+  const start = performance.now();
+  const dur = motionReduced.matches ? 1 : 1150;
+
+  function resizeGrid() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    gridCanvas.width = w * dpr;
+    gridCanvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawGrid(1);
+  }
+
+  function drawGrid(progress) {
+    ctx.clearRect(0, 0, w, h);
+    const cell = Math.max(48, Math.round(w * 0.05));
+    const cx = w * 0.5;
+    const cy = h * 0.5;
+    ctx.strokeStyle = "rgba(86, 204, 255, 0.7)";
+    ctx.lineWidth = 1.6;
+
+    const cols = Math.ceil(w / cell) + 2;
+    const rows = Math.ceil(h / cell) + 2;
+    const offsetX = cx % cell;
+    const offsetY = cy % cell;
+
+    for (let i = -1; i <= cols; i++) {
+      const x = Math.round(offsetX + (i - Math.floor(cols / 2)) * cell + cx - offsetX) + 0.5;
+      const dist = Math.abs(x - cx) / (w * 0.5 + 1);
+      const p = Math.max(0, Math.min(1, (progress - dist * 0.35) / 0.65));
+      if (p <= 0) continue;
+      const ease = 1 - Math.pow(1 - p, 3);
+      const fromTop = i % 2 === 0;
+      ctx.beginPath();
+      if (fromTop) { ctx.moveTo(x, 0); ctx.lineTo(x, h * ease); }
+      else { ctx.moveTo(x, h); ctx.lineTo(x, h * (1 - ease)); }
+      ctx.stroke();
+    }
+
+    for (let j = -1; j <= rows; j++) {
+      const y = Math.round(offsetY + (j - Math.floor(rows / 2)) * cell + cy - offsetY) + 0.5;
+      const dist = Math.abs(y - cy) / (h * 0.5 + 1);
+      const p = Math.max(0, Math.min(1, (progress - dist * 0.35) / 0.65));
+      if (p <= 0) continue;
+      const ease = 1 - Math.pow(1 - p, 3);
+      const fromLeft = j % 2 === 0;
+      ctx.beginPath();
+      if (fromLeft) { ctx.moveTo(0, y); ctx.lineTo(w * ease, y); }
+      else { ctx.moveTo(w, y); ctx.lineTo(w * (1 - ease), y); }
+      ctx.stroke();
+    }
+  }
+
+  resizeGrid();
+  window.addEventListener("resize", resizeGrid, { passive: true });
+
+  if (!motionReduced.matches) {
+    (function animGrid(now) {
+      const p = Math.min(1, (now - start) / dur);
+      drawGrid(p);
+      if (p < 1) requestAnimationFrame(animGrid);
+    })(start);
+  }
+}
+
+/* ============================================================================
+   PROCEDURAL ORGANIC TORN-PAPER SHEET CURTAIN REVEAL
+   ============================================================================ */
+const sheetCanvas = document.getElementById("sheet-canvas");
+if (sheetCanvas) {
+  const ctx = sheetCanvas.getContext("2d");
+  let w = 0, h = 0;
+  let reveal = motionReduced.matches ? 1 : 0;
+  const startTime = performance.now() + 180;
+  const revealDur = 1280;
+
+  function hash1(n) {
+    const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+    return x - Math.floor(x);
+  }
+  function vnoise(t) {
+    const i = Math.floor(t);
+    const f = t - i;
+    const u = f * f * (3 - 2 * f);
+    return hash1(i) * (1 - u) + hash1(i + 1) * u;
+  }
+  function fbm(y, seed) {
+    let val = 0;
+    val += (vnoise(y * 0.0055 + seed) - 0.5) * 42;
+    val += (vnoise(y * 0.022 + seed * 2.3) - 0.5) * 16;
+    val += (vnoise(y * 0.085 + seed * 4.7) - 0.5) * 5.5;
+    return val;
+  }
+
+  function resizeSheet() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    sheetCanvas.width = w * dpr;
+    sheetCanvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawSheet();
+  }
+
+  function drawSheet() {
+    ctx.clearRect(0, 0, w, h);
+    if (reveal <= 0.005) return;
+
+    const ease = 1 - Math.pow(1 - reveal, 3.2);
+    const scrollShift = window.scrollY * 0.85;
+    const fullW = w <= 760 ? w * 0.96 : Math.min(920, Math.max(740, w * 0.66));
+    const currentHalfW = (fullW * 0.5) * ease;
+    const centerX = w * 0.5 + (w > 960 ? w * 0.012 : 0);
+    const edgeAmp = w <= 760 ? 0.55 : 1;
+    const step = 6;
+
+    ctx.save();
+    ctx.beginPath();
+    for (let y = -12; y <= h + 12; y += step) {
+      const lx = centerX - currentHalfW + fbm(y + scrollShift, 11.4) * ease * edgeAmp;
+      if (y === -12) ctx.moveTo(lx, y);
+      else ctx.lineTo(lx, y);
+    }
+    for (let y = h + 12; y >= -12; y -= step) {
+      const rx = centerX + currentHalfW + fbm(y + scrollShift, 47.9) * ease * edgeAmp;
+      ctx.lineTo(rx, y);
+    }
+    ctx.closePath();
+
+    ctx.shadowColor = "rgba(14, 34, 86, 0.28)";
+    ctx.shadowBlur = 28;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 8;
+    ctx.fillStyle = "#fdfbf5";
+    ctx.fill();
+
+    ctx.shadowColor = "transparent";
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  resizeSheet();
+  window.addEventListener("resize", resizeSheet, { passive: true });
+  window.addEventListener("scroll", drawSheet, { passive: true });
+
+  if (!motionReduced.matches) {
+    (function animSheet(now) {
+      if (now >= startTime) {
+        reveal = Math.min(1, (now - startTime) / revealDur);
+        drawSheet();
+      }
+      if (reveal < 1) requestAnimationFrame(animSheet);
+    })(performance.now());
+  } else {
+    drawSheet();
+  }
+}
+
+setTimeout(() => document.body.classList.add("ready"), motionReduced.matches ? 0 : 480);
+
+/* ============================================================================
+   DRAGGABLE & THROWABLE COLLAGE CUTOUTS WITH BOUNCE PHYSICS
+   ============================================================================ */
+const collageBits = [...document.querySelectorAll(".collage-bit")];
+const bitStates = [];
+
+function homePositions() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const paperHalf = Math.min(920, Math.max(740, w * 0.66)) * 0.5;
+  const leftEdge = Math.max(20, w * 0.5 - paperHalf);
+  const rightEdge = Math.min(w - 20, w * 0.5 + paperHalf);
+
+  return {
+    "bit-01": { x: Math.max(18, leftEdge - 66), y: Math.max(74, h * 0.14) },
+    "bit-02": { x: Math.max(12, leftEdge - 102), y: Math.min(h - 190, h * 0.56) },
+    "bit-03": { x: Math.min(w - 210, rightEdge - 72), y: Math.min(h - 210, h * 0.58) },
+    "bit-04": { x: Math.min(w - 140, rightEdge - 36), y: Math.max(88, h * 0.17) },
+  };
+}
+
+if (collageBits.length) {
+  const homes = homePositions();
+
+  collageBits.forEach((el, idx) => {
+    const id = el.dataset.bit;
+    const pos = homes[id] || { x: 40, y: 100 };
+    const state = {
+      el, id,
+      x: pos.x, y: pos.y,
+      vx: 0, vy: 0,
+      dragging: false, moved: false,
+      startX: 0, startY: 0, baseX: 0, baseY: 0,
+      lastX: 0, lastY: 0, lastT: 0,
+    };
+    bitStates.push(state);
+    el.style.transform = `translate3d(${state.x}px, ${state.y}px, 0)`;
+
+    setTimeout(() => el.classList.add("revealed"), motionReduced.matches ? 0 : 760 + idx * 140);
+
+    el.addEventListener("pointerdown", e => {
+      state.dragging = true;
+      state.moved = false;
+      state.vx = 0; state.vy = 0;
+      state.startX = e.clientX; state.startY = e.clientY;
+      state.baseX = state.x; state.baseY = state.y;
+      state.lastX = e.clientX; state.lastY = e.clientY; state.lastT = performance.now();
+      el.classList.add("grabbing");
+      el.setPointerCapture(e.pointerId);
+      SoundFX.tick();
+    });
+
+    el.addEventListener("pointermove", e => {
+      if (!state.dragging) return;
+      const now = performance.now();
+      const dt = Math.max(8, now - state.lastT);
+      const dx = e.clientX - state.startX;
+      const dy = e.clientY - state.startY;
+      if (Math.hypot(dx, dy) > 4) state.moved = true;
+      state.vx = ((e.clientX - state.lastX) / dt) * 16;
+      state.vy = ((e.clientY - state.lastY) / dt) * 16;
+      state.lastX = e.clientX; state.lastY = e.clientY; state.lastT = now;
+      state.x = state.baseX + dx;
+      state.y = state.baseY + dy;
+      el.style.transform = `translate3d(${state.x.toFixed(1)}px, ${state.y.toFixed(1)}px, 0)`;
+    });
+
+    function release() {
+      if (!state.dragging) return;
+      state.dragging = false;
+      el.classList.remove("grabbing");
+      state.vx = Math.max(-28, Math.min(28, state.vx));
+      state.vy = Math.max(-28, Math.min(28, state.vy));
+      if (!state.moved && id === "bit-04") {
+        const lambWrap = el.querySelector(".bit-lamb");
+        const baaEl = el.querySelector(".bit-lamb-baa");
+        if (baaEl) baaEl.textContent = language === "en" ? "baa~ ✦" : "咩~ ✦";
+        lambWrap?.classList.add("baa");
+        SoundFX.sparkle();
+        setTimeout(() => lambWrap?.classList.remove("baa"), 1200);
+      }
+    }
+    el.addEventListener("pointerup", release);
+    el.addEventListener("pointercancel", release);
+  });
+
+  (function stepPhysics() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    for (const s of bitStates) {
+      if (s.dragging) continue;
+      if (Math.abs(s.vx) > 0.08 || Math.abs(s.vy) > 0.08) {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.94;
+        s.vy *= 0.94;
+
+        const rect = s.el.getBoundingClientRect();
+        const maxX = Math.max(12, vw - rect.width - 8);
+        const maxY = Math.max(12, vh - rect.height - 8);
+        if (s.x < 8) { s.x = 8; s.vx = Math.abs(s.vx) * 0.62; SoundFX.bounce(Math.abs(s.vx)); }
+        else if (s.x > maxX) { s.x = maxX; s.vx = -Math.abs(s.vx) * 0.62; SoundFX.bounce(Math.abs(s.vx)); }
+        if (s.y < 8) { s.y = 8; s.vy = Math.abs(s.vy) * 0.62; SoundFX.bounce(Math.abs(s.vy)); }
+        else if (s.y > maxY) { s.y = maxY; s.vy = -Math.abs(s.vy) * 0.62; SoundFX.bounce(Math.abs(s.vy)); }
+
+        s.el.style.transform = `translate3d(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px, 0)`;
+      } else {
+        s.vx = 0; s.vy = 0;
+      }
+    }
+    requestAnimationFrame(stepPhysics);
+  })();
+
+  document.getElementById("reset-bits")?.addEventListener("click", () => {
+    const nextHomes = homePositions();
+    SoundFX.sparkle();
+    for (const s of bitStates) {
+      const target = nextHomes[s.id];
+      if (!target) continue;
+      s.vx = 0; s.vy = 0;
+      s.x = target.x; s.y = target.y;
+      s.el.style.transition = "transform 540ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 200ms ease, opacity 700ms ease";
+      s.el.style.transform = `translate3d(${s.x}px, ${s.y}px, 0)`;
+      setTimeout(() => { s.el.style.transition = ""; }, 560);
+    }
+  });
+}
+
+/* ============================================================================
+   INLINE EXCALIDRAW LAMB WRITES "mie" & BOOPS THE COBALT DOT
+   ============================================================================ */
+const sheepCanvas = document.getElementById("sheep-sig-canvas");
+const miePath = document.getElementById("mie-path");
+const mieDot = document.getElementById("mie-dot");
+const sheepActor = document.getElementById("sheep-actor");
+const sheepBaa = document.getElementById("sheep-baa");
+
+if (sheepCanvas && miePath && mieDot && sheepActor) {
+  const totalLen = miePath.getTotalLength();
+  const restPos = { x: 204, y: 56 };
+  let animId = 0, isPlaying = false;
+
+  function placeSheep(x, y, flip = 1) {
+    sheepActor.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${flip}, 1)`);
+  }
+  function finishStatic() {
+    miePath.style.strokeDasharray = `${totalLen}`;
+    miePath.style.strokeDashoffset = "0";
+    mieDot.classList.add("placed");
+    placeSheep(restPos.x, restPos.y, 1);
+    sheepActor.classList.add("idle");
+    isPlaying = false;
+  }
+  function runSheepShow() {
+    cancelAnimationFrame(animId);
+    if (motionReduced.matches) { finishStatic(); return; }
+    isPlaying = true;
+    sheepActor.classList.remove("idle", "hop");
+    mieDot.classList.remove("placed");
+    miePath.style.strokeDasharray = `${totalLen}`;
+    miePath.style.strokeDashoffset = `${totalLen}`;
+    const startTime = performance.now();
+    const writeDur = 1300, hopDotDur = 450, settleDur = 420;
+    let dotPlaced = false;
+    const endPt = miePath.getPointAtLength(totalLen);
+    const dotTarget = { x: 86, y: 28 };
+
+    function tick(now) {
+      const elapsed = now - startTime;
+      if (elapsed <= writeDur) {
+        const p = elapsed / writeDur;
+        const easeP = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        miePath.style.strokeDashoffset = `${totalLen * (1 - easeP)}`;
+        const pt = miePath.getPointAtLength(easeP * totalLen);
+        placeSheep(pt.x + 12, pt.y - Math.abs(Math.sin(p * Math.PI * 9)) * 4 + 2, 1);
+      } else if (elapsed <= writeDur + hopDotDur) {
+        miePath.style.strokeDashoffset = "0";
+        const p = (elapsed - writeDur) / hopDotDur;
+        const x = endPt.x + 12 + (dotTarget.x - (endPt.x + 12)) * p;
+        const y = endPt.y + (dotTarget.y - endPt.y) * p - Math.sin(p * Math.PI) * 20;
+        placeSheep(x, y, -1);
+      } else if (elapsed <= writeDur + hopDotDur + settleDur) {
+        if (!dotPlaced) { dotPlaced = true; mieDot.classList.add("placed"); SoundFX.sparkle(); }
+        const p = (elapsed - writeDur - hopDotDur) / settleDur;
+        const easeP = 1 - Math.pow(1 - p, 3);
+        const x = dotTarget.x + (restPos.x - dotTarget.x) * easeP;
+        const y = dotTarget.y + (restPos.y - dotTarget.y) * easeP - Math.sin(p * Math.PI) * 22;
+        placeSheep(x, y, 1);
+      } else {
+        finishStatic();
+        return;
+      }
+      animId = requestAnimationFrame(tick);
+    }
+    animId = requestAnimationFrame(tick);
+  }
+
+  let baaTimer = 0;
+  sheepActor.addEventListener("click", e => {
+    e.stopPropagation();
+    if (isPlaying) return;
+    SoundFX.sparkle();
+    sheepActor.classList.remove("hop");
+    void sheepActor.getBoundingClientRect();
+    sheepActor.classList.add("hop");
+    if (sheepBaa) sheepBaa.textContent = language === "en" ? "baa~ ✦" : "咩~ ✦";
+    sheepCanvas.classList.add("baa");
+    clearTimeout(baaTimer);
+    baaTimer = setTimeout(() => { sheepCanvas.classList.remove("baa"); sheepActor.classList.remove("hop"); }, 1100);
+  });
+  sheepCanvas.addEventListener("click", () => { SoundFX.tick(); runSheepShow(); });
+  sheepCanvas.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      SoundFX.tick();
+      runSheepShow();
+    }
+  });
+  setTimeout(runSheepShow, motionReduced.matches ? 0 : 1080);
+}
+
+/* ============================================================================
+   BORDERLESS TAG-FREE ROLLING PERSONAL NOTES (Supports Multi-Line Paragraphs)
+   ============================================================================ */
+const tickerWrap = document.querySelector(".ticker-wrap");
+const tickerTrack = document.getElementById("ticker-track");
+let noteTimer = 0;
+let noteIdx = 0;
+let notesPaused = false;
+
+tickerWrap?.addEventListener("mouseenter", () => { notesPaused = true; });
+tickerWrap?.addEventListener("mouseleave", () => { notesPaused = false; });
+
+function startPersonalNotes() {
+  if (!tickerTrack) return;
+  clearInterval(noteTimer);
+  noteIdx = 0;
+  const list = PERSONAL_NOTES[language];
+  const doubled = [...list, ...list];
+  tickerTrack.style.transition = "none";
+  tickerTrack.style.transform = "translateY(0)";
+  tickerTrack.innerHTML = doubled.map((text, idx) => {
+    const hiddenAttr = idx >= list.length ? ' aria-hidden="true"' : "";
+    return `<div class="ticker-row"${hiddenAttr}>${text}</div>`;
+  }).join("");
+
+  if (motionReduced.matches) return;
+  noteTimer = setInterval(() => {
+    if (notesPaused) return;
+    noteIdx++;
+    const targetEl = tickerTrack.children[noteIdx];
+    const offset = targetEl ? targetEl.offsetTop : 0;
+    tickerTrack.style.transition = "transform 720ms cubic-bezier(0.5, 0, 0.1, 1)";
+    tickerTrack.style.transform = `translateY(${-offset}px)`;
+    if (noteIdx >= list.length) {
+      setTimeout(() => {
+        tickerTrack.style.transition = "none";
+        noteIdx = 0;
+        tickerTrack.style.transform = "translateY(0)";
+      }, 740);
+    }
+  }, 3600);
+}
+
+/* ============================================================================
+   MY WORKS: SEAMLESS AUTO-SCROLL + DRAG + TRACKPAD + ARROWS + PROMPT LIGHTBOX
+   ============================================================================ */
+const galleryTrack = document.getElementById("gallery-track");
+const promptDialog = document.getElementById("prompt-dialog");
+const promptImg = document.getElementById("prompt-img");
+const promptModel = document.getElementById("prompt-model");
+const promptTitle = document.getElementById("prompt-title");
+const promptText = document.getElementById("prompt-text");
+const promptNote = document.getElementById("prompt-note");
+const promptTutorialLink = document.getElementById("prompt-tutorial-link");
+const copyPromptBtn = document.getElementById("copy-prompt-btn");
+
+let currentPromptString = "";
+let galleryDragged = false;
+let galleryHover = false;
+let galleryFocus = false;
+let galleryDown = false;
+let galleryPauseUntil = performance.now() + 3400;
+let galleryLoopHalf = 0;
+let galleryCarry = 0;
+
+function pauseGalleryBriefly(ms = 1800) {
+  galleryPauseUntil = Math.max(galleryPauseUntil, performance.now() + ms);
+}
+
+function openPromptModal(item) {
+  if (!promptDialog) return;
+  const info = item[language];
+  SoundFX.tick();
+  currentPromptString = info.prompt || "";
+  if (promptImg) { promptImg.src = item.image; promptImg.alt = info.title; }
+  if (promptModel) promptModel.textContent = item.model || "AI IMAGE";
+  if (promptTitle) promptTitle.textContent = info.title;
+  if (promptText) promptText.textContent = currentPromptString;
+  if (promptNote) promptNote.textContent = info.note || "";
+  if (promptTutorialLink) {
+    if (info.tutorialUrl) {
+      promptTutorialLink.href = info.tutorialUrl;
+      promptTutorialLink.hidden = false;
+      if (info.tutorialUrl.startsWith("http")) {
+        promptTutorialLink.target = "_blank";
+        promptTutorialLink.rel = "noopener noreferrer";
+      } else {
+        promptTutorialLink.removeAttribute("target");
+        promptTutorialLink.removeAttribute("rel");
+      }
+    } else {
+      promptTutorialLink.hidden = true;
+    }
+  }
+  if (copyPromptBtn) {
+    copyPromptBtn.classList.remove("copied");
+    copyPromptBtn.textContent = language === "en" ? "Copy prompt" : "复制提示词";
+  }
+  promptDialog.showModal();
+}
+
+document.getElementById("prompt-close")?.addEventListener("click", () => promptDialog?.close());
+promptDialog?.addEventListener("click", e => { if (e.target === promptDialog) promptDialog.close(); });
+
+copyPromptBtn?.addEventListener("click", async () => {
+  if (!currentPromptString) return;
+  try {
+    await navigator.clipboard.writeText(currentPromptString);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = currentPromptString;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  SoundFX.sparkle();
+  copyPromptBtn.classList.add("copied");
+  copyPromptBtn.textContent = language === "en" ? "Copied ✓" : "已复制 ✓";
+  setTimeout(() => {
+    copyPromptBtn.classList.remove("copied");
+    copyPromptBtn.textContent = language === "en" ? "Copy prompt" : "复制提示词";
+  }, 1600);
+});
+
+function buildWorkCard(item, isClone) {
+  const info = item[language];
+  const isVideo = item.type === "video";
+  const card = document.createElement(isVideo ? "a" : "button");
+  card.className = `work-card ${isVideo ? "work-video" : "work-image"}`;
+
+  if (isVideo) {
+    card.href = info.url;
+    if (info.external) {
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+    }
+  } else {
+    card.type = "button";
+  }
+
+  if (isClone) {
+    card.setAttribute("aria-hidden", "true");
+    card.tabIndex = -1;
+  }
+
+  const badgeText = isVideo
+    ? (language === "en" ? "▶ VIDEO" : "▶ 视频")
+    : (language === "en" ? "✦ PROMPT" : "✦ 提示词");
+  const actionText = isVideo
+    ? (language === "en" ? "Tutorial ↗" : "进教程 ↗")
+    : (language === "en" ? "View prompt" : "看提示词");
+
+  const mediaMarkup = item.previewVideo
+    ? `<video src="${item.previewVideo}" poster="${item.image}" muted loop playsinline preload="metadata"></video>`
+    : `<img src="${item.image}" alt="${info.title}" loading="lazy" draggable="false">`;
+
+  card.innerHTML = `
+    <div class="work-media">
+      ${mediaMarkup}
+      <span class="work-badge">${badgeText}</span>
+    </div>
+    <div class="work-meta">
+      <span class="work-title">${info.title}</span>
+      <div class="work-sub">
+        <span>${info.sub}</span>
+        <span class="work-action">${actionText}</span>
+      </div>
+    </div>
+  `;
+
+  if (item.previewVideo && !motionReduced.matches) {
+    const vid = card.querySelector("video");
+    card.addEventListener("mouseenter", () => vid?.play().catch(() => {}));
+    card.addEventListener("mouseleave", () => {
+      if (vid) { vid.pause(); vid.currentTime = 0; }
+    });
+  }
+
+  card.addEventListener("click", e => {
+    if (galleryDragged) { e.preventDefault(); return; }
+    if (!isVideo) {
+      openPromptModal(item);
+    } else {
+      SoundFX.tick();
+    }
+  });
+
+  return card;
+}
+
+function measureGalleryHalf() {
+  if (!galleryTrack) return;
+  const firstClone = galleryTrack.children[SHOWCASE_ITEMS.length];
+  if (firstClone) {
+    galleryLoopHalf = firstClone.offsetLeft - galleryTrack.children[0].offsetLeft;
+  }
+}
+
+function renderGallery() {
+  if (!galleryTrack) return;
+  galleryTrack.innerHTML = "";
+  SHOWCASE_ITEMS.forEach(item => galleryTrack.appendChild(buildWorkCard(item, false)));
+  // Append one seamless clone set for smooth infinite auto-scroll (hidden from Tab / AT)
+  if (!motionReduced.matches) {
+    SHOWCASE_ITEMS.forEach(item => galleryTrack.appendChild(buildWorkCard(item, true)));
+  }
+  galleryTrack.scrollLeft = 0;
+  galleryCarry = 0;
+  pauseGalleryBriefly(3400);
+  requestAnimationFrame(measureGalleryHalf);
+}
+
+if (galleryTrack) {
+  let startX = 0, scrollStart = 0;
+
+  galleryTrack.addEventListener("mouseenter", () => { galleryHover = true; });
+  galleryTrack.addEventListener("mouseleave", () => { galleryHover = false; });
+  galleryTrack.addEventListener("focusin", () => { galleryFocus = true; });
+  galleryTrack.addEventListener("focusout", () => { galleryFocus = false; });
+  galleryTrack.addEventListener("wheel", () => pauseGalleryBriefly(1600), { passive: true });
+  galleryTrack.addEventListener("touchstart", () => pauseGalleryBriefly(2200), { passive: true });
+
+  galleryTrack.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse") return;
+    galleryDown = true;
+    galleryDragged = false;
+    startX = e.clientX;
+    scrollStart = galleryTrack.scrollLeft;
+    galleryTrack.classList.add("dragging");
+  });
+  window.addEventListener("pointermove", e => {
+    if (!galleryDown) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 6) galleryDragged = true;
+    galleryTrack.scrollLeft = scrollStart - dx;
+  });
+  window.addEventListener("pointerup", () => {
+    if (!galleryDown) return;
+    galleryDown = false;
+    galleryTrack.classList.remove("dragging");
+    pauseGalleryBriefly(1400);
+    setTimeout(() => { galleryDragged = false; }, 40);
+  });
+
+  document.getElementById("gallery-prev")?.addEventListener("click", () => {
+    SoundFX.tick();
+    pauseGalleryBriefly(2200);
+    if (galleryLoopHalf > 0 && galleryTrack.scrollLeft < 280) {
+      galleryTrack.scrollLeft += galleryLoopHalf;
+    }
+    galleryTrack.scrollBy({ left: -278, behavior: "smooth" });
+  });
+  document.getElementById("gallery-next")?.addEventListener("click", () => {
+    SoundFX.tick();
+    pauseGalleryBriefly(2200);
+    galleryTrack.scrollBy({ left: 278, behavior: "smooth" });
+  });
+
+  window.addEventListener("resize", measureGalleryHalf, { passive: true });
+
+  // Gentle seamless auto-scroll loop (~34px/sec)
+  let lastFrame = performance.now();
+  (function autoScrollGallery(now) {
+    const dt = Math.min(48, now - lastFrame);
+    lastFrame = now;
+    const modalOpen = Boolean(promptDialog?.open);
+    if (
+      !motionReduced.matches &&
+      galleryLoopHalf > 0 &&
+      !galleryHover &&
+      !galleryFocus &&
+      !galleryDown &&
+      !modalOpen &&
+      now >= galleryPauseUntil
+    ) {
+      galleryCarry += dt * 0.034;
+      const step = Math.floor(galleryCarry);
+      if (step >= 1) {
+        galleryCarry -= step;
+        galleryTrack.scrollLeft += step;
+        if (galleryTrack.scrollLeft >= galleryLoopHalf) {
+          galleryTrack.scrollLeft -= galleryLoopHalf;
+        }
+      }
+    }
+    requestAnimationFrame(autoScrollGallery);
+  })(performance.now());
+}
+
+/* ============================================================================
+   BILINGUAL TUTORIAL LIST (Curated: 1 Newest + Top Recent, No Dates/Times)
+   ============================================================================ */
+const copyTargets = [...document.querySelectorAll("[data-copy]")];
+const chinese = Object.fromEntries(copyTargets.map(el => [el.dataset.copy, el.textContent]));
+const langButtons = [...document.querySelectorAll("[data-lang]")];
+const filterRoot = document.getElementById("tutorial-filters");
+const tutorialListRoot = document.getElementById("tutorial-list");
+const moreTutorialsLink = document.getElementById("more-tutorials-link");
+
+let language = "zh";
+let activeCategory = "all";
+
+function renderTutorials() {
+  if (!filterRoot || !tutorialListRoot) return;
+  const pool = language === "en" ? TUTORIALS_EN : TUTORIALS_ZH;
+
+  // Keep filter buttons stable in DOM so keyboard focus never drops on click/Enter
+  if (filterRoot.children.length !== TUTORIAL_CATEGORIES.length) {
+    filterRoot.innerHTML = "";
+    for (const cat of TUTORIAL_CATEGORIES) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cat-btn";
+      btn.dataset.catKey = cat.key;
+      btn.addEventListener("click", () => {
+        activeCategory = cat.key;
+        SoundFX.tick();
+        renderTutorials();
+      });
+      filterRoot.appendChild(btn);
+    }
+  }
+  [...filterRoot.children].forEach((btn, idx) => {
+    const cat = TUTORIAL_CATEGORIES[idx];
+    btn.textContent = cat[language];
+    btn.setAttribute("aria-pressed", String(activeCategory === cat.key));
+  });
+
+  const items = activeCategory === "all" ? pool : pool.filter(v => v.category === activeCategory);
+  tutorialListRoot.innerHTML = "";
+
+  items.forEach(item => {
+    const a = document.createElement("a");
+    a.className = "video-row";
+    a.href = item.url;
+    if (item.external) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    a.innerHTML = `
+      <div>
+        <div class="v-title-line">
+          <span class="v-title">${item.title}</span>
+          <span class="v-tag">${item.tag}</span>
+        </div>
+        <span class="v-desc">${item.desc}</span>
+      </div>
+      <span class="v-arrow" aria-hidden="true">↗</span>
+    `;
+    a.addEventListener("mouseenter", () => SoundFX.tick());
+    tutorialListRoot.appendChild(a);
+  });
+}
+
+function setLanguage(next) {
+  language = next;
+  activeCategory = "all";
+  const dict = next === "en" ? english : chinese;
+  document.documentElement.lang = next === "en" ? "en" : "zh-CN";
+  for (const el of copyTargets) {
+    if (dict[el.dataset.copy] !== undefined) el.textContent = dict[el.dataset.copy];
+  }
+  for (const btn of langButtons) btn.setAttribute("aria-pressed", String(btn.dataset.lang === next));
+  if (moreTutorialsLink) {
+    moreTutorialsLink.href = next === "en"
+      ? "https://www.youtube.com/@SweetValberry/videos"
+      : "https://space.bilibili.com/449342345/upload/video";
+  }
+  startPersonalNotes();
+  renderGallery();
+  renderTutorials();
+}
+
+langButtons.forEach(b => b.addEventListener("click", () => {
+  SoundFX.tick();
+  setLanguage(b.dataset.lang);
+  try { localStorage.setItem("sweetvalberry-language", language); } catch {}
+}));
+
+/* Init */
+let saved = "zh";
+try { if (localStorage.getItem("sweetvalberry-language") === "en") saved = "en"; } catch {}
+setLanguage(saved);
