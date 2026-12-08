@@ -1,7 +1,9 @@
 (() => {
   const feed = document.querySelector("#content");
   const detail = document.querySelector("#entry-page");
-  const requested = new URLSearchParams(location.search).get("view");
+  const params = new URLSearchParams(location.search);
+  const requested = params.get("view");
+  const focusEntry = params.get("focus");
   const pick = value => typeof value === "string" ? value : value?.[language] ?? "";
   const tr = (zh, en) => ({zh, en});
   const sections = new Map(portfolio.sections.map(section => [section.id, section]));
@@ -62,7 +64,7 @@
       action: tr("浏览插件", "Browse custom nodes")
     }
   ];
-  let currentEntry = Math.max(0, entries.findIndex(entry => location.hash === "#feed-" + entry.id));
+  let currentEntry = Math.max(0, entries.findIndex(entry => entry.id === focusEntry || location.hash === "#feed-" + entry.id));
 
   function element(tag, className = "", text = "") {
     const node = document.createElement(tag);
@@ -340,7 +342,7 @@
     const body = document.querySelector("#entry-body");
     const back = document.querySelector("#entry-back");
     back.textContent = pick(tr("返回首页", "Back to home"));
-    back.href = "index.html#feed-" + entry.id;
+    back.href = "index.html?focus=" + encodeURIComponent(entry.id) + "#content";
     const title = element("h1", "entry-title", pick(entry.title));
     title.id = "entry-title";
     const intro = element("p", "entry-intro", pick(entry.desc));
