@@ -1,0 +1,52 @@
+/* A single track within the original paper column. */
+.accordion-rail { min-width: 0; }
+.accordion-viewport { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 4px; cursor: grab; }
+.accordion-viewport::-webkit-scrollbar { display: none; }
+.accordion-viewport.has-more { mask-image: linear-gradient(to right, #000 calc(100% - 13px), transparent); }
+.accordion-viewport.is-dragging, .accordion-viewport.is-dragging * { cursor: grabbing; user-select: none; }
+.feed-accordion { display: flex; gap: 10px; width: max-content; }
+.accordion-card {
+  flex: 0 0 auto; width: var(--closed-width, 136px); min-width: 0;
+  display: flex; flex-direction: column; position: relative; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 13px; background: var(--field);
+  box-shadow: 0 10px 21px -19px #1d1b1760;
+  transition: width 600ms cubic-bezier(.4,0,.2,1), border-color 240ms ease;
+}
+.accordion-card.is-expanded { width: var(--expanded-width, 398px); border-color: var(--line-strong); }
+.feed-accordion.is-measuring .accordion-card { transition: none; }
+.accordion-heading { width: 100%; line-height: 1.23; }
+.accordion-toggle {
+  display: block; max-width: 100%; color: var(--ink-strong); text-align: left;
+  font-size: clamp(14px, 2.1vw, 16px); font-weight: 700; overflow-wrap: anywhere;
+}
+.accordion-card.is-expanded .accordion-toggle { font-size: clamp(18px, 2.65vw, 23px); }
+.accordion-cover {
+  flex: none; height: clamp(179px, 25vw, 264px);
+  opacity: .29; transition: opacity 340ms ease;
+}
+.accordion-card.is-expanded .accordion-cover { opacity: 1; }
+.accordion-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 250ms ease; }
+.accordion-card.is-expanded .accordion-video { opacity: 1; }
+.accordion-cover .feed-cover-note { max-width: calc(100% - 13px); }
+.accordion-copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 10px 12px; }
+.accordion-summary { color: var(--muted); font-size: 12.5px; line-height: 1.48; overflow-wrap: anywhere; }
+.accordion-card.is-expanded .accordion-summary { color: var(--ink); }
+.accordion-card:not(.is-expanded) .accordion-summary { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.accordion-status { display: none; color: var(--accent); font-size: 11px; }
+.accordion-card.is-expanded .accordion-status { display: block; }
+.accordion-action {
+  margin-top: auto; visibility: hidden; opacity: 0; white-space: normal;
+  transition: opacity 160ms ease, visibility 0s linear 160ms;
+}
+.accordion-card.is-expanded .accordion-action { opacity: 1; visibility: visible; transition-delay: 100ms, 0s; }
+.accordion-card:not(.is-expanded) .accordion-action { max-height: 26px; overflow: hidden; padding: 0; border: 0; }
+.accordion-card:not(.is-expanded) .feed-cover-note { opacity: 0; }
+.accordion-controls { display: flex; justify-content: flex-end; align-items: center; gap: 7px; margin-top: 6px; }
+.accordion-hint { margin-right: auto; color: var(--muted); font-size: 12px; }
+.accordion-position { margin-right: 3px; color: var(--muted); font: 11px var(--mono); }
+.accordion-controls .gal-btn:disabled { opacity: .42; cursor: default; transform: none; }
+
+@media (max-width: 640px) {
+  .accordion-cover { height: clamp(139px, 46vw, 210px); aspect-ratio: auto; }
+  .accordion-copy { gap: 7px; padding: 8px 10px 10px; }
+}

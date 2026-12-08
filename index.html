@@ -10,8 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="neue.css">
+  <link rel="stylesheet" href="content-feed.css">
+  <link rel="stylesheet" href="content-accordion.css">
+  <meta name="robots" content="noindex">
   <script>document.documentElement.classList.add("js-rise");setTimeout(function(){document.documentElement.classList.add("ready")},1800);</script>
   <script src="neue.js" defer></script>
+  <script src="projects.js" defer></script>
+  <script src="content-feed.js" defer></script>
 </head>
 <body>
   <!-- Fixed Backdrop: Cobalt Blueprint Cutting Mat + Procedural Torn Cream Sheet -->
@@ -147,12 +152,10 @@
     <main class="sheet-column">
       <!-- Clean, Airy Centered Hero -->
       <section class="hero" aria-labelledby="hero-headline">
-        <p class="eyebrow rise" style="--d: 80ms" data-copy="eyebrow">AI 创作 · 教程 · 开源工具</p>
-
         <h1 id="hero-headline" class="hero-name rise" style="--d: 150ms" data-copy="displayName">黎黎原上咩</h1>
 
         <p class="hero-sub rise" style="--d: 220ms">
-          <span data-copy="heroSubPrefix">嗨，你好呀~~ 想用 AI 做图、做视频的话，咱们可以一起从第一张图玩起。这里有我录的教程、制作的 </span><span class="accent">ComfyUI</span><span data-copy="heroSubSuffix"> 整合包，还有一些折腾着折腾着就做出来的小工具。随便逛逛，说不定正好有你用得上的呢~</span>
+          <span id="feed-intro-start">嗨，你好呀~~ 这里有我录的教程、制作的 </span><strong class="accent">ComfyUI</strong><span id="feed-intro-end"> 整合包，还有一些折腾着折腾着就做出来的小工具。随便逛逛，说不定正好有你用得上的呢~</span>
         </p>
 
         <!-- Inline Animated Excalidraw Lamb Writing "mie" & Booping the Cobalt Dot -->
@@ -197,22 +200,6 @@
           </div>
         </div>
 
-        <!-- 3-Way Primary Entry Pill -->
-        <div class="action-pill rise" style="--d: 340ms">
-          <a class="pill-cta" href="#tutorials">
-            <span data-copy="heroPrimaryCta">看我的教程</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-          <a class="pill-secondary" href="#resources">
-            <span data-copy="heroSecondaryCta">资源下载</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-          <a class="pill-secondary" href="#open-source">
-            <span data-copy="heroThirdCta">我的开源工具</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-
         <!-- Subtle Creator Profile Links -->
         <div class="social-strip rise" style="--d: 390ms">
           <a href="https://space.bilibili.com/449342345" target="_blank" rel="noopener noreferrer">
@@ -228,147 +215,38 @@
           </a>
         </div>
 
-        <!-- Depth-of-Field Rolling Personal Notes (Active Center Sharp, Prev/Next Gently Blurred) -->
-        <div class="notes-drum rise" id="notes-drum" style="--d: 440ms" role="button" tabindex="0" aria-label="近期随记，点击切下一条" data-label="labelNotes">
+      </section>
+
+      <section class="content-feed" id="content" aria-label="内容"></section>
+      <section class="entry-page" id="entry-page" aria-labelledby="entry-title" hidden>
+        <a href="index.html#content" class="sec-link" id="entry-back">返回首页</a>
+        <div id="entry-body"></div>
+      </section>
+        <section class="paper-section rise" style="--d: 490ms" id="showcase" aria-labelledby="showcase-heading">
+          <div class="sec-head">
+            <div class="sec-title-group">
+              <h2 id="showcase-heading" data-copy="secShowcase">我的作品</h2>
+            </div>
+            <div class="gallery-controls">
+              <span class="gallery-hint" data-copy="galleryHint">点击看原片与提示词</span>
+              <button type="button" class="gal-btn" id="gallery-prev" aria-label="向左滚动" data-label="labelPrev">←</button>
+              <button type="button" class="gal-btn" id="gallery-next" aria-label="向右滚动" data-label="labelNext">→</button>
+            </div>
+          </div>
+
+          <div class="gallery-viewport">
+            <div class="gallery-track" id="gallery-track" tabindex="0" aria-label="横向作品展示栏" data-label="labelGallery"></div>
+          </div>
+        </section>
+
+
+      <!-- Editorial Poem Footer + Sticker Reset & Sound Synth Toggle -->
+      <section class="paper-section project-notes" aria-labelledby="project-notes-title">
+        <div class="sec-head"><h2 id="project-notes-title">近期随记</h2></div>
+        <div class="notes-drum" id="notes-drum" role="button" tabindex="0" aria-label="近期随记，点击切下一条" data-label="labelNotes">
           <div class="notes-track" id="notes-track"></div>
         </div>
       </section>
-
-      <!-- Section 01: Horizontal Works Showcase (Auto-Scroll + Drag + Arrows; Videos & Images open Viewer) -->
-      <section class="paper-section rise" style="--d: 490ms" id="showcase" aria-labelledby="showcase-heading">
-        <div class="sec-head">
-          <div class="sec-title-group">
-            <span class="sec-num">01</span>
-            <h2 id="showcase-heading" data-copy="secShowcase">我的作品</h2>
-          </div>
-          <div class="gallery-controls">
-            <span class="gallery-hint" data-copy="galleryHint">点击看原片与提示词</span>
-            <button type="button" class="gal-btn" id="gallery-prev" aria-label="向左滚动" data-label="labelPrev">←</button>
-            <button type="button" class="gal-btn" id="gallery-next" aria-label="向右滚动" data-label="labelNext">→</button>
-          </div>
-        </div>
-
-        <div class="gallery-viewport">
-          <div class="gallery-track" id="gallery-track" tabindex="0" aria-label="横向作品展示栏" data-label="labelGallery"></div>
-        </div>
-      </section>
-
-      <!-- Section 02: My Tutorials (ZH = Bilibili Only, EN = YouTube Only) -->
-      <section class="paper-section rise" style="--d: 540ms" id="tutorials" aria-labelledby="tutorials-heading">
-        <div class="sec-head">
-          <div class="sec-title-group">
-            <span class="sec-num">02</span>
-            <h2 id="tutorials-heading" data-copy="secTutorials">我的教程</h2>
-          </div>
-          <div class="cat-filters" id="tutorial-filters" role="group" aria-label="教程分类" data-label="labelFilters"></div>
-        </div>
-
-        <div class="video-rows" id="tutorial-list"></div>
-
-        <div class="list-more">
-          <a id="more-tutorials-link" href="https://space.bilibili.com/449342345/upload/video" target="_blank" rel="noopener noreferrer" data-copy="moreTutorials">去 B 站看全部视频 ↗</a>
-        </div>
-      </section>
-
-      <!-- Section 03: My Resources (Manila Folder Pocket Card) -->
-      <section class="paper-section rise" style="--d: 580ms" id="resources" aria-labelledby="res-heading">
-        <div class="sec-head">
-          <div class="sec-title-group">
-            <span class="sec-num">03</span>
-            <h2 id="res-heading" data-copy="secResources">我的资源</h2>
-          </div>
-        </div>
-
-        <div class="manila-folder">
-          <div class="folder-tab">
-            <span class="folder-tag-dot" aria-hidden="true"></span>
-            <span data-copy="folderTab">COMFYUI · V9 资源袋</span>
-          </div>
-
-          <div class="folder-body">
-            <div class="folder-head">
-              <div>
-                <strong data-copy="bundleTitle">ComfyUI V9 整合包</strong>
-                <small data-copy="bundleDesc">性能版 / 兼容版 / 省心版与配套启动器，开箱即用持续维护。</small>
-              </div>
-              <a class="folder-cta" href="resources.html#bundle-files" data-copy="bundleBtn">下载 V9 整合包 ↗</a>
-            </div>
-
-            <div class="folder-links">
-              <a class="folder-link" href="resources.html#models-download">
-                <div>
-                  <strong data-copy="resModels">模型库</strong>
-                  <small data-copy="resModelsDesc">底模、CLIP、VAE 与常用 LoRA</small>
-                </div>
-                <span aria-hidden="true">↗</span>
-              </a>
-
-              <a class="folder-link" href="resources.html#workflow-download">
-                <div>
-                  <strong data-copy="resWorkflows">视频工作流</strong>
-                  <small data-copy="resWorkflowsDesc">拖进 ComfyUI 即用的 JSON</small>
-                </div>
-                <span aria-hidden="true">↗</span>
-              </a>
-
-              <a class="folder-link" href="resources.html#platform-mirrors">
-                <div>
-                  <strong data-copy="resMirrors">云端镜像</strong>
-                  <small data-copy="resMirrorsDesc">青椒云 · Featurize · 端脑云</small>
-                </div>
-                <span aria-hidden="true">↗</span>
-              </a>
-
-              <a class="folder-link" href="resources.html#prompts">
-                <div>
-                  <strong data-copy="resPrompts">提示词手册</strong>
-                  <small data-copy="resPromptsDesc">H3 · Flux Kontext · LTX 2.5</small>
-                </div>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 04: My Open Source -->
-      <section class="paper-section rise" style="--d: 620ms" id="open-source" aria-labelledby="oss-heading">
-        <div class="sec-head">
-          <div class="sec-title-group">
-            <span class="sec-num">04</span>
-            <h2 id="oss-heading" data-copy="secOss">我的开源</h2>
-          </div>
-          <a class="sec-link" href="https://github.com/MieMieeeee" target="_blank" rel="noopener noreferrer" data-copy="allRepos">全部 GitHub 仓库 ↗</a>
-        </div>
-
-        <div class="oss-grid">
-          <a class="oss-card" href="https://github.com/MieMieeeee/ComfyUI-Mie-Package-Launcher" target="_blank" rel="noopener noreferrer">
-            <div>
-              <div class="oss-top"><span>LAUNCHER</span><span aria-hidden="true">↗</span></div>
-              <strong data-copy="launcherTitle">ComfyUI 整合包启动器</strong>
-              <small data-copy="launcherDesc">启动 ComfyUI、切换启动预设与管理自定义插件。</small>
-            </div>
-          </a>
-
-          <a class="oss-card" href="https://github.com/MieMieeeee/ComfyUI-MieNodes" target="_blank" rel="noopener noreferrer">
-            <div>
-              <div class="oss-top"><span>NODES</span><span aria-hidden="true">↗</span></div>
-              <strong>ComfyUI-MieNodes</strong>
-              <small data-copy="nodesDesc">日常工作流里的循环、批处理与实用 ComfyUI 节点。</small>
-            </div>
-          </a>
-
-          <a class="oss-card" href="https://github.com/MieMieeeee/comfyui-agent-skill" target="_blank" rel="noopener noreferrer">
-            <div>
-              <div class="oss-top"><span>AGENT CLI</span><span aria-hidden="true">↗</span></div>
-              <strong>comfyui-agent-skill</strong>
-              <small data-copy="agentDesc">让 AI Agent 通过命令行自动调度与运行本地 ComfyUI 工作流。</small>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <!-- Editorial Poem Footer + Sticker Reset & Sound Synth Toggle -->
       <footer class="legal-foot rise" style="--d: 660ms">
         <p class="poem-line" data-copy="heroPoem">未觉池塘春草梦，阶前梧叶已秋声。</p>
         <div class="foot-meta">
