@@ -104,6 +104,84 @@ const portfolio = {
   "sections": [
     {
       "id": "tutorials",
+      "videos": {
+        "zh": [
+          {
+            "title": "ComfyUI Tela 插件更新",
+            "desc": "多音频参考、实时预览和显存预算设置。",
+            "published": "2026-12-08",
+            "url": "https://www.bilibili.com/video/BV1tJCFzrEoU/"
+          },
+          {
+            "title": "用 Tela 在 ComfyUI 跑 MiniMax H3",
+            "desc": "实测生成速度和显存占用，6 GB 显存也可以试试。",
+            "published": "2026-12-06",
+            "url": "https://www.bilibili.com/video/BV1CDCgzcEHv/"
+          },
+          {
+            "title": "OpenJutsu 开源视频换角色工作流",
+            "desc": "基于 MiniMax H3，支持多人换角色和后处理。",
+            "published": "2026-12-04",
+            "url": "https://www.bilibili.com/video/BV1vZknzGELc/"
+          },
+          {
+            "title": "MiniMax H3 百科全书",
+            "desc": "实测 MiniMax H3 的视频生成能力与 ComfyUI 用法。",
+            "published": "2026-08-20",
+            "url": "https://www.bilibili.com/video/BV19K8F6PEzN/"
+          },
+          {
+            "title": "ComfyUI 整合包安装与使用",
+            "desc": "介绍启动器、WebUI 工作台和不同版本的选择。",
+            "published": "2026-08-03",
+            "url": "https://www.bilibili.com/video/BV1TFM96HEQR/"
+          },
+          {
+            "title": "SCAIL-2 动作迁移与角色替换",
+            "desc": "实测舞蹈、打戏和剧情片段的长视频转绘。",
+            "published": "2026-07-08",
+            "url": "https://www.bilibili.com/video/BV1eGM36VEKd/"
+          }
+        ],
+        "en": [
+          {
+            "title": "Run MiniMax H3 in ComfyUI with Tela",
+            "desc": "Test faster generation and try a workflow on 6 GB of VRAM.",
+            "published": "2026-12-07",
+            "url": "https://www.youtube.com/watch?v=NV93OD3LEsg"
+          },
+          {
+            "title": "MiniMax H3 Image: A Guide to 4K Portraits",
+            "desc": "Practical guidance for natural skin texture in 4K images.",
+            "published": "2026-11-26",
+            "url": "https://www.youtube.com/watch?v=61b_Es9ToqQ"
+          },
+          {
+            "title": "Video Upscaling Showdown: RelayVSR",
+            "desc": "Compare RelayVSR, RTX VSR, SeedVR2, and second-pass sampling.",
+            "published": "2026-11-10",
+            "url": "https://www.youtube.com/watch?v=jglJJOo88kc"
+          },
+          {
+            "title": "LTX 2.5 in Depth",
+            "desc": "Explore the model's strengths and weaknesses and compare it with MiniMax H3.",
+            "published": "2026-09-05",
+            "url": "https://www.youtube.com/watch?v=f4cBpgGfWd0"
+          },
+          {
+            "title": "MiniMax H3 Encyclopedia",
+            "desc": "A hands-on guide to what MiniMax H3 can do for AI video production.",
+            "published": "2026-08-22",
+            "url": "https://www.youtube.com/watch?v=67XyWWkt0Bs"
+          },
+          {
+            "title": "SCAIL-2 Motion Transfer and Character Replacement",
+            "desc": "Try motion transfer and character swaps on minute-long video clips.",
+            "published": "2026-07-09",
+            "url": "https://www.youtube.com/watch?v=Ir4pcDIuXWQ"
+          }
+        ]
+      },
       "title": {
         "zh": "视频教程",
         "en": "Video tutorials"
@@ -292,18 +370,19 @@ const portfolio = {
               "en": "View on GitHub"
             },
             "url": "https://github.com/MieMieeeee/ComfyUI-Mie-Package-Launcher",
+            "directFromCard": true,
             "primary": true
           }
         ]
       },
       "bundle": {
         "title": {
-          "zh": "ComfyUI V9 整合包",
-          "en": "ComfyUI V9 bundle"
+          "zh": "ComfyUI 整合包",
+          "en": "ComfyUI bundle"
         },
         "desc": {
-          "zh": "包含预配环境、常用节点和示例工作流。",
-          "en": "A prepared environment with commonly used nodes and example workflows."
+          "zh": "基于 Github 上开源项目 ComfyUI 制作，并安装了一系列开源custom nodes，仅用作 AIGC 技术学习，不做其他用途。",
+          "en": "Built on the open-source ComfyUI project on GitHub with a selection of open-source custom nodes. It is for learning AIGC techniques only."
         },
         "links": [
           {
@@ -311,8 +390,9 @@ const portfolio = {
               "zh": "去资源库下载",
               "en": "Downloads and setup"
             },
-            "url": "https://miemieeeee.github.io/resources.html#bundle-files",
-            "primary": false
+            "url": "resources.html#bundle-files",
+            "directFromCard": true,
+            "primary": true
           }
         ]
       },
@@ -454,12 +534,12 @@ const portfolio = {
             "en": "叫我起床 · Wake Me Up"
           },
           "desc": {
-            "zh": "选一个喜欢的角色和台词，让喜欢的声音叫你起床。",
-            "en": "Choose a character and a line, and wake up to a voice you like."
+            "zh": "一款已上架 App Store 的 iOS 角色语音闹钟。选一个喜欢的角色和台词，让喜欢的声音叫你起床。",
+            "en": "An iOS voice alarm app available on the App Store. Choose a character and a line, and wake up to a voice you like."
           },
           "status": {
-            "zh": "已上架",
-            "en": "On the App Store"
+            "zh": "iOS · 已上架 App Store",
+            "en": "iOS · Available on the App Store"
           },
           "image": "wake-character.webp",
           "icon": "wake-icon.webp",
@@ -479,6 +559,7 @@ const portfolio = {
                 "en": "Product website"
               },
               "url": "https://sheepmiemie.top/",
+              "directFromCard": true,
               "primary": false
             }
           ]

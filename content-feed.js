@@ -4,9 +4,11 @@
   const params = new URLSearchParams(location.search);
   const requested = params.get("view");
   const focusEntry = params.get("focus");
+  feed.classList.toggle("skip-intro", Boolean(focusEntry || location.hash));
   const pick = value => typeof value === "string" ? value : value?.[language] ?? "";
   const tr = (zh, en) => ({zh, en});
   const sections = new Map(portfolio.sections.map(section => [section.id, section]));
+  const tutorials = sections.get("tutorials");
   const comfy = sections.get("comfyui");
   const launcher = comfy.feature;
   const app = sections.get("apps").projects[0];
@@ -24,21 +26,22 @@
   const entries = [
     {
       id: "tutorials", title: tr("AI 视频教程", "AI video tutorials"), image: "works/h3-cats.webp",
-      desc: tr("从选工作流到做出成片，分享我在 B 站和 YouTube 上的实测与制作过程。",
-        "From the first workflow to the finished shot, I share my tests and process on Bilibili and YouTube."),
-      action: tr("看近期教程", "Watch recent tutorials")
+      desc: tr("在 B 站和 YouTube 分享 AI 图像与视频制作教程，涵盖模型实测、ComfyUI 工作流搭建、角色与声音一致性，以及从创意到成片的全过程。",
+        "I share AI image and video tutorials on Bilibili and YouTube, covering model tests, ComfyUI workflows, character and voice consistency, and the process from idea to finished video."),
+      action: tr("看近期教程", "Watch recent tutorials"),
+      links: [{url: portfolio.channels, label: tr("查看全部视频", "Browse all videos"), primary: true}]
     },
     {
       id: "bundle", kind: "pack", ...comfy.bundle, image: "comfyui-v9-cover.jpg",
-      href: "resources.html#bundle-files", action: tr("查看整合包", "View bundle")
+      action: tr("去资源库下载", "Downloads and setup")
     },
     {
       id: "launcher", kind: "logo", ...launcher, image: "launcher.png",
-      href: launcher.links[0].url, action: tr("启动器 GitHub", "Launcher on GitHub")
+      action: tr("启动器 GitHub", "Launcher on GitHub")
     },
     {
       id: "app", kind: "app", ...app,
-      href: "https://sheepmiemie.top/", action: tr("打开 App 官网", "Open App website")
+      action: tr("打开 App 官网", "Open app website")
     },
     {
       id: "compare", kind: "compare", ...creative.get("compare"), image: "works/h3-rooftop.webp",
@@ -64,6 +67,9 @@
       action: tr("浏览插件", "Browse custom nodes")
     }
   ];
+  const detailEntry = entries.find(entry => entry.id === requested);
+  document.documentElement.classList.toggle("detail-view", Boolean(detailEntry));
+  document.getElementById("resource-styles").media = detailEntry ? "all" : "not all";
   let currentEntry = Math.max(0, entries.findIndex(entry => entry.id === focusEntry || location.hash === "#feed-" + entry.id));
 
   function element(tag, className = "", text = "") {
@@ -93,8 +99,14 @@
     return node;
   }
 
-  function artwork(entry) {
-    const cover = element("div", "feed-cover" + (entry.kind ? " cover-" + entry.kind : ""));
+  function artwork(entry, destination) {
+    const className = "feed-cover" + (entry.kind ? " cover-" + entry.kind : "");
+    const cover = destination ? link(destination, "", className) : element("div", className);
+    if (destination) {
+      cover.setAttribute("aria-label", pick(entry.title));
+      cover.tabIndex = -1;
+      cover.draggable = false;
+    }
     if (entry.image) {
       cover.append(image(entry.image));
       if (entry.kind === "compare") {
@@ -129,7 +141,7 @@
     const controls = element("div", "accordion-controls");
     const position = element("span", "accordion-position");
     const hintText = hover.matches
-      ? tr("左右拖动查看更多", "Drag to see more")
+      ? tr("滚轮或拖动查看更多", "Scroll or drag for more")
       : tr("左右滑动查看更多", "Swipe to see more");
     const hint = element("span", "accordion-hint", pick(hintText));
     hint.id = "content-rail-hint";
@@ -152,15 +164,15 @@
     let lastMousePosition = "";
     let suppressClickUntil = 0;
     const panels = items.map((entry, index) => {
+      const destination = entry.links?.find(item => item.directFromCard)?.url ?? ("index.html?view=" + entry.id);
       const article = element("article", "accordion-card");
       article.id = "feed-" + entry.id;
       article.dataset.feedIndex = String(index);
       const heading = element("h2", "accordion-heading");
-      const toggle = element("button", "accordion-toggle", pick(entry.title));
-      toggle.type = "button";
-      heading.append(toggle);
+      const titleLink = link(destination, entry.title, "accordion-toggle");
+      heading.append(titleLink);
 
-      const cover = artwork(entry);
+      const cover = artwork(entry, destination);
       cover.classList.add("accordion-cover");
       const video = entry.id === "tutorials" ? element("video", "accordion-video") : null;
       if (video) {
@@ -174,16 +186,15 @@
 
       const copy = element("div", "accordion-copy");
       copy.append(heading, element("p", "accordion-summary", pick(entry.desc)));
-      const action = link(entry.href ?? ("index.html?view=" + entry.id), entry.action, "tutorial-tag-btn accordion-action");
+      const action = link(destination, entry.action, "tutorial-tag-btn accordion-action");
       action.id = "open-" + entry.id;
       action.draggable = false;
-      toggle.setAttribute("aria-controls", action.id);
+      titleLink.draggable = false;
       if (entry.status) copy.append(element("small", "accordion-status", pick(entry.status)));
       copy.append(action);
       article.append(cover, copy);
       group.append(article);
-      toggle.addEventListener("click", () => select(index));
-      return {article, toggle, action, video};
+      return {article, titleLink, action, video};
     });
 
     function updateVideo() {
@@ -235,7 +246,6 @@
       for (const [i, panel] of panels.entries()) {
         const expanded = i === index;
         panel.article.classList.toggle("is-expanded", expanded);
-        panel.toggle.setAttribute("aria-expanded", String(expanded));
         panel.action.tabIndex = expanded ? 0 : -1;
         panel.action.setAttribute("aria-hidden", String(!expanded));
       }
@@ -249,13 +259,22 @@
     previous.addEventListener("click", () => select(currentEntry - 1));
     next.addEventListener("click", () => select(currentEntry + 1));
     viewport.addEventListener("scroll", updateEdge, {passive: true});
+    shell.addEventListener("wheel", event => {
+      if (!event.cancelable || event.ctrlKey || event.metaKey || viewport.scrollWidth <= viewport.clientWidth) return;
+      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      if (!delta) return;
+      const scale = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 :
+        event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? viewport.clientWidth : 1;
+      event.preventDefault();
+      viewport.scrollLeft += delta * scale;
+    }, {passive: false});
     viewport.addEventListener("keydown", event => {
       if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
       event.preventDefault();
       const index = event.key === "Home" ? 0 : event.key === "End" ? panels.length - 1 :
         Math.max(0, Math.min(panels.length - 1, currentEntry + (event.key === "ArrowRight" ? 1 : -1)));
       select(index);
-      panels[index].toggle.focus({preventScroll: true});
+      panels[index].titleLink.focus({preventScroll: true});
     });
 
     viewport.addEventListener("pointerdown", event => {
@@ -326,12 +345,24 @@
 
   function list(title, rows) {
     const group = element("section", "entry-list");
-    const items = element("div", "video-rows");
+    const items = element("div", "index-list");
+    const dateFormat = new Intl.DateTimeFormat(language === "en" ? "en" : "zh-CN", {
+      year: "numeric", month: "short", day: "numeric", timeZone: "UTC"
+    });
     for (const row of rows) {
-      const item = link(row.url, "", "video-row");
-      const copy = element("div");
-      copy.append(element("strong", "v-title", pick(row.title)), element("span", "v-desc", pick(row.desc)));
-      item.append(copy);
+      const item = link(row.url, "", "index-row");
+      const copy = element("div", "row-main");
+      const titleLine = element("div", "row-title-line");
+      titleLine.append(element("strong", "row-title", pick(row.title)));
+      if (row.published) {
+        const date = element("time", "row-date", dateFormat.format(new Date(row.published)));
+        date.dateTime = row.published;
+        titleLine.append(date);
+      }
+      copy.append(titleLine, element("span", "row-desc", pick(row.desc)));
+      const arrow = element("span", "row-arrow", "↗");
+      arrow.setAttribute("aria-hidden", "true");
+      item.append(copy, arrow);
       items.append(item);
     }
     group.append(element("h2", "", pick(title)), items);
@@ -341,13 +372,20 @@
   function renderDetail(entry) {
     const body = document.querySelector("#entry-body");
     const back = document.querySelector("#entry-back");
-    back.textContent = pick(tr("返回首页", "Back to home"));
+    const status = document.querySelector("#entry-status");
+    const media = document.querySelector("#entry-media");
+    const actions = document.querySelector("#entry-actions");
+    const extras = document.querySelector("#entry-extras");
+    body.dataset.entry = entry.id;
+    document.querySelector("#entry-back-label").textContent = pick(tr("返回首页", "Back to home"));
     back.href = "index.html?focus=" + encodeURIComponent(entry.id) + "#content";
-    const title = element("h1", "entry-title", pick(entry.title));
-    title.id = "entry-title";
-    const intro = element("p", "entry-intro", pick(entry.desc));
-    const media = element("div", "entry-media");
-    const extras = [];
+    document.querySelector(".brand").href = back.href;
+    document.querySelector("#entry-title").textContent = pick(entry.title);
+    document.querySelector("#entry-intro").textContent = pick(entry.desc);
+    status.textContent = pick(entry.status);
+    status.hidden = !status.textContent;
+    media.replaceChildren();
+    extras.replaceChildren();
     if (entry.id === "tutorials") {
       const video = element("video");
       video.controls = true;
@@ -356,11 +394,8 @@
       video.poster = "assets/works/h3-cats.webp";
       video.src = "assets/works/" + pick(portfolio.heroMedia);
       media.append(video);
-      const recent = language === "en" ? TUTORIALS_EN : TUTORIALS_ZH;
-      extras.push(list(tr("近期视频", "Recent videos"), recent));
-      const all = element("div", "entry-actions");
-      all.append(link(portfolio.channels, tr("查看全部视频", "Browse all videos"), "tutorial-tag-btn"));
-      extras.push(all);
+      const videos = [...tutorials.videos[language]].sort((a, b) => b.published.localeCompare(a.published));
+      extras.append(list(tr("视频列表", "Videos"), videos));
     } else {
       const thumbnail = artwork(entry);
       media.append(thumbnail);
@@ -371,17 +406,16 @@
         slider.addEventListener("input", () => thumbnail.style.setProperty("--split", slider.value + "%"));
         const label = element("label", "entry-slider", pick(tr("拖动试试。示意使用同一张图的灰度和彩色版本。", "Drag to try the comparison. This sample uses grayscale and color versions of the same image.")));
         label.append(slider);
-        extras.push(label);
+        extras.append(label);
       } else if (entry.kind === "plugins") {
-        extras.push(list(tr("插件仓库", "Node repositories"), comfy.plugins.map(([title, desc]) => ({title, desc, url: portfolio.repo + title}))));
-      }
-      if (entry.links?.length) {
-        const actions = element("div", "entry-actions");
-        for (const item of entry.links) actions.append(link(item.url, item.label, item.primary ? "tutorial-tag-btn" : "sec-link"));
-        extras.push(actions);
+        extras.append(list(tr("插件仓库", "Node repositories"), comfy.plugins.map(([title, desc]) => ({title, desc, url: portfolio.repo + title}))));
       }
     }
-    body.replaceChildren(title, intro, ...(entry.status ? [element("p","entry-status",pick(entry.status))] : []), media, ...extras);
+    actions.replaceChildren(...(entry.links ?? []).map(item =>
+      link(item.url, item.label, "drive-btn")
+    ));
+    actions.hidden = !actions.childElementCount;
+    extras.hidden = !extras.childElementCount;
     document.title = pick(entry.title) + " · SweetValberry";
   }
 
@@ -396,14 +430,9 @@
     ));
     document.querySelector("#project-notes-title").textContent = pick(tr("近期随记", "Notebook"));
     feed.setAttribute("aria-label", pick(tr("内容", "Content")));
-    const entry = entries.find(item => item.id === requested);
-    if (entry) {
-      feed.hidden = true;
-      document.querySelector(".hero").hidden = true;
-      document.querySelector("#showcase").hidden = true;
-      document.querySelector(".project-notes").hidden = true;
+    if (detailEntry) {
       detail.hidden = false;
-      renderDetail(entry);
+      renderDetail(detailEntry);
     } else {
       onPreviewScreen.disconnect();
       railResize?.disconnect();

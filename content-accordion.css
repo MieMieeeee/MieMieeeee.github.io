@@ -20,11 +20,18 @@
   font-size: clamp(14px, 2.1vw, 16px); font-weight: 700; overflow-wrap: anywhere;
 }
 .accordion-card.is-expanded .accordion-toggle { font-size: clamp(18px, 2.65vw, 23px); }
+a.accordion-toggle:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .accordion-cover {
   flex: none; height: clamp(179px, 25vw, 264px);
   opacity: .29; transition: opacity 340ms ease;
 }
 .accordion-card.is-expanded .accordion-cover { opacity: 1; }
+.accordion-cover.cover-logo { background: #172633; }
+.accordion-cover.cover-logo > img {
+  position: absolute; width: 100%; height: 100%; object-fit: contain;
+  border-radius: 0; box-shadow: none;
+}
+.accordion-card:not(.is-expanded) .accordion-cover.cover-logo > img { object-fit: cover; }
 .accordion-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 250ms ease; }
 .accordion-card.is-expanded .accordion-video { opacity: 1; }
 .accordion-cover .feed-cover-note { max-width: calc(100% - 13px); }

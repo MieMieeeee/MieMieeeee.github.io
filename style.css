@@ -893,9 +893,9 @@ section[id], .dl-row[id] { scroll-margin-top: 72px; }
 }
 .back-link:hover { color: var(--accent); }
 .sub-hero h1 {
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: clamp(32px, 4.4vw, 48px);
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.15;
 }
@@ -942,7 +942,7 @@ section[id], .dl-row[id] { scroll-margin-top: 72px; }
   align-items: center;
   gap: 12px;
 }
-.bundle-head h2 { font-family: var(--serif); font-size: 24px; font-weight: 500; }
+.bundle-head h2 { font-family: var(--sans); font-size: 24px; font-weight: 600; }
 .bundle-head p { font-size: 13px; color: var(--muted); margin-top: 3px; }
 .bundle-head a {
   font-size: 13px;

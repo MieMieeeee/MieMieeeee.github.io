@@ -142,7 +142,7 @@ const english = {
 
   indexResources: "Downloads & Guides",
   indexLibrary: "Full library",
-  bundleTitle: "ComfyUI V9 Bundle",
+  bundleTitle: "ComfyUI Bundle",
   bundleVariants: "Performance, compatibility and preloaded-model editions",
   downloadModels: "Model Library",
   downloadModelsDesc: "Download checkpoints, CLIP, VAEs and LoRAs on demand",
@@ -154,10 +154,6 @@ const english = {
   promptPreviewList: "MiniMax H3 · Flux Kontext · LTX 2.5",
 
   indexTools: "Tools I Make",
-  launcherTitle: "ComfyUI Package Launcher",
-  launcherDesc: "Launch ComfyUI, switch presets and manage custom plugins",
-  nodesDesc: "Everyday ComfyUI utility nodes for loops and batch workflows",
-  agentDesc: "Let AI agents execute local ComfyUI workflows through a CLI",
 
   heroPoem: "Before the dream of spring grass fades, autumn whispers in the leaves by the steps.",
   poemNote: "AUTUMN · 2026",
@@ -172,15 +168,14 @@ const english = {
   /* Resources Page */
   backHome: "Back home",
   libraryTitle: "ComfyUI Resources",
-  libraryIntro: "Everything mentioned in my videos in one tidy place: V9 Windows bundle, model drives, cloud GPU images, Feishu prompt handbooks, and open-source repos.",
+  libraryIntro: "ComfyUI bundle, model library, workflow collection, cloud GPU images, and Feishu prompt handbooks.",
   resourceNav: "Resource sections",
   navDownloads: "Downloads",
   navMirrors: "Cloud Mirrors",
   navPrompts: "Prompts",
-  navOpenSource: "Open Source",
   bundleDesc: "Preinstalled custom nodes, curated workflows and a GUI launcher in one package.",
   bundleRelease: "Setup guide ↗",
-  bundleDownload: "V9 Bundle",
+  bundleDownload: "Download the bundle",
   quarkDrive: "Quark Drive",
   baiduDrive: "Baidu Drive",
   bundleModels: "Find models for a workflow",
@@ -218,8 +213,6 @@ const english = {
   promptScail: "SCAIL-2 prompt handbook",
   promptLtx2: "LTX-2 system prompting",
   promptBernini: "Bernini node system prompts",
-  openSourceTitle: "Tools I Make",
-  allRepos: "All GitHub repos ↗",
 
   /* Case Study Page */
   backToWork: "Back home",
@@ -1022,7 +1015,7 @@ if (teleTime) setInterval(updateTelemetry, 1000);
 window.addEventListener("resize", updateTelemetry, { passive: true });
 
 if (document.body.classList.contains("portfolio-home")) {
-  const librarySections = ["#downloads", "#platform-mirrors", "#prompts", "#open-source"];
+  const librarySections = ["#downloads", "#platform-mirrors", "#prompts"];
   const openLibrarySection = () => {
     const { hash, search } = window.location;
     if (librarySections.includes(hash)) window.location.replace(`resources.html${search}${hash}`);
