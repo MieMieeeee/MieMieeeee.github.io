@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k1SDbZ+uYAHBKbU174vpwsL0HjgqIUAydKfFYlCMK/E='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="黎黎原上咩的 ComfyUI 下载与使用资料。整合包、模型库、工作流集、云端算力镜像、飞书提示词手记。" data-description-en="SweetValberry's ComfyUI resource library with a bundle, models, workflows, cloud GPU images, and Feishu prompt handbooks.">
+  <meta name="theme-color" content="#f5ecdd">
+  <title data-copy="libraryDocumentTitle">我的 ComfyUI · SweetValberry</title>
+  <link rel="icon" href="assets/lamb.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/fonts/local.css">
+  <meta property="og:title" content="我的 ComfyUI · SweetValberry">
+  <meta property="og:description" content="黎黎原上咩的 ComfyUI 下载与使用资料。整合包、模型库、工作流集、云端算力镜像、飞书提示词手记。">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://miemieeeee.github.io/assets/share/resources.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+<link rel="canonical" href="https://miemieeeee.github.io/resources.html">
+<meta property="og:url" content="https://miemieeeee.github.io/resources.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "我的 ComfyUI · SweetValberry", "url": "https://miemieeeee.github.io/resources.html", "description": "黎黎原上咩的 ComfyUI 下载与使用资料。整合包、模型库、工作流集、云端算力镜像、飞书提示词手记。", "image": "https://miemieeeee.github.io/assets/share/resources.jpg", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "黎黎原上咩", "alternateName": "SweetValberry"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main" data-copy="skip">跳到主要内容</a>
+  <canvas class="pluck-canvas" id="pluck-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="top">
+    <a class="sheep-mark" href="index.html" aria-label="SweetValberry">
+      <svg viewBox="0 0 34 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 12.5 C7.5 8.5, 11 5.5, 14 7 C15.5 4.2, 20.5 4.2, 22 7 C25 5.5, 28.5 8.5, 27 12.5" />
+        <path d="M9.5 13 C5.5 12.5, 4.5 16.5, 8 17.5" />
+        <path d="M26.5 13 C30.5 12.5, 31.5 16.5, 28 17.5" />
+        <path d="M10 13.5 C9.5 20.5, 13.5 24, 18 24 C22.5 24, 26.5 20.5, 26 13.5" />
+        <circle cx="14.6" cy="16.8" r="1" fill="currentColor" stroke="none" />
+        <circle cx="21.4" cy="16.8" r="1" fill="currentColor" stroke="none" />
+        <path d="M16.6 19.8 Q18 21.2 19.4 19.8" stroke-width="1.35" />
+      </svg>
+      <span class="site-wordmark">SweetValberry</span>
+    </a>
+
+    <div class="header-right">
+      <div class="lang-toggle" role="group" aria-label="页面语言" data-label="language">
+        <button type="button" data-lang="zh" aria-pressed="true">中</button>
+        <span>/</span>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell library">
+    <section class="sub-hero" aria-labelledby="library-title">
+      <a class="back-link" href="index.html#feed-bundle"><span data-copy="backHome">返回首页</span></a>
+      <h1 id="library-title" data-copy="libraryTitle">我的 ComfyUI</h1>
+      <p data-copy="libraryIntro">首次安装可选 V9 整合包。已有 ComfyUI，可以单独下载模型和工作流。</p>
+      <nav class="jump-pills" aria-label="资源目录" data-label="resourceNav">
+        <a href="#downloads" data-copy="navBundle">ComfyUI 整合包</a>
+        <a href="#models-download" data-copy="downloadModels">模型库</a>
+        <a href="#workflow-download" data-copy="downloadWorkflows">工作流合集</a>
+        <a href="#platform-mirrors" data-copy="navMirrors">云端镜像</a>
+        <a href="#prompts" data-copy="navPrompts">提示词手记</a>
+      </nav>
+    </section>
+
+    <!-- 1. ComfyUI Bundle (Download + Version Guide directly beneath) -->
+    <section class="sub-section" id="downloads" aria-labelledby="downloads-title">
+      <div class="bundle-box">
+        <div class="bundle-head">
+          <div>
+            <h2 id="downloads-title" data-copy="bundleTitle">ComfyUI 整合包</h2>
+            <p data-copy="bundleDesc">V9 整合包内含启动器、WebUI 工作台、常用自定义节点和示例工作流。</p>
+          </div>
+          <a href="https://www.bilibili.com/video/BV1TFM96HEQR/" data-href-en="https://www.youtube.com/watch?v=FapN4rPN0kA" target="_blank" rel="noopener noreferrer" data-copy="bundleRelease">看安装视频</a>
+        </div>
+
+        <div id="bundle-files">
+          <section class="dl-row bundle-mirrors" aria-labelledby="bundle-download-title">
+            <div>
+              <h3 class="bundle-level-heading" id="bundle-download-title" data-copy="bundleDownload">整合包下载</h3>
+              <p data-copy="bundleVariants">按下方版本说明选择压缩包，仅供学习使用。</p>
+            </div>
+            <div class="bundle-drive-links">
+              <a class="drive-btn" href="https://pan.quark.cn/s/4b98f758d6d4" target="_blank" rel="noopener noreferrer"><span data-copy="quarkDrive">夸克网盘</span></a>
+              <a class="drive-btn" href="https://pan.baidu.com/s/1-shiphL-2RSt51RqyLBzGA?pwd=ukhx" target="_blank" rel="noopener noreferrer"><span data-copy="baiduDrive">百度网盘</span></a>
+            </div>
+          </section>
+        </div>
+
+        <section class="bundle-selection" aria-labelledby="bundle-selection-title">
+          <h3 class="bundle-level-heading" id="bundle-selection-title" data-copy="bundleSelection">整合包版本说明</h3>
+          <p class="bundle-guide" data-copy="bundleGuide">显卡较旧可先看 CU126。已有模型可选 Base，想直接试用 51 个工作流可选 CU130 Large。</p>
+          <div class="bundle-choices">
+            <section class="bundle-choice" aria-labelledby="bundle-cu126">
+              <h4 id="bundle-cu126">CU126 <small data-copy="bundleCompatibility">兼容版</small></h4>
+              <ul>
+                <li><strong data-copy="bundleWithoutModels">Base · 不含模型</strong><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/MadwwDudcidW3QkfLutc9ouxnte" target="_blank" rel="noopener noreferrer" data-copy="bundleModels">飞书模型清单</a></li>
+              </ul>
+            </section>
+            <section class="bundle-choice" aria-labelledby="bundle-cu130">
+              <h4 id="bundle-cu130">CU130 <small data-copy="bundlePerformance">性能版</small></h4>
+              <ul>
+                <li><strong data-copy="bundleWithoutModels">Base · 不含模型</strong><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/MadwwDudcidW3QkfLutc9ouxnte" target="_blank" rel="noopener noreferrer" data-copy="bundleModels">飞书模型清单</a></li>
+                <li class="bundle-choice-preloaded">
+                  <details class="bundle-ready" id="bundle-ready">
+                    <summary class="bundle-ready-summary">
+                      <strong data-copy="bundleWithModels">Large · 含模型</strong>
+                      <span data-copy="bundleSeeReady">开箱即用工作流（51 个）</span>
+                    </summary>
+                    <p data-copy="bundleReadyIntro">可在 ComfyUI 侧栏的「开箱即用」目录中按名称查找。</p>
+                    <div class="bundle-workflow-list">
+                      <details class="bundle-workflow-group">
+                        <summary>
+                          <span><strong data-copy="bundleReadyImage">图像生成</strong><small>Z-Image-Turbo · Qwen-Image · Krea-2 · FLUX.2 Klein</small></span>
+                          <span class="bundle-workflow-count">8</span>
+                        </summary>
+                        <ul>
+                          <li>Flux.2-Klein-文生图</li>
+                          <li>Krea-2_turbo</li>
+                          <li>Krea-2_turbo -controlnet</li>
+                          <li>krea2_turbo_提示词增强(CLIP)</li>
+                          <li>Qwen-Image-2512</li>
+                          <li>Qwen-Image-2512-4步</li>
+                          <li>z-image_turbo</li>
+                          <li>z-image_turbo-controlnet</li>
+                        </ul>
+                      </details>
+                      <details class="bundle-workflow-group">
+                        <summary>
+                          <span><strong data-copy="bundleReadyEdit">图像编辑</strong><small>Qwen-Image-Edit · Krea-2 · FLUX.2 Klein</small></span>
+                          <span class="bundle-workflow-count">11</span>
+                        </summary>
+                        <ul>
+                          <li>Flux2-Klein-图片编辑 (单图)</li>
+                          <li>Flux2-Klein-图片编辑 (多图)</li>
+                          <li>Krea2 _单图编辑</li>
+                          <li>Krea2_单图参考（Style Transfer）</li>
+                          <li>Krea2_双图编辑</li>
+                          <li>Krea2_双图参考 (Style Transfer)</li>
+                          <li>Krea2_图像参考（Ostris）</li>
+                          <li>Qwen_image_edit_2511_4步加速</li>
+                          <li>Qwen_image_edit_2511_4步加速 (单图)</li>
+                          <li>Qwen_image_edit_2511（单图）</li>
+                          <li>Qwen_image_edit_2511（双图）</li>
+                        </ul>
+                      </details>
+                      <details class="bundle-workflow-group">
+                        <summary>
+                          <span><strong data-copy="bundleReadyVideo">视频生成与动作迁移</strong><small>LTX-2.3 · SCAIL-2 · Wan2.2-Animate · InfiniteTalk</small></span>
+                          <span class="bundle-workflow-count">14</span>
+                        </summary>
+                        <ul>
+                          <li>InfiniteTalk_单人对口型上传图片</li>
+                          <li>LTX-2.3_Director_2</li>
+                          <li>LTX-2.3-去字幕</li>
+                          <li>LTX-2.3-I2V</li>
+                          <li>LTX-2.3-T2V</li>
+                          <li>Wan2.2-Animate-动作迁移</li>
+                          <li>Wan2.2-Animate-动作迁移-视频延长</li>
+                          <li>Wan2.2-Animate-动作迁移-循环</li>
+                          <li>Wan2.2-Animate-动作迁移-WanWrapper</li>
+                          <li>Wan2.2-Animate-角色替换</li>
+                          <li>Wan2.2-Animate-角色替换-延长</li>
+                          <li>Wan2.2-Animate-角色替换-WanWrapper</li>
+                          <li>wan21_scail-2_loop</li>
+                          <li>wan21_scail2_single</li>
+                        </ul>
+                      </details>
+                      <details class="bundle-workflow-group">
+                        <summary>
+                          <span><strong data-copy="bundleReadyAudio">语音与音乐</strong><small>Qwen3-TTS · ACE-Step 1.5</small></span>
+                          <span class="bundle-workflow-count">4</span>
+                        </summary>
+                        <ul>
+                          <li>Ace-Step-1.5-音乐创作</li>
+                          <li>Qwen3-TTS-声音克隆</li>
+                          <li>Qwen3-TTS-声音设计</li>
+                          <li>Qwen3-TTS-自定义声音</li>
+                        </ul>
+                      </details>
+                      <details class="bundle-workflow-group">
+                        <summary>
+                          <span><strong data-copy="bundleReadyUtility">通用及后处理</strong><small>SAM3 · SeedVR2 · RTX-VSR · FlashVSR · ReActor · CatVTON · LivePortrait</small></span>
+                          <span class="bundle-workflow-count">14</span>
+                        </summary>
+                        <ul>
+                          <li>反推提示词</li>
+                          <li>抠视频_segment_sam3</li>
+                          <li>抠图_segment_sam3</li>
+                          <li>人物换脸-ReActor</li>
+                          <li>人物换装-CatVTON</li>
+                          <li>视频放大-FlashVSR</li>
+                          <li>视频放大-RTX-VSR</li>
+                          <li>视频放大-SeedVR2</li>
+                          <li>图片放大-RTX-VSR</li>
+                          <li>图片放大-SeedVR2</li>
+                          <li>图片拼接</li>
+                          <li>图像转词云</li>
+                          <li>LivePortrait</li>
+                          <li>XY对比的应用</li>
+                        </ul>
+                      </details>
+                    </div>
+                  </details>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </section>
+        <div class="bundle-box-foot">
+          <a class="index-row" href="https://dcn8q5lcfe3s.feishu.cn/wiki/ELY2wwPgciIA56kS3eBciY4RnPd" target="_blank" rel="noopener noreferrer">
+            <div class="row-main">
+              <div class="row-title-line">
+                <span class="row-title" data-copy="bundleHelp">启动问题排查</span>
+                <span class="row-tag" data-copy="bundleHelpTag">飞书</span>
+              </div>
+              <span class="row-desc" data-copy="bundleHelpDesc">排查显卡驱动、缺少依赖或启动闪退等问题。</span>
+            </div>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Standalone Model Library (Unified Folder Card) -->
+    <section class="sub-section" id="models-download" aria-labelledby="models-title">
+      <div class="bundle-box">
+        <div class="bundle-head">
+          <div>
+            <h2 id="models-title" data-copy="downloadModels">模型库</h2>
+            <p data-copy="downloadModelsDesc">按需下载底模、CLIP、VAE 和 LoRA</p>
+          </div>
+        </div>
+        <div class="dl-row">
+          <div>
+            <h3 class="bundle-level-heading" data-copy="modelsDownloadHeading">模型网盘</h3>
+            <p class="bundle-sub-desc" data-copy="modelsDownloadNote">链接内已包含提取码，按需勾选对应模型下载即可。</p>
+          </div>
+          <div class="bundle-drive-links">
+            <a class="drive-btn" href="https://pan.quark.cn/s/3be6eb0d7f65" target="_blank" rel="noopener noreferrer"><span data-copy="quarkDrive">夸克网盘</span></a>
+            <a class="drive-btn" href="https://pan.baidu.com/s/1tbd2wZ1doOkADB-SaSrGtQ?pwd=x6wh" target="_blank" rel="noopener noreferrer"><span data-copy="baiduDrive">百度网盘</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Standalone Workflow Collection (Unified Folder Card) -->
+    <section class="sub-section" id="workflow-download" aria-labelledby="workflows-title">
+      <div class="bundle-box">
+        <div class="bundle-head">
+          <div>
+            <h2 id="workflows-title" data-copy="downloadWorkflows">工作流合集</h2>
+            <p data-copy="downloadWorkflowsDesc">下载可直接导入 ComfyUI 的 JSON 工作流</p>
+          </div>
+        </div>
+        <div class="dl-row">
+          <div>
+            <h3 class="bundle-level-heading" data-copy="workflowsDownloadHeading">工作流网盘</h3>
+            <p class="bundle-sub-desc" data-copy="workflowsDownloadNote">包含教程同款与常用视频/图像 JSON 工作流。</p>
+          </div>
+          <div class="bundle-drive-links">
+            <a class="drive-btn" href="https://pan.quark.cn/s/59bafd8bf39d" target="_blank" rel="noopener noreferrer"><span data-copy="quarkDrive">夸克网盘</span></a>
+            <a class="drive-btn" href="https://pan.baidu.com/s/1Ya3XeqPIMU15RQd8Tie9FA?pwd=5r6r" target="_blank" rel="noopener noreferrer"><span data-copy="baiduDrive">百度网盘</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Cloud GPU images (Unified Folder Card) -->
+    <section class="sub-section" id="platform-mirrors" aria-labelledby="mirror-title">
+      <div class="bundle-box">
+        <div class="bundle-head">
+          <div>
+            <h2 id="mirror-title" data-copy="mirrorTitle">云端镜像</h2>
+            <p data-copy="mirrorsIntro">在云端运行 ComfyUI。启动实例前，请先确认平台的计费方式。</p>
+          </div>
+          <a href="https://dcn8q5lcfe3s.feishu.cn/wiki/YOlYwnUYqiRTSOkdyXScQFaanPh" target="_blank" rel="noopener noreferrer" data-copy="mirrorDocs">查看镜像说明</a>
+        </div>
+        <div class="index-list box-list">
+          <a class="index-row" href="https://account.qingjiaocloud.com/signin?inviteCode=LOGA5PQW" target="_blank" rel="noopener noreferrer">
+            <div class="row-main">
+              <div class="row-title-line">
+                <span class="row-title" data-copy="qingjiao">青椒云</span>
+                <span class="row-tag" data-copy="mirrorInvite">邀请注册</span>
+              </div>
+              <span class="row-desc" data-copy="qingjiaoDesc">用于视频生成、换装和图像编辑的 ComfyUI 镜像。</span>
+            </div>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="index-row" href="https://featurize.cn/images/f62d0a00-c131-4d14-9f1d-13b33cd8258c" target="_blank" rel="noopener noreferrer">
+            <div class="row-main">
+              <div class="row-title-line">
+                <span class="row-title">Featurize</span>
+                <span class="row-tag" data-copy="mirrorOpen">打开镜像</span>
+              </div>
+              <span class="row-desc" data-copy="featurizeDesc">视频生成镜像，包含 MiniMax H3 和 LTX 2.5。</span>
+            </div>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="index-row" href="https://cephalon.cloud/share/register-landing?invite_id=meFXCp" target="_blank" rel="noopener noreferrer">
+            <div class="row-main">
+              <div class="row-title-line">
+                <span class="row-title" data-copy="cephalon">端脑云</span>
+                <span class="row-tag" data-copy="mirrorInvite">邀请注册</span>
+              </div>
+              <span class="row-desc" data-copy="cephalonDesc">这款云端镜像对应 ComfyUI V6 整合包。</span>
+            </div>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Prompt Handbooks (Unified Folder Card) -->
+    <section class="sub-section" id="prompts" aria-labelledby="prompts-title">
+      <div class="bundle-box">
+        <div class="bundle-head">
+          <div>
+            <h2 id="prompts-title" data-copy="promptTitle">提示词手记</h2>
+            <p data-copy="promptsIntro">按模型和用途整理的提示词手记，打开飞书文档时可能需要登录。</p>
+          </div>
+          <a href="https://dcn8q5lcfe3s.feishu.cn/wiki/QnTawvsUDinRU5k0t6rcOuvBnBc" target="_blank" rel="noopener noreferrer" data-copy="promptCatalog">打开飞书总目录</a>
+        </div>
+        <div class="prompt-cols prompt-cols-embedded">
+          <div class="prompt-col">
+            <h3 data-copy="promptImage">图像生成与编辑</h3>
+            <ul>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/NWDEwUb3ri6vCJkSumucFThHn8P" target="_blank" rel="noopener noreferrer"><span data-copy="promptH3Image">MiniMax H3 Image 提示词</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/ZSFUwIp2GiQzGXkwKYWc7LtnnCc" target="_blank" rel="noopener noreferrer"><span data-copy="promptFlux3">Flux.3 Klein 提示词</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/VtdQwpCMoicKsAkHr0zcTpW3npg" target="_blank" rel="noopener noreferrer"><span data-copy="promptNano">Nano Banana 图像编辑</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/OMN2wI9PKi17fvk6ZD6cHUu8nKG" target="_blank" rel="noopener noreferrer"><span data-copy="promptKontext">Flux Kontext 提示词手册</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+            </ul>
+            <details>
+              <summary data-copy="promptMoreImage">更多图像提示词（7 篇）</summary>
+              <ul>
+                <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/GaYGwlH9fidMLekYSkgcOteknBc" target="_blank" rel="noopener noreferrer"><span data-copy="promptKontextSystem">生图和 Kontext 编辑指令</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/YIW8w4Z8PiqEtBkdFbMcyFAonDd" target="_blank" rel="noopener noreferrer"><span data-copy="promptDessert">甜点动物提示词模板</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/POJWw9qfMix4bskPOrcc6FhenBf" target="_blank" rel="noopener noreferrer"><span data-copy="promptFlux2Text">Flux 2 文生图系统指令</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/JhBjwpuDOiMsBmknWnKcCVsDnue" target="_blank" rel="noopener noreferrer"><span data-copy="promptFlux2Reference">Flux 2 图像参考提示词</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/Q1AEwKxbAi0JegkMFM9cX6S7nmc" target="_blank" rel="noopener noreferrer"><span data-copy="promptFlux2Klein">Flux.2 Klein 提示词</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/OLLewKEPZiaT1RkKKqSc2GINn9d" target="_blank" rel="noopener noreferrer"><span data-copy="promptIdeogram">Ideogram 4 提示词</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/Iniiwlt62iCN50kb2E6cfhnXnQt" target="_blank" rel="noopener noreferrer"><span data-copy="promptKrea">Krea 2 提示词</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+              </ul>
+            </details>
+          </div>
+
+          <div class="prompt-col">
+            <h3 data-copy="promptVideo">视频生成与转绘</h3>
+            <ul>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/T7oow83vaiFEH5kQaKHcTX3Snah" target="_blank" rel="noopener noreferrer"><span data-copy="promptH3Video">MiniMax H3 提示词指令</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/FV0Iw56ptisRhck2VOac3eovnHd" target="_blank" rel="noopener noreferrer"><span data-copy="promptH3Examples">MiniMax H3 提示词示例</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/ZhHxw4l9lihzuXkIRjQcCZ7jnud" target="_blank" rel="noopener noreferrer"><span data-copy="promptH3Context">H3 Context Loop 分镜指令</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/PSquwLJnuigFd9kmjNPcpGrUnae" target="_blank" rel="noopener noreferrer"><span data-copy="promptLtx25">LTX 2.5 提示词润色</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/YqC2w38LNizZUjku9bdc1B8wnNd" target="_blank" rel="noopener noreferrer"><span data-copy="promptShotList">《职场双猫》分镜与提示词指令</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/JxnwwvuFJiBmMhkGPXwctq0Fnhh" target="_blank" rel="noopener noreferrer"><span data-copy="promptScail">SCAIL-2 提示词手册</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+            </ul>
+            <details>
+              <summary data-copy="promptMoreVideo">更多视频提示词（2 篇）</summary>
+              <ul>
+                <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/N6HywcQZPi2xe5kHOBYcfaOWnwh" target="_blank" rel="noopener noreferrer"><span data-copy="promptLtx2">LTX-2 系统提示词</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="https://dcn8q5lcfe3s.feishu.cn/wiki/KozFwXhLuiUxNFkohrWcULxQnIb" target="_blank" rel="noopener noreferrer"><span data-copy="promptBernini">Bernini 节点系统提示词</span><span class="row-arrow" aria-hidden="true">↗</span></a></li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="telemetry-footer" style="margin-top: 44px;">
+      <div class="tele-row">
+        <div class="tele-group">
+          <span><i class="tele-dot" aria-hidden="true"></i>SWEETVALBERRY LIBRARY</span>
+          <span id="tele-time">--:--:--</span>
+        </div>
+        <button type="button" class="sound-btn" id="sound-toggle" aria-pressed="false">音效：关</button>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

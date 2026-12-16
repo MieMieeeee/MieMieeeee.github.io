@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 72">
+  <defs>
+    <path id="wool" d="M16 28 Q16 20 25 21 Q29 13 36 18 Q43 12 49 19 Q58 17 62 25 Q66 29 61 35 Q67 41 61 47 Q59 54 50 53 Q45 58 38 54 Q32 59 25 53 Q16 55 13 47 Q6 44 10 36 Q8 31 16 28Z"/>
+    <clipPath id="wool-clip"><use href="#wool"/></clipPath>
+  </defs>
+  <g stroke="#292522" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M14 36 Q7 36 5 29 Q4 25 7 26 Q10 31 16 30" fill="#fffdfa"/>
+    <path d="M22 47 L21 61 Q17 62 18 65 L25 65 Q27 60 30 51 M44 51 L44 64 L50 65 Q52 64 49 61 L51 49 M55 48 Q57 52 64 54 L68 50 Q66 47 63 50 L61 46" fill="#fffdfa"/>
+    <use href="#wool" fill="#fffdfa" stroke="none"/>
+    <path d="M8 49 28 61 M9 43 36 60 M14 41 45 60 M20 39 55 60 M28 39 63 58 M35 37 68 55 M43 36 69 51 M53 37 69 47" clip-path="url(#wool-clip)" fill="none" stroke="#c48592" stroke-width="1" opacity=".75"/>
+    <use href="#wool" fill="none"/>
+    <path d="M16 25 Q20 18 26 20 Q31 13 37 17 M11 38 Q7 46 15 48 M27 55 Q32 60 39 56 Q45 58 51 54" fill="none" stroke-width="1" opacity=".48"/>
+    <path d="M71 25 Q76 17 84 17 Q83 26 76 30Z" fill="#fffdfa"/>
+    <path d="M58 29 Q60 22 68 22 Q76 22 77 32 Q84 35 81 40 Q78 46 70 46 Q62 45 59 40 Q56 35 58 29Z" fill="#fffdfa"/>
+    <path d="M64 25 Q55 22 51 28 Q54 37 60 35 Q65 32 66 28" fill="#fae2e7"/>
+    <path d="M56 29 59 32 M59 27 62 30" stroke="#ad6172" stroke-width="1.05"/>
+    <path d="M64 23 Q63 18 67 18 Q71 18 72 21 Q75 20 75 23" fill="#fffdfa"/>
+    <path d="M22 32 Q25 28 28 31 M36 25 Q40 21 43 24 M34 42 Q38 39 40 42" fill="none" stroke-width="1.55"/>
+    <path d="m74 39 3 1.8 3-2" fill="none" stroke-width="1.45"/>
+    <path d="m69 36 2 1.2m-3.2 .3 1.7 1.2" stroke="#be6678" stroke-width="1.1"/>
+  </g>
+  <path d="M71 31.5q1.9-.2 1.8 1.7-.2 1.6-1.55 1.3-1.3-.2-1.15-1.7.1-.8.9-1.3Z" fill="#292522"/>
+</svg>
