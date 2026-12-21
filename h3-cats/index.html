@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-static data-view="h3-cats" class="detail-view">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S0p5+uFSe4MkCKFxLRmIzrFeP5W4dB5edQDTg3qWkl0=' 'sha256-oRtl5u6XECj/1+BcrgTaQ+yi1sz1OnAmDqcg88E/dyI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-copy="docTitle">职场双猫 · SweetValberry</title>
+  <meta name="description" content="使用 MiniMax H3 模型，根据两张角色参考图和分镜脚本生成一段有对白的动画短片。">
+  <meta name="theme-color" content="#2164ab">
+  <link rel="icon" href="assets/lamb.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/fonts/local.css">
+  
+  <meta property="og:title" content="职场双猫 · SweetValberry">
+  <meta property="og:description" content="使用 MiniMax H3 模型，根据两张角色参考图和分镜脚本生成一段有对白的动画短片。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://miemieeeee.github.io/assets/share/h3-cats.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="neue.css?v=106b91f711a2">
+  <link rel="stylesheet" href="style.css?v=487655e37628" id="resource-styles" media="all">
+  <link rel="stylesheet" href="content-feed.css?v=e0772a5c1952">
+  <link rel="stylesheet" href="project-grid.css?v=dc4b7cea3058">
+  <script>
+    if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+      const robots = document.createElement("meta");
+      robots.name = "robots";
+      robots.content = "noindex";
+      document.head.append(robots);
+    }
+    document.documentElement.classList.add("js-rise");
+    if (new URLSearchParams(location.search).has("view")) {
+      document.documentElement.classList.add("detail-view");
+      document.getElementById("resource-styles").media = "all";
+    }
+    setTimeout(function () { document.documentElement.classList.add("ready"); }, 2600);
+  </script>
+  <script src="recipe-prompts.js?v=ec9dc02c4c0c" defer></script>
+  <script src="neue.js?v=7bf8abad4783" defer></script>
+  <script src="projects.js?v=3fb2c8fc6c58" defer></script>
+  <script src="work-recipes.js?v=59f7638e5b80" defer></script>
+  <script src="content-feed.js?v=653eecaaf14e" defer></script>
+<link rel="canonical" href="https://miemieeeee.github.io/h3-cats/">
+<meta property="og:url" content="https://miemieeeee.github.io/h3-cats/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "职场双猫 · SweetValberry", "url": "https://miemieeeee.github.io/h3-cats/", "description": "使用 MiniMax H3 模型，根据两张角色参考图和分镜脚本生成一段有对白的动画短片。", "image": "https://miemieeeee.github.io/assets/share/h3-cats.jpg", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "黎黎原上咩", "alternateName": "SweetValberry"}}</script>
+</head>
+<body>
+  <!-- Fixed Backdrop: Cobalt Blueprint Cutting Mat + Procedural Torn Cream Sheet -->
+  <div class="backdrop-layer" aria-hidden="true">
+    <canvas id="blueprint-canvas"></canvas>
+    <canvas id="sheet-canvas"></canvas>
+  </div>
+
+  <!-- Tactile Paper-Fiber Grain Overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Interactive Pluckable Grid Canvas for Inner Detail Views -->
+  <canvas class="pluck-canvas" id="pluck-canvas" aria-hidden="true"></canvas>
+
+  <!-- Draggable & Throwable Mixed-Media Collage Cutouts Along the Torn Rims -->
+  <div class="collage-layer" aria-hidden="true">
+    <!-- Cutout 1: Crisp Polaroid Photo -->
+    <div class="collage-bit drift-a" data-bit="bit-01">
+      <div class="bit-drift">
+        <div class="bit-memo">
+          <div class="bit-memo-photo">
+            <img src="assets/avatar.jpg" alt="" width="150" height="150" draggable="false">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cutout 2: Hand-torn mint waveform scrap -->
+    <div class="collage-bit drift-b" data-bit="bit-02">
+      <div class="bit-drift">
+        <div class="bit-wave">
+          <svg viewBox="0 0 156 106" width="128" height="87" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 16 L36 12 L62 17 L90 11 L120 16 L144 13 L148 40 L144 70 L148 92 L120 96 L88 91 L56 97 L26 91 L10 95 L13 60 Z" fill="#92c9b7"/>
+            <path d="M12 16 L36 12 L62 17 L90 11 L120 16 L144 13" stroke="rgba(255,253,245,0.55)" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M24 55 L38 55 L46 37 L56 72 L66 41 L77 69 L88 32 L100 76 L111 44 L121 65 L129 51 L136 56" stroke="#1e2420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cutout 3: Multi-Layer Mixed-Media Torn Paper Swatch Collage -->
+    <div class="collage-bit drift-a" data-bit="bit-03">
+      <div class="bit-drift">
+        <div class="bit-patch">
+          <svg viewBox="0 0 216 154" width="166" height="118" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 24 L56 16 L98 22 L144 14 L188 22 L198 62 L192 104 L198 134 L156 142 L106 135 L58 144 L16 132 L12 86 Z" fill="#f3d898"/>
+            <path d="M28 54 L88 48 L142 54 L184 47 L187 82 L140 88 L82 82 L24 88 Z" fill="#3c62b5"/>
+            <path d="M128 20 L182 14 L204 34 L196 76 L146 72 L124 50 Z" fill="#eba498"/>
+            <path d="M22 92 L76 86 L98 106 L90 138 L34 142 L14 118 Z" fill="#92cab9"/>
+            <path d="M68 10 L122 6 L126 30 L72 34 Z" fill="#faf4e6" opacity="0.88"/>
+            <path d="M40 68 H168" stroke="#faf4e6" stroke-width="1.6" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.9"/>
+            <path d="M138 36 L152 50 M152 36 L138 50" stroke="#231e19" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M164 38 L178 52 M178 38 L164 52" stroke="#231e19" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="56" cy="114" r="9" stroke="#231e19" stroke-width="2.1"/>
+            <circle cx="56" cy="114" r="3" fill="#231e19"/>
+            <text x="114" y="122" fill="#231e19" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" letter-spacing="1.2">V9 · CUT</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cutout 4: Die-Cut White-Bordered Excalidraw Lamb Sticker -->
+    <div class="collage-bit drift-b" data-bit="bit-04">
+      <div class="bit-drift">
+        <div class="bit-lamb">
+          <span class="bit-lamb-baa">咩~ ✦</span>
+          <svg viewBox="0 0 108 92" width="106" height="90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <path id="sticker-lamb-wool" d="M16 28 Q16 20 25 21 Q29 13 36 18 Q43 12 49 19 Q58 17 62 25 Q66 29 61 35 Q67 41 61 47 Q59 54 50 53 Q45 58 38 54 Q32 59 25 53 Q16 55 13 47 Q6 44 10 36 Q8 31 16 28Z"/>
+              <clipPath id="sticker-lamb-clip"><use href="#sticker-lamb-wool"/></clipPath>
+            </defs>
+            <g transform="translate(10, 10)" stroke="#fdfbf5" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" fill="#fdfbf5">
+              <path d="M14 36 Q7 36 5 29 Q4 25 7 26 Q10 31 16 30"/>
+              <path d="M22 47 L21 61 Q17 62 18 65 L25 65 Q27 60 30 51 M44 51 L44 64 L50 65 Q52 64 49 61 L51 49 M55 48 Q57 52 64 54 L68 50 Q66 47 63 50 L61 46"/>
+              <use href="#sticker-lamb-wool"/>
+              <path d="M71 25 Q76 17 84 17 Q83 26 76 30Z"/>
+              <path d="M58 29 Q60 22 68 22 Q76 22 77 32 Q84 35 81 40 Q78 46 70 46 Q62 45 59 40 Q56 35 58 29Z"/>
+              <path d="M64 25 Q55 22 51 28 Q54 37 60 35 Q65 32 66 28"/>
+            </g>
+            <g transform="translate(10, 10)" stroke="#1d1b17" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M14 36 Q7 36 5 29 Q4 25 7 26 Q10 31 16 30" fill="#fffdfa"/>
+              <path d="M22 47 L21 61 Q17 62 18 65 L25 65 Q27 60 30 51 M44 51 L44 64 L50 65 Q52 64 49 61 L51 49 M55 48 Q57 52 64 54 L68 50 Q66 47 63 50 L61 46" fill="#fffdfa"/>
+              <use href="#sticker-lamb-wool" fill="#fffdfa" stroke="none"/>
+              <path d="M8 49 28 61 M9 43 36 60 M14 41 45 60 M20 39 55 60 M28 39 63 58 M35 37 68 55 M43 36 69 51 M53 37 69 47" clip-path="url(#sticker-lamb-clip)" fill="none" stroke="#8a7965" stroke-width="1" opacity=".36"/>
+              <use href="#sticker-lamb-wool" fill="none"/>
+              <path d="M16 25 Q20 18 26 20 Q31 13 37 17 M11 38 Q7 46 15 48 M27 55 Q32 60 39 56 Q45 58 51 54" fill="none" stroke-width="1" opacity=".45"/>
+              <path d="M71 25 Q76 17 84 17 Q83 26 76 30Z" fill="#fffdfa"/>
+              <path d="M58 29 Q60 22 68 22 Q76 22 77 32 Q84 35 81 40 Q78 46 70 46 Q62 45 59 40 Q56 35 58 29Z" fill="#fffdfa"/>
+              <path d="M64 25 Q55 22 51 28 Q54 37 60 35 Q65 32 66 28" fill="#f7d5d2"/>
+              <path d="M56 29 59 32 M59 27 62 30" stroke="#c93b55" stroke-width="1.05"/>
+              <path d="M64 23 Q63 18 67 18 Q71 18 72 21 Q75 20 75 23" fill="#fffdfa"/>
+              <path d="M22 32 Q25 28 28 31 M36 25 Q40 21 43 24 M34 42 Q38 39 40 42" fill="none" stroke-width="1.55"/>
+              <path d="m74 39 3 1.8 3-2" fill="none" stroke-width="1.45"/>
+              <path d="m69 36 2 1.2m-3.2 .3 1.7 1.2" stroke="#c93b55" stroke-width="1.1"/>
+              <path d="M71 31.5q1.9-.2 1.8 1.7-.2 1.6-1.55 1.3-1.3-.2-1.15-1.7.1-.8.9-1.3Z" fill="#1d1b17" stroke="none"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Foreground Editorial Page on the Continuous Torn Paper Sheet -->
+  <div class="page" id="top">
+    <header class="bar site-header rise" style="--d: 10ms">
+      <a class="brand sheep-mark" href="index.html" aria-label="SweetValberry">
+        <svg viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 10 C7 6, 12 4, 15 6 C17 3.5, 22 4.5, 22 8.5 C25 8.5, 26 12, 23.5 14"/>
+          <path d="M10 12.5 C8.5 16.5, 11 21, 16 21 C21 21, 23.5 16.5, 22 12.5"/>
+          <path d="M9.5 12 C6.2 11.5, 4.5 13.5, 6 15.5 C7.2 16.8, 9 15.8, 10 14.5"/>
+          <path d="M22.5 12 C25.8 11.5, 27.5 13.5, 26 15.5 C24.8 16.8, 23 15.8, 22 14.5"/>
+          <circle cx="13.5" cy="15.2" r="1" fill="currentColor" stroke="none"/>
+          <circle cx="18.5" cy="15.2" r="1" fill="currentColor" stroke="none"/>
+          <path d="M15 17.8 L16 18.7 L17 17.8" stroke-width="1.4"/>
+        </svg>
+        <span class="site-wordmark">SweetValberry</span>
+      </a>
+
+      <div class="bar-right header-right">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="zh" aria-pressed="true">中</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="sheet-column page-shell">
+      <!-- Clean, Airy Centered Hero -->
+      <section class="hero" aria-labelledby="hero-headline">
+        <div class="hero-signature">
+          <h1 id="hero-headline" class="hero-name rise" style="--d: 38ms" data-copy="displayName">黎黎原上咩</h1>
+
+        <!-- Inline Animated Excalidraw Lamb Writing "mie" & Booping the Cobalt Dot -->
+        <div class="sig-center rise" style="--d: 70ms">
+          <div class="sheep-sig-canvas" id="sheep-sig-canvas" role="button" tabindex="0" aria-label="重播小羊签名或轻拍小羊" data-label="labelSheep">
+            <span class="sheep-baa" id="sheep-baa" aria-hidden="true">咩~ ✦</span>
+            <svg class="sheep-sig-svg" viewBox="0 0 264 78" aria-hidden="true">
+              <defs>
+                <path id="lamb-wool" d="M16 28 Q16 20 25 21 Q29 13 36 18 Q43 12 49 19 Q58 17 62 25 Q66 29 61 35 Q67 41 61 47 Q59 54 50 53 Q45 58 38 54 Q32 59 25 53 Q16 55 13 47 Q6 44 10 36 Q8 31 16 28Z"/>
+                <clipPath id="lamb-wool-clip"><use href="#lamb-wool"/></clipPath>
+              </defs>
+
+              <path id="mie-path" class="mie-stroke" d="M 16 54 C 20 30, 26 28, 28 52 C 33 28, 42 28, 45 52 C 51 28, 60 28, 63 52 C 69 54, 77 45, 82 32 C 81 44, 82 54, 90 54 C 101 54, 114 44, 118 35 C 122 27, 110 25, 106 36 C 102 48, 114 57, 134 51 C 142 48, 148 45, 154 46" />
+              <circle id="mie-dot" class="mie-dot" cx="84" cy="20" r="3.4" />
+
+              <g id="sheep-actor" class="sheep-actor" transform="translate(16, 56)">
+                <g class="lamb-body">
+                  <g transform="translate(-26, -40) scale(0.62)">
+                    <g stroke="#1d1b17" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round">
+                      <path d="M14 36 Q7 36 5 29 Q4 25 7 26 Q10 31 16 30" fill="#fffdfa"/>
+                      <path d="M22 47 L21 61 Q17 62 18 65 L25 65 Q27 60 30 51 M44 51 L44 64 L50 65 Q52 64 49 61 L51 49 M55 48 Q57 52 64 54 L68 50 Q66 47 63 50 L61 46" fill="#fffdfa"/>
+                      <use href="#lamb-wool" fill="#fffdfa" stroke="none"/>
+                      <path d="M8 49 28 61 M9 43 36 60 M14 41 45 60 M20 39 55 60 M28 39 63 58 M35 37 68 55 M43 36 69 51 M53 37 69 47" clip-path="url(#lamb-wool-clip)" fill="none" stroke="#8a7965" stroke-width="1" opacity=".36"/>
+                      <use href="#lamb-wool" fill="none"/>
+                      <path d="M16 25 Q20 18 26 20 Q31 13 37 17 M11 38 Q7 46 15 48 M27 55 Q32 60 39 56 Q45 58 51 54" fill="none" stroke-width="1" opacity=".45"/>
+                      <path class="lamb-ear-back" d="M71 25 Q76 17 84 17 Q83 26 76 30Z" fill="#fffdfa"/>
+                      <path d="M58 29 Q60 22 68 22 Q76 22 77 32 Q84 35 81 40 Q78 46 70 46 Q62 45 59 40 Q56 35 58 29Z" fill="#fffdfa"/>
+                      <g class="lamb-ear-front">
+                        <path d="M64 25 Q55 22 51 28 Q54 37 60 35 Q65 32 66 28" fill="#f7d5d2"/>
+                        <path d="M56 29 59 32 M59 27 62 30" stroke="#c93b55" stroke-width="1.05"/>
+                      </g>
+                      <path d="M64 23 Q63 18 67 18 Q71 18 72 21 Q75 20 75 23" fill="#fffdfa"/>
+                      <path d="M22 32 Q25 28 28 31 M36 25 Q40 21 43 24 M34 42 Q38 39 40 42" fill="none" stroke-width="1.55"/>
+                      <path d="m74 39 3 1.8 3-2" fill="none" stroke-width="1.45"/>
+                      <path d="m69 36 2 1.2m-3.2 .3 1.7 1.2" stroke="#c93b55" stroke-width="1.1"/>
+                    </g>
+                    <path class="lamb-eye" d="M71 31.5q1.9-.2 1.8 1.7-.2 1.6-1.55 1.3-1.3-.2-1.15-1.7.1-.8.9-1.3Z" fill="#1d1b17"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        </div>
+        <p class="hero-sub rise" style="--d: 55ms">
+          <span data-copy="projectIntro">喜欢折腾 AI，也喜欢把有趣的想法做出来。</span>
+          <span data-copy="projectApp">拍短片，录教程，写工具，偶尔还做个 App。</span>
+        </p>
+
+        <!-- Subtle Creator Profile Links -->
+        <div class="social-strip rise" style="--d: 98ms">
+          <a href="https://space.bilibili.com/449342345" target="_blank" rel="noopener noreferrer">
+            <span data-copy="pillBilibili">B 站</span>
+          </a>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <a href="https://www.youtube.com/@SweetValberry" target="_blank" rel="noopener noreferrer">
+            YouTube
+          </a>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <a href="https://github.com/MieMieeeee" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        </div>
+
+      </section>
+
+      
+      <div class="content-feed" id="content" aria-labelledby="projects-heading"></div>
+      <section class="entry-page" id="entry-page" aria-labelledby="entry-title">
+        <article class="entry-detail recipe-detail" id="entry-body" data-entry="h3-cats">
+          <header class="entry-head sub-hero">
+            <div class="entry-context">
+              <a href="works/" class="back-link" id="entry-back">全部作品</a>
+              <p class="entry-status" id="entry-status" hidden=""></p>
+            </div>
+            <h1 class="entry-title" id="entry-title">职场双猫</h1>
+            <p class="entry-intro" id="entry-intro">使用 MiniMax H3 模型，根据两张角色参考图和分镜脚本生成一段有对白的动画短片。</p>
+          </header>
+          <div class="entry-content" id="entry-content"><section class="recipe-hero"><p class="recipe-intro">使用 MiniMax H3 模型，根据两张角色参考图和分镜脚本生成一段有对白的动画短片。</p><figure class="recipe-solo"><video class="recipe-single" playsinline="" controls="" preload="none" aria-label="职场双猫" poster="assets/works/h3-cats.webp" src="assets/works/h3-cats-zh.mp4"></video></figure></section><div class="recipe-workflow"><a class="recipe-start" href="h3-cats/#setup"><span aria-hidden="true">↓</span>开始复刻</a><section class="recipe-block recipe-main-step" id="setup"><h2><span class="recipe-stage">1</span>打开 ComfyUI</h2><div class="recipe-choice"><a class="recipe-choice-row recipe-surface" href="h3-cats/#downloads" data-option="existing"><span class="recipe-choice-label"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v13H4z M8 21h8 M12 17v4 M8 10l3 3 5-6"></path></svg><strong>已有 ComfyUI</strong></span><span class="recipe-source">启动后进入第 2 步 ↓</span></a><div class="recipe-install-options recipe-surface"><h3 class="recipe-install-heading"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5 M4 16v4h16v-4"></path></svg>还没有 ComfyUI</h3><details class="recipe-choice-row" data-option="base"><summary><span class="recipe-choice-label"><strong>在自己的电脑上安装</strong><span>请使用支持 MiniMax H3 的新版 ComfyUI。</span></span></summary><div class="recipe-choice-body"><div class="recipe-bundle"><table class="recipe-versions"><thead><tr><th scope="col">你的显卡</th><th scope="col">下载版本</th></tr></thead><tbody><tr><td>GTX 16、RTX 20 系、30 系、40 系及 50 系</td><td><a class="recipe-res-button" href="https://pan.quark.cn/s/4b98f758d6d4#/list/share/0810bad523ed4ab789b737ff6313b0c6" target="_blank" rel="noopener noreferrer" aria-label="下载 CU130"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5 M4 16v4h16v-4"></path></svg>CU130</a></td></tr><tr><td>更早的显卡</td><td><a class="recipe-res-button" href="https://pan.quark.cn/s/4b98f758d6d4#/list/share/0810bad523ed4ab789b737ff6313b0c6" target="_blank" rel="noopener noreferrer" aria-label="下载 CU126"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5 M4 16v4h16v-4"></path></svg>CU126</a></td></tr></tbody></table><p class="recipe-bundle-note">模型和插件见下方清单。<a class="recipe-source" href="https://www.bilibili.com/video/BV1TFM96HEQR/" target="_blank" rel="noopener noreferrer">看安装演示</a></p><p>下载后解压，运行 <code>ComfyUI启动器.exe</code>。</p></div><details class="recipe-fold"><summary class="recipe-fold-summary"><span class="recipe-fold-marker">▸</span><span class="recipe-fold-title">怎么查看电脑配置？</span></summary><div class="recipe-fold-body"><p>Windows 按 Ctrl + Shift + Esc 打开任务管理器，进入「性能」。点 GPU 查看显卡型号和专用 GPU 内存，再点「内存」查看系统内存总量。</p></div></details></div></details><details class="recipe-choice-row" data-option="cloud"><summary><span class="recipe-choice-label"><strong>用云端运行</strong><span>已含工作流、素材、模型和插件，可直接运行。</span></span></summary><div class="recipe-choice-body"><p>使用青椒云「黎黎原上咩ComfyUI定制」镜像。</p><div class="entry-actions"><a class="btn-soft" href="https://account.qingjiaocloud.com/signin?inviteCode=LOGA5PQW" target="_blank" rel="noopener noreferrer">前往青椒云</a><a class="recipe-source" href="h3-cats/#run-start">查看运行步骤 ↓</a></div><a class="recipe-shot" href="assets/recipe/guide/mirror.png" target="_blank" rel="noopener" data-shot="mirror"><span class="recipe-shot-frame"><img src="assets/recipe/guide/mirror.png" alt="青椒云镜像示例" draggable="false" loading="lazy"></span><span class="recipe-shot-caption">青椒云镜像示例 · 查看大图</span></a></div></details></div></div></section><section class="recipe-block recipe-main-step" id="downloads"><h2><span class="recipe-stage">2</span><span class="recipe-download-title">下载工作流、素材和模型</span></h2><div class="recipe-surface"><div class="recipe-file-list"><div class="recipe-res"><span class="recipe-file-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h6v5H4z M14 16h6v5h-6z M7 8v7a3 3 0 0 0 3 3h4 M14 5h6 M17 2v6"></path></svg></span><span class="recipe-res-copy"><span class="recipe-res-name">工作流</span></span><span class="recipe-file-hint"><span>建议保存至</span><code>ComfyUI\user\default\workflows</code></span><a class="recipe-res-button" href="assets/recipe/h3-cats-zh.json" download="h3-cats-zh.json" aria-label="下载 JSON · 工作流"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5 M4 16v4h16v-4"></path></svg>下载 JSON</a></div><div class="recipe-res"><span class="recipe-file-icon"><img src="assets/recipe/inputs/h3-cats-zh-37.jpg" alt="" draggable="false" loading="lazy"></span><span class="recipe-res-copy"><span class="recipe-res-name">角色参考图 1</span></span><span class="recipe-file-hint"><span>放入</span><code>ComfyUI\input</code></span><a class="recipe-res-button" href="assets/recipe/inputs/h3-cats-zh-37.jpg" download="h3-cats-zh-37.jpg" aria-label="下载 JPG · 角色参考图 1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5 M4 16v4h16v-4"></path></svg>下载 JPG</a></div><div class="recipe-res"><span class="recipe-file-icon"><img src="assets/recipe/inputs/h3-cats-zh-43.jpg" alt="" draggable="false" loading="lazy"></span><span class="recipe-res-copy"><span class="recipe-res-name">角色参考图 2</span></span><span class="recipe-file-hint"><span>放入</span><code>ComfyUI\input</code></span><a class="recipe-res-button" href="assets/recipe/inputs/h3-cats-zh-43.jpg" download="h3-cats-zh-43.jpg" aria-label="下载 JPG · 角色参考图 2"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5 M4 16v4h16v-4"></path></svg>下载 JPG</a></div></div><details class="recipe-models" id="models"><summary class="recipe-models-head"><span class="recipe-file-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5z M2 12l10 5 10-5 M2 17l10 5 10-5"></path></svg></span><span class="recipe-res-copy"><span class="recipe-res-name">模型<span class="recipe-reuse-note">已有的可跳过</span></span><span class="recipe-res-detail">4 个文件 · 约 50.2 GiB</span></span><span class="recipe-model-toggle recipe-res-button"><span>查看模型</span><span>收起模型</span></span></summary><table class="recipe-model-table" aria-label="模型"><thead><tr><th scope="col">模型类型</th><th scope="col">模型名称</th><th scope="col">模型位置</th><th scope="col">点击下载</th></tr></thead><tbody><tr><td><strong>主模型 · INT8</strong><small>19.5 GiB</small></td><td><code>minimax<wbr>_h3<wbr>_ref2va<wbr>_pruned<wbr>_int8<wbr>_convrot<wbr>.safetensors</code></td><td><code class="recipe-model-path"><span class="recipe-path-root">ComfyUI\models\</span><wbr>diffusion_models</code></td><td><a class="recipe-res-button" href="https://pan.quark.cn/s/3be6eb0d7f65" target="_blank" rel="noopener noreferrer" aria-label="模型库 minimax_h3_ref2va_pruned_int8_convrot.safetensors">模型库</a></td></tr><tr><td><strong>文本编码器</strong><small>25.3 GiB</small></td><td><code>qwen3vl<wbr>_32b<wbr>_minimax<wbr>_h3<wbr>_int8<wbr>_convrot<wbr>.safetensors</code></td><td><code class="recipe-model-path"><span class="recipe-path-root">ComfyUI\models\</span><wbr>text_encoders</code></td><td><a class="recipe-res-button" href="https://pan.quark.cn/s/3be6eb0d7f65" target="_blank" rel="noopener noreferrer" aria-label="模型库 qwen3vl_32b_minimax_h3_int8_convrot.safetensors">模型库</a></td></tr><tr><td><strong>音频 VAE</strong><small>577.2 MiB</small></td><td><code>minimax<wbr>_h3<wbr>_audio<wbr>_vae<wbr>_fp32<wbr>.safetensors</code></td><td><code class="recipe-model-path"><span class="recipe-path-root">ComfyUI\models\</span><wbr>vae</code></td><td><a class="recipe-res-button" href="https://pan.quark.cn/s/3be6eb0d7f65" target="_blank" rel="noopener noreferrer" aria-label="模型库 minimax_h3_audio_vae_fp32.safetensors">模型库</a></td></tr><tr><td><strong>视频 VAE</strong><small>4.9 GiB</small></td><td><code>minimax<wbr>_h3<wbr>_video<wbr>_vae<wbr>_fp16<wbr>.safetensors</code></td><td><code class="recipe-model-path"><span class="recipe-path-root">ComfyUI\models\</span><wbr>vae</code></td><td><a class="recipe-res-button" href="https://pan.quark.cn/s/3be6eb0d7f65" target="_blank" rel="noopener noreferrer" aria-label="模型库 minimax_h3_video_vae_fp16.safetensors">模型库</a></td></tr></tbody></table><div class="recipe-model-footer"><p class="recipe-model-tip">放好模型后刷新 ComfyUI。已有模型位于其他子文件夹时，在对应节点重新选择即可。</p></div></details></div></section><section class="recipe-block recipe-main-step" id="plugins"><h2><span class="recipe-stage">3</span>安装插件</h2><div class="recipe-res-panel"><section class="recipe-surface recipe-plugin-group"><div class="recipe-plugin-intro"><h3 class="recipe-plugin-label" id="recipe-plugin-label">工作流中使用到的插件</h3><span class="recipe-reuse-note">已有的可跳过</span></div><ul class="recipe-plugins" aria-labelledby="recipe-plugin-label"><li class="recipe-plugin"><a class="recipe-plugin-name" href="https://github.com/ethanfel/ComfyUI-MiniMaxH3-Context-Loop" target="_blank" rel="noopener noreferrer" title="ComfyUI-MiniMaxH3-Context-Loop 插件主页" aria-label="ComfyUI-MiniMaxH3-Context-Loop 插件主页">ComfyUI-MiniMaxH3-Context-Loop</a><button class="recipe-copy" title="复制名称 ComfyUI-MiniMaxH3-Context-Loop" type="button" aria-label="复制名称 ComfyUI-MiniMaxH3-Context-Loop"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8h12v13H8z M15 5V3H3v13h2"></path></svg></button></li></ul></section><section class="recipe-surface recipe-plugin-methods"><h3 class="recipe-plugin-label">安装方式<span>任选一种即可</span></h3><details class="recipe-fold" name="recipe-plugin-method"><summary class="recipe-fold-summary"><span class="recipe-fold-marker">▸</span><span class="recipe-fold-title">使用启动器安装（推荐）</span></summary><div class="recipe-fold-body"><p>启动器 → 插件管理 → 搜索安装，按上方插件名称搜索并安装。</p><a class="recipe-res-button" href="https://github.com/MieMieeeee/ComfyUI-Mie-Package-Launcher/releases" target="_blank" rel="noopener noreferrer">下载启动器</a><a class="recipe-shot" href="assets/recipe/guide/launcher.webp" target="_blank" rel="noopener" data-shot="launcher"><span class="recipe-shot-frame"><img src="assets/recipe/guide/launcher.webp" alt="① 插件管理　② 搜索安装" draggable="false" loading="lazy"><span class="recipe-mark" data-step="1" aria-hidden="true" style="left: 1.6%; top: 34%; width: 16.4%; height: 3.9%;"></span><span class="recipe-mark" data-step="2" aria-hidden="true" style="left: 68.4%; top: 4.8%; width: 6.4%; height: 3.3%;"></span></span><span class="recipe-shot-caption">① 插件管理　② 搜索安装 · 查看大图</span></a></div></details><details class="recipe-fold" name="recipe-plugin-method"><summary class="recipe-fold-summary"><span class="recipe-fold-marker">▸</span><span class="recipe-fold-title">使用 ComfyUI Manager 安装</span></summary><div class="recipe-fold-body"><p>Manager → Custom Nodes Manager，按上方插件名称搜索并安装。</p><a class="recipe-shot" href="assets/recipe/guide/manager.webp" target="_blank" rel="noopener" data-shot="manager"><span class="recipe-shot-frame"><img src="assets/recipe/guide/manager.webp" alt="插件管理器入口与节点搜索" draggable="false" loading="lazy"><span class="recipe-mark" aria-hidden="true" style="left: 42%; top: 3%; width: 7.8%; height: 5%;"></span><span class="recipe-mark" aria-hidden="true" style="left: 39.9%; top: 25%; width: 20.2%; height: 4.6%;"></span></span><span class="recipe-shot-caption">插件管理器入口与节点搜索 · 查看大图</span></a></div></details><p class="recipe-restart">安装完成后，重启 ComfyUI 并刷新画布。</p></section></div></section><section class="recipe-block recipe-main-step" id="run"><h2><span class="recipe-stage">4</span>生成视频</h2><div class="recipe-surface"><div class="recipe-card recipe-run"><div class="recipe-run-step"><div class="recipe-run-body"><h3 class="recipe-run-title"><span class="recipe-substep">4.1</span>拖入工作流</h3><p class="recipe-run-text">将下载的 JSON 拖入 ComfyUI 画布。第一次保留默认设置即可。</p><details class="recipe-fold recipe-run-warning" id="run-issues"><summary class="recipe-fold-summary"><span class="recipe-fold-marker">▸</span><span class="recipe-fold-title">出现红框或右上角警告怎么办？</span></summary><div class="recipe-fold-body"><ul class="recipe-issues"><li><strong>缺少素材<small>Missing Inputs</small></strong><a class="recipe-source" href="h3-cats/#downloads">↑ 下载素材</a><span>在加载节点中重新选择已下载的素材。</span></li><li><strong>缺少模型<small>Missing Models</small></strong><a class="recipe-source" href="h3-cats/#models">↑ 查看模型</a><span>刷新后，在报红的节点里重新选择同名模型。</span></li><li><strong>缺少节点<small>Missing Nodes</small></strong><a class="recipe-source" href="h3-cats/#plugins">↑ 安装插件</a><span>核对插件，重启后仍报红请更新 ComfyUI。</span></li></ul></div></details><a class="recipe-shot recipe-step-shot" href="assets/recipe/guide/h3-cats-zh-canvas.png" target="_blank" rel="noopener" data-shot="workflow"><span class="recipe-shot-frame"><img src="assets/recipe/guide/h3-cats-zh-canvas.png" alt="完整工作流" draggable="false" loading="lazy"></span><span class="recipe-shot-caption">完整工作流 · 查看大图</span></a></div></div><div class="recipe-run-step" id="run-start"><div class="recipe-run-body"><h3 class="recipe-run-title"><span class="recipe-substep">4.2</span>点击运行</h3><p class="recipe-run-text">点击「运行」。工作流会按分镜依次生成两段视频，再合成带对白的成片。进度条重新开始时无需再次点击。</p><p class="recipe-run-settings">864 × 480 · Euler · 20 steps</p><a class="recipe-shot recipe-step-shot" href="assets/recipe/guide/run-button.png" target="_blank" rel="noopener" data-shot="run"><span class="recipe-shot-frame"><img src="assets/recipe/guide/run-button.png" alt="点击右上角的运行按钮" draggable="false" loading="lazy"><span class="recipe-mark" aria-hidden="true" style="left: 29%; top: 29%; width: 29%; height: 48%;"></span></span><span class="recipe-shot-caption">点击右上角的运行按钮 · 查看大图</span></a></div></div><div class="recipe-run-step"><div class="recipe-run-body"><h3 class="recipe-run-title"><span class="recipe-substep">4.3</span>找到成片</h3><div class="recipe-kv"><span class="recipe-kv-label">成片目录</span><span class="recipe-kv-value"><code>ComfyUI\output\h3<wbr>_chains\h3-cats-zh\final</code><button class="recipe-copy" type="button" aria-label="复制 ComfyUI\output\h3_chains\h3-cats-zh\final">复制</button></span></div></div></div></div></div></section></div><div class="recipe-extension"><section class="recipe-block" id="faq"><h2>常见问题</h2><details class="recipe-fold"><summary class="recipe-fold-summary"><span class="recipe-fold-marker">▸</span><span class="recipe-fold-title">修改分镜后，为什么还是之前的画面？</span></summary><div class="recipe-fold-body"><p>工作流会复用已完成的片段。修改后，给 Production Plan 的 run_name 换一个新名字，再运行。</p></div></details></section><section class="recipe-block"><h2>跑通后，换素材</h2><details class="recipe-fold"><summary class="recipe-fold-summary"><span class="recipe-fold-marker">▸</span><span class="recipe-fold-title">换角色</span></summary><div class="recipe-fold-body"><p>在两个 Load Image 节点里分别更换角色图，保持 Picture 1、Picture 2 与对白顺序一致。</p></div></details><details class="recipe-fold"><summary class="recipe-fold-summary"><span class="recipe-fold-marker">▸</span><span class="recipe-fold-title">修改对白和动作</span></summary><div class="recipe-fold-body"><p>在 Production Plan 里修改对应镜头的 prompt，保留分镜结构。</p></div></details></section><section class="recipe-block"><h2>跟着视频练习</h2><div class="recipe-card recipe-video"><a class="recipe-video-cover-link" href="https://www.bilibili.com/video/BV1YKhb6SEqt/" target="_blank" rel="noopener noreferrer"><img class="recipe-video-cover" src="assets/tutorials/BV1YKhb6SEqt.jpg" alt="MiniMax H3 从想法到落地视频流程 v1.0：一个想法 => 一行文字 => 一段完整视频" draggable="false" loading="lazy"></a><h3 class="recipe-video-title"><a class="recipe-video-link" href="https://www.bilibili.com/video/BV1YKhb6SEqt/" target="_blank" rel="noopener noreferrer">MiniMax H3 从想法到落地视频流程 v1.0：一个想法 =&gt; 一行文字 =&gt; 一段完整视频</a></h3></div></section></div></div>
+          <nav class="entry-related" id="entry-related" aria-label="更多资源"><span>更多资源</span><a class="related-link recipe-download-link" href="https://pan.quark.cn/s/59bafd8bf39d" target="_blank" rel="noopener noreferrer">通用工作流集</a><a class="related-link recipe-download-link" href="https://pan.quark.cn/s/2190342dc841" target="_blank" rel="noopener noreferrer">素材库</a><a class="related-link recipe-download-link" href="https://pan.quark.cn/s/3be6eb0d7f65" target="_blank" rel="noopener noreferrer">模型库</a><a class="related-link recipe-download-link" href="resources.html#downloads">ComfyUI 整合包</a></nav>
+        </article>
+      </section>
+<section class="paper-section rise" style="--d: 123ms" id="showcase" aria-labelledby="showcase-heading">
+          <div class="sec-head">
+            <div class="sec-title-group">
+              <h2 id="showcase-heading" data-copy="secShowcase">我的作品</h2>
+            </div>
+            <div class="gallery-controls">
+              <a class="all-works" data-copy="galleryHint" href="works/">查看全部</a>
+              <button type="button" class="gal-btn" id="gallery-prev" aria-label="向左滚动" data-label="labelPrev" aria-controls="gallery-track">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
+              </button>
+              <button type="button" class="gal-btn" id="gallery-next" aria-label="向右滚动" data-label="labelNext" aria-controls="gallery-track">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="gallery-viewport">
+            <div class="gallery-track" id="gallery-track" tabindex="0" aria-label="横向作品展示栏" data-label="labelGallery"></div>
+          </div>
+        </section>
+
+
+      <section id="experiments" class="content-feed" aria-labelledby="lab-heading"></section>
+
+      <!-- Editorial Poem Footer + Quiet Utility Controls -->
+      <footer class="legal-foot rise" style="--d: 165ms">
+        <p class="poem-line" data-copy="heroPoem">未觉池塘春草梦，阶前梧叶已秋声。</p>
+        <div class="foot-meta">
+          <span>© 2026 SweetValberry · 黎黎原上咩</span>
+        </div>
+        <div class="foot-tools">
+          <button type="button" class="sound-pill" id="reset-bits" data-copy="resetBits">归位贴纸</button>
+          <button type="button" class="sound-pill" id="sound-toggle" aria-pressed="false">音效：关</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Unified Work Viewer Dialog (Full Video Player OR Full Image + Prompt) -->
+  <dialog class="prompt-dialog" id="prompt-dialog" aria-labelledby="prompt-title">
+    <div class="prompt-head">
+      <div>
+        <span class="prompt-model" id="prompt-model">MODEL</span>
+        <h2 id="prompt-title">作品详情</h2>
+      </div>
+      <button type="button" class="video-close" id="prompt-close" aria-label="关闭" data-label="labelClose">×</button>
+    </div>
+    <div class="prompt-stage" id="prompt-stage"></div>
+    <div class="prompt-body">
+      <div class="prompt-foot">
+        <span id="prompt-note"></span>
+        <a class="tutorial-tag-btn" id="prompt-tutorial-link" href="#" target="_blank" rel="noopener noreferrer" hidden data-copy="promptSeeTutorial">在 B 站看教程</a>
+      </div>
+      <div class="prompt-section" id="prompt-section">
+        <div class="prompt-bar">
+          <span class="prompt-label" data-copy="promptLabel">提示词</span>
+          <button type="button" class="copy-prompt-btn" id="copy-prompt-btn" data-copy="copyPrompt" aria-live="polite">复制提示词</button>
+        </div>
+        <pre class="prompt-code" id="prompt-text" tabindex="0"></pre>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

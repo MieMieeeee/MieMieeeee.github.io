@@ -1,3 +1,26 @@
+// Recipe subtitles use the same model + method + result pattern in both languages.
+function recipeIntro(model, zhAction, enAction) {
+  return {
+    zh: `使用 ${model} 模型，${zhAction}。`,
+    en: `Use ${model} to ${enAction}.`
+  };
+}
+
+const scailMemoryTips = [
+  {
+    label: { zh: "调低视频尺寸", en: "Reduce the video dimensions" },
+    target: "video-size"
+  },
+  {
+    model: "main",
+    downloadLabel: { zh: "查看主模型目录", en: "Download default INT8 model" },
+    label: {
+      zh: "使用与工作流兼容、占用显存更小的量化模型。",
+      en: "Use a compatible quantized model that needs less GPU memory."
+    }
+  }
+];
+
 const portfolio = {
   "labels": {
     "skip": {
@@ -638,6 +661,864 @@ const portfolio = {
       ]
     }
   ],
+  "scailRecipe": {
+    "id": "scail-2",
+    "title": {
+      "zh": "SCAIL-2 动作迁移复刻",
+      "en": "Recreating SCAIL-2 motion transfer"
+    },
+    "desc": {
+      "zh": "同一段驱动视频，换三张参考图，动作就迁给了猫、真人和动漫角色。三条成片各有一篇独立的复刻页，模型、插件、工作流和提示词都写清楚了。",
+      "en": "One driving clip and three reference images put the same choreography on a cat, a live-action girl and an anime character. Each result has its own standalone recipe with every model, plugin, workflow file and prompt spelled out."
+    },
+    "status": {
+      "zh": "SCAIL-2 · 动作迁移",
+      "en": "SCAIL-2 · Motion transfer"
+    },
+    "duration": "9.37 s",
+    "settings": "Seed 77 · Steps 6 · CFG 1 · Replace Mode = false",
+    "spec": {
+      "zh": "512×896 · 30fps · 281 帧",
+      "en": "512×896 · 30fps · 281 frames"
+    },
+    "hub": {
+      "action": {
+        "zh": "复刻这条",
+        "en": "Recreate this one"
+      }
+    },
+    "drives": {
+      "bundle": {
+        "label": {
+          "zh": "ComfyUI 整合包",
+          "en": "ComfyUI bundle"
+        },
+        "quark": "https://pan.quark.cn/s/4b98f758d6d4",
+        "baidu": "https://pan.baidu.com/s/1-shiphL-2RSt51RqyLBzGA?pwd=ukhx"
+      },
+      "models": {
+        "label": {
+          "zh": "模型库",
+          "en": "Model library"
+        },
+        "quark": "https://pan.quark.cn/s/3be6eb0d7f65",
+        "shareRoot": "【B站：黎黎原上咩】模型库/"
+      },
+      "workflows": {
+        "label": {
+          "zh": "工作流集",
+          "en": "Workflow collection"
+        },
+        "quark": "https://pan.quark.cn/s/59bafd8bf39d",
+        "gdrive": "https://drive.google.com/drive/folders/1TSMEgnqKDSbK4-tTjymQpPaQeQ_6N3iw?usp=sharing",
+        "shareRoot": "【B站：黎黎原上咩】工作流集/"
+      },
+      "assets": {
+        "label": {
+          "zh": "Input 素材库",
+          "en": "Input-assets library"
+        },
+        "quark": "https://pan.quark.cn/s/2190342dc841",
+        "gdrive": "https://drive.google.com/drive/folders/1lE5E-j3GsK6WYuMmOn5fCrf1g5lYv-nu?usp=sharing"
+      }
+    },
+    "drive": {
+      "video": "recipe/scail-drive.mp4",
+      "poster": "recipe/scail-drive.webp",
+      "name": "scail-2_00074-audio.mp4",
+      "videoMask": "the main person in the center"
+    },
+    "clips": [
+      {
+        "id": "cat",
+        "pageId": "scail-cat",
+        "showInWorks": false,
+        "title": {
+          "zh": "猫",
+          "en": "Cat"
+        },
+        "subject": {
+          "zh": "动物",
+          "en": "Animal"
+        },
+        "pageTitle": {
+          "zh": "猫 · SCAIL-2 动作迁移复刻",
+          "en": "Cat · Recreating SCAIL-2 motion transfer"
+        },
+        "desc": {
+          "zh": "参考图是一张站着的猫。配上舞蹈驱动视频，动作就迁到了猫身上。这条成片的完整复刻步骤都在这一页。",
+          "en": "The reference is a standing cat. With a dance clip driving it, the choreography lands on the cat. This page is the complete recipe for that result."
+        },
+        "video": "recipe/scail-cat.mp4",
+        "poster": "recipe/scail-cat.webp",
+        "reference": "recipe/ref-cat.webp",
+        "download": "recipe/orig/cat-stand.png",
+        "referenceName": "cat-stand.png",
+        "prompt": "the cat is dancing",
+        "mask": "the main person in the center",
+        "siblingNote": {
+          "zh": "参考图换成一只站着的猫",
+          "en": "With a standing cat as the reference"
+        },
+        "workTitle": {
+          "zh": "猫咪跳舞",
+          "en": "Dancing cat"
+        },
+        "workflow": "recipe/scail-cat.json",
+        "shots": {
+          "inputs": "recipe/guide/cat-map.webp",
+          "workflow": "recipe/guide/cat-overview.webp"
+        },
+        "preview": "recipe/scail-cat-preview.mp4"
+      },
+      {
+        "id": "girl",
+        "pageId": "scail-girl",
+        "showInWorks": true,
+        "title": {
+          "zh": "真人女孩",
+          "en": "Live-action girl"
+        },
+        "subject": {
+          "zh": "真人",
+          "en": "Live action"
+        },
+        "pageTitle": {
+          "zh": "真人女孩 · SCAIL-2 动作迁移复刻",
+          "en": "Live-action girl · Recreating SCAIL-2 motion transfer"
+        },
+        "desc": {
+          "zh": "参考图是一张白裙女孩的照片。配上舞蹈驱动视频，动作就迁到了她身上。这条成片的完整复刻步骤都在这一页。",
+          "en": "The reference is a photo of a girl in a white dress. With a dance clip driving it, the choreography lands on her. This page is the complete recipe for that result."
+        },
+        "video": "recipe/scail-girl.mp4",
+        "poster": "recipe/scail-girl.webp",
+        "reference": "recipe/ref-girl.webp",
+        "download": "recipe/orig/z-image-720x1280-20260419_104719_908435.png",
+        "referenceName": "z-image-720x1280-20260419_104719_908435.png",
+        "prompt": "the women is dancing",
+        "mask": "the main person in the center",
+        "siblingNote": {
+          "zh": "参考图换成白裙女孩",
+          "en": "With a girl in a white dress as the reference"
+        },
+        "workTitle": {
+          "zh": "白裙女孩跳舞",
+          "en": "Dancer in white"
+        },
+        "workflow": "recipe/scail-girl.json",
+        "shots": {
+          "inputs": "recipe/guide/girl-map.webp",
+          "workflow": "recipe/guide/girl-overview.webp"
+        },
+        "preview": "recipe/scail-girl-portrait.mp4"
+      },
+      {
+        "id": "anime",
+        "pageId": "scail-anime",
+        "showInWorks": false,
+        "title": {
+          "zh": "动漫女孩",
+          "en": "Anime girl"
+        },
+        "subject": {
+          "zh": "动漫角色",
+          "en": "Anime"
+        },
+        "pageTitle": {
+          "zh": "动漫女孩 · SCAIL-2 动作迁移复刻",
+          "en": "Anime girl · Recreating SCAIL-2 motion transfer"
+        },
+        "desc": {
+          "zh": "参考图是一张动漫女孩。配上舞蹈驱动视频，动作就迁到了她身上。这条成片的完整复刻步骤都在这一页。",
+          "en": "The reference is an anime girl. With a dance clip driving it, the choreography lands on her. This page is the complete recipe for that result."
+        },
+        "video": "recipe/scail-anime.mp4",
+        "poster": "recipe/scail-anime.webp",
+        "reference": "recipe/ref-anime.webp",
+        "download": "recipe/orig/Ernie-Image-Turbo_00030_.png",
+        "referenceName": "Ernie-Image-Turbo_00030_.png",
+        "prompt": "the women is dancing",
+        "mask": "the main person in the center",
+        "siblingNote": {
+          "zh": "参考图换成动漫女孩",
+          "en": "With an anime girl as the reference"
+        },
+        "workTitle": {
+          "zh": "动漫女孩跳舞",
+          "en": "Anime dancer"
+        },
+        "workflow": "recipe/scail-anime.json",
+        "shots": {
+          "inputs": "recipe/guide/anime-map.webp",
+          "workflow": "recipe/guide/anime-overview.webp"
+        },
+        "preview": "recipe/scail-anime-preview.mp4"
+      }
+    ],
+    "hero": {
+      "result": {
+        "zh": "成片",
+        "en": "Result"
+      },
+      "reference": {
+        "zh": "参考图",
+        "en": "Reference"
+      },
+      "driving": {
+        "zh": "驱动视频",
+        "en": "Motion"
+      },
+      "hint": {
+        "zh": "成片的样子来自参考图，动作来自驱动视频。",
+        "en": "The look comes from the reference image; the motion comes from the driving video."
+      }
+    },
+    "workflow": {
+      "role": {
+        "zh": "循环工作流",
+        "en": "Loop workflow"
+      },
+      "name": "wan21_scail-2_loop.json",
+      "sharePath": "B站视频：SCAIL-2/",
+      "note": {
+        "zh": "下载后拖进 ComfyUI 画布就能用。",
+        "en": "Drag the downloaded file onto the ComfyUI canvas."
+      }
+    },
+    "models": [
+      {
+        "role": {
+          "zh": "主模型 · INT8",
+          "en": "Main model · INT8"
+        },
+        "id": "main",
+        "name": "wan2.1_14B_SCAIL_2_int8_convrot.safetensors",
+        "sharePath": "models/diffusion_models/SCAIL-2/",
+        "path": "models/diffusion_models",
+        "size": {
+          "zh": "15.5G",
+          "en": "16.7 GB"
+        },
+        "source": "Comfy-Org/SCAIL-2",
+        "url": "https://huggingface.co/Comfy-Org/SCAIL-2/resolve/main/diffusion_models/wan2.1_14B_SCAIL_2_int8_convrot.safetensors",
+        "folderId": "198b9de79a9a4ba3a4ebf8c9813c967f",
+        "bytes": 16654506256
+      },
+      {
+        "role": {
+          "zh": "质量 LoRA",
+          "en": "Quality LoRA"
+        },
+        "name": "wan2.1_SCAIL_2_DPO_lora_bf16.safetensors",
+        "sharePath": "models/loras/SCAIL-2/",
+        "path": "models/loras",
+        "size": {
+          "zh": "1.1G",
+          "en": "1.23 GB"
+        },
+        "source": "Comfy-Org/SCAIL-2",
+        "url": "https://huggingface.co/Comfy-Org/SCAIL-2/resolve/main/loras/wan2.1_SCAIL_2_DPO_lora_bf16.safetensors",
+        "folderId": "838a1964807449babb30cd209e11e032",
+        "bytes": 1226936552
+      },
+      {
+        "role": {
+          "zh": "加速 LoRA",
+          "en": "Speed LoRA"
+        },
+        "name": "lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors",
+        "sharePath": "models/loras/Wan2.1/",
+        "path": "models/loras",
+        "size": {
+          "zh": "703.8M",
+          "en": "738 MB"
+        },
+        "source": "Kijai/WanVideo_comfy",
+        "url": "https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors",
+        "folderId": "6a1552cc9bb1413f9f8f67594a55dd8f",
+        "bytes": 738005744
+      },
+      {
+        "role": {
+          "zh": "文本编码器",
+          "en": "Text encoder"
+        },
+        "name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "sharePath": "models/text_encoders/",
+        "path": "models/text_encoders",
+        "size": {
+          "zh": "6.3G",
+          "en": "6.74 GB"
+        },
+        "source": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "folderId": "ed32cbf2cefc4981ad4fee74e9c51989",
+        "bytes": 6735906897
+      },
+      {
+        "role": {
+          "zh": "视觉编码器",
+          "en": "Vision encoder"
+        },
+        "name": "clip_vision_h.safetensors",
+        "sharePath": "models/clip_vision/",
+        "path": "models/clip_vision",
+        "size": {
+          "zh": "1.2G",
+          "en": "1.26 GB"
+        },
+        "source": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/clip_vision/clip_vision_h.safetensors",
+        "folderId": "81b699b00308426c9d96ef3ebbef26dc",
+        "bytes": 1264219396
+      },
+      {
+        "role": {
+          "zh": "VAE",
+          "en": "VAE"
+        },
+        "name": "wan_2.1_vae.safetensors",
+        "sharePath": "models/vae/Wan_2.1/",
+        "path": "models/vae",
+        "size": {
+          "zh": "242.1M",
+          "en": "254 MB"
+        },
+        "source": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+        "folderId": "207bf67c68a841e4a6f66a48798d9bb1",
+        "bytes": 253815318
+      },
+      {
+        "role": {
+          "zh": "分割模型",
+          "en": "Segmentation model"
+        },
+        "name": "sam3.1_multiplex_fp16.safetensors",
+        "sharePath": "models/checkpoints/",
+        "path": "models/checkpoints",
+        "size": {
+          "zh": "1.6G",
+          "en": "1.75 GB"
+        },
+        "source": "Comfy-Org/sam3.1",
+        "url": "https://huggingface.co/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors",
+        "folderId": "4632869dc9f84205b89f67dfe64e5d86",
+        "bytes": 1745546848
+      }
+    ],
+    "plugins": [
+      {
+        "name": "ComfyUI-MieNodes",
+        "url": "https://github.com/MieMieeeee/ComfyUI-MieNodes",
+        "need": {
+          "zh": "循环节点（MieLoop 系列）、缓存与文本节点",
+          "en": "Loop nodes (MieLoop), caching and text nodes"
+        }
+      },
+      {
+        "name": "ComfyUI-KJNodes",
+        "url": "https://github.com/kijai/ComfyUI-KJNodes",
+        "need": {
+          "zh": "图像缩放与批量取帧",
+          "en": "Image resize and batch frame extraction"
+        }
+      },
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "url": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite",
+        "need": {
+          "zh": "视频读写与帧数信息",
+          "en": "Video loading, saving and frame info"
+        }
+      }
+    ],
+    "environment": [
+      {
+        "title": {
+          "zh": "已有 ComfyUI",
+          "en": "I have ComfyUI"
+        },
+        "id": "existing",
+        "direct": true
+      },
+      {
+        "title": {
+          "zh": "在自己的电脑上安装",
+          "en": "Install on my computer"
+        },
+        "guides": [
+          {
+            "title": {
+              "zh": "怎么查看电脑配置？",
+              "en": "Check your hardware"
+            },
+            "body": {
+              "zh": "Windows 按 Ctrl + Shift + Esc 打开任务管理器，进入「性能」。点 GPU 查看显卡型号和专用 GPU 内存，再点「内存」查看系统内存总量。",
+              "en": "On Windows, press Ctrl + Shift + Esc and open Performance. Select GPU to check the model and dedicated GPU memory, then Memory for system RAM."
+            }
+          }
+        ],
+        "id": "base",
+        "summary": {
+          "zh": "建议配置：NVIDIA 显卡，显存 12\u00a0GB 以上，系统内存 32\u00a0GB 以上。",
+          "en": "Recommended: NVIDIA GPU with at least 12 GB of VRAM and at least 32 GB of system RAM."
+        },
+        "bundle": {
+          "url": "https://pan.quark.cn/s/4b98f758d6d4#/list/share/0810bad523ed4ab789b737ff6313b0c6",
+          "versions": [
+            {
+              "gpu": {
+                "zh": "GTX 16、RTX 20 系、30 系、40 系及 50 系",
+                "en": "GTX 16 or RTX 20, 30, 40 and 50 series"
+              },
+              "version": "CU130"
+            },
+            {
+              "gpu": {
+                "zh": "更早的显卡",
+                "en": "Older GPUs"
+              },
+              "version": "CU126"
+            }
+          ],
+          "note": {
+            "zh": "整合包已含本工作流使用的插件，模型需另行下载。",
+            "en": "The bundle includes the plugins for this workflow. Download the models separately."
+          },
+          "demo": {
+            "label": {
+              "zh": "看安装演示",
+              "en": "Watch setup"
+            },
+            "url": {
+              "zh": "https://www.bilibili.com/video/BV1TFM96HEQR/",
+              "en": "https://www.youtube.com/watch?v=FapN4rPN0kA"
+            }
+          },
+          "executable": "ComfyUI启动器.exe"
+        }
+      },
+      {
+        "title": {
+          "zh": "用云端运行",
+          "en": "Run in the cloud"
+        },
+        "text": {
+          "zh": "使用青椒云「黎黎原上咩ComfyUI定制」镜像。",
+          "en": "Use the 黎黎原上咩ComfyUI定制 image on Qingjiao Cloud."
+        },
+        "actions": [
+          {
+            "label": {
+              "zh": "前往青椒云",
+              "en": "Qingjiao Cloud"
+            },
+            "url": "https://account.qingjiaocloud.com/signin?inviteCode=LOGA5PQW"
+          },
+          {
+            "target": "run-start",
+            "label": {
+              "zh": "查看运行步骤 ↓",
+              "en": "Jump to Run ↓"
+            }
+          }
+        ],
+        "id": "cloud",
+        "shot": "mirror",
+        "caption": { "zh": "青椒云镜像示例", "en": "Qingjiao Cloud image" },
+        "summary": {
+          "zh": "已含工作流、素材、模型和插件，可直接运行。",
+          "en": "Workflows, inputs, models and plugins are ready to run."
+        }
+      }
+    ],
+    "shotCrops": {
+      "mirror": [0, 0, 100, 70]
+    },
+    "steps": [
+      {
+        "title": {
+          "zh": "拖入工作流",
+          "en": "Open the workflow"
+        },
+        "body": {
+          "zh": "将下载的 JSON 拖入 ComfyUI 画布。素材、提示词和参数都已配好，第一次不用改节点。",
+          "en": "Drag the JSON onto the ComfyUI canvas. Inputs, prompts and settings are preset. Leave the nodes unchanged on your first run."
+        },
+        "kind": "preset",
+        "warnings": {
+          "title": {
+            "zh": "出现红框或右上角警告怎么办？",
+            "en": "Red outlines or a warning in the top corner?"
+          },
+          "intro": {
+            "zh": "点警告里的「查看详情」（View details），按提示处理。红框也可能表示缺素材或模型。",
+            "en": "Click View details and check the issue type. Red outlines can also indicate missing inputs or models."
+          },
+          "shot": "issues",
+          "caption": {
+            "zh": "报红节点与右上角警告",
+            "en": "Red nodes on the left, View details at the top right"
+          },
+          "items": [
+            {
+              "code": "Missing Inputs",
+              "target": "downloads",
+              "label": {
+                "zh": "检查素材",
+                "en": "Check inputs"
+              },
+              "body": {
+                "zh": "把参考图和驱动视频放到 ComfyUI\\input，保留原文件名，去掉重复下载产生的 (1)。",
+                "en": "Place both inputs in ComfyUI\\input with the original names. Remove any (1) suffix."
+              },
+              "title": {
+                "zh": "缺少素材",
+                "en": "Missing Inputs"
+              }
+            },
+            {
+              "code": "Missing Models",
+              "target": "models",
+              "label": {
+                "zh": "核对模型",
+                "en": "Check models"
+              },
+              "body": {
+                "zh": "先在报红的加载节点里重新选择已有模型。列表里没有，再核对模型目录和文件名。",
+                "en": "Reselect the model in the red loader node first. If it is missing from the list, check its folder and filename."
+              },
+              "title": {
+                "zh": "缺少模型",
+                "en": "Missing Models"
+              }
+            },
+            {
+              "code": "Missing Nodes",
+              "target": "plugins",
+              "label": {
+                "zh": "安装插件",
+                "en": "Install plugins"
+              },
+              "body": {
+                "zh": "MieLoop → MieNodes，VHS → VideoHelperSuite，ImageResizeKJv2、GetImageRangeFromBatch、INTConstant → KJNodes。补装后重启并刷新画布。",
+                "en": "MieLoop → MieNodes, VHS → VideoHelperSuite, ImageResizeKJv2, GetImageRangeFromBatch or INTConstant → KJNodes. Restart and refresh after installation."
+              },
+              "title": {
+                "zh": "缺少插件",
+                "en": "Missing Nodes"
+              }
+            }
+          ]
+        },
+        "shot": "workflow",
+        "caption": {
+          "zh": "工作流全貌",
+          "en": "Full workflow"
+        }
+      },
+      {
+        "title": {
+          "zh": "点击运行",
+          "en": "Click Run"
+        },
+        "body": {
+          "zh": "点击右上角「运行」，首次加载模型需要一些时间。\n这是循环工作流，视频会分段生成。进度条多次从头开始属于正常现象，无需重复点击。",
+          "en": "Click Run at the top right. The models may take a while to load the first time.\nThis workflow loops to generate the video in segments. The progress bar resets for each segment. You only need to click Run once."
+        },
+        "anchor": "run-start",
+        "kind": "settings",
+        "shot": "run",
+        "caption": {
+          "zh": "右上角运行，右侧预览输出",
+          "en": "Run at the top right, preview on the right"
+        }
+      },
+      {
+        "kind": "output",
+        "title": {
+          "zh": "找到成片",
+          "en": "Find the finished clip"
+        },
+        "body": {
+          "zh": "成片保存在 SCAIL-2 子文件夹中，选择文件名带 audio 的 MP4。",
+          "en": "In the SCAIL-2 subfolder, choose the MP4 with audio in its name."
+        }
+      }
+    ],
+    "prompts": {
+      "positive": {
+        "zh": "正向提示词（text 节点）· 写动作",
+        "en": "Positive prompt (text node) · the action"
+      },
+      "imageSubject": {
+        "zh": "参考图里的主体（Image Mask / 图片蒙版）",
+        "en": "Subject in the reference image (Image Mask)"
+      },
+      "videoSubject": {
+        "zh": "驱动视频里的主体（Video Mask / 视频蒙版）",
+        "en": "Subject in the driving video (Video Mask)"
+      }
+    },
+    "nodeAreas": {
+      "30":  [3.8, 49.7, 14, 27.3],
+      "469": [18.9, 6.8, 11.5, 19.4],
+      "543": [42.5, 7.1, 12.2, 19.4],
+      "509": [33.7, 86.3, 9.2, 7],
+      "510": [44.7, 86.3, 9.2, 7],
+      "545": [60.2, 86.3, 18.9, 10],
+      "342": [3, 7.1, 11.8, 8.4],
+      "343": [3, 28.5, 11.8, 8.4]
+    },
+    "tweaks": [
+      {
+        "name": {
+          "zh": "换成自己的角色",
+          "en": "Character"
+        },
+        "shot": "inputs",
+        "focusNodes": [
+          [
+            30
+          ],
+          [
+            510
+          ],
+          [
+            545
+          ]
+        ],
+        "actions": [
+          {
+            "task": {
+              "zh": "在 `Load Image` 节点里上传全身清晰、四周留白的角色图。",
+              "en": "Upload a clear full-body image in `Load Image`. Leave space around the character."
+            }
+          },
+          {
+            "task": {
+              "zh": "在 `Image Mask` 节点里描述角色，例如 the dog in the center。",
+              "en": "Describe the character in `Image Mask`, e.g. the dog in the center."
+            }
+          },
+          {
+            "task": {
+              "zh": "在 `text` 节点里写角色和动作，例如 the dog is dancing。",
+              "en": "Describe the action in `text`, e.g. the dog is dancing."
+            }
+          }
+        ]
+      },
+      {
+        "name": {
+          "zh": "换一段舞蹈",
+          "en": "Motion"
+        },
+        "shot": "inputs",
+        "focusNodes": [
+          [
+            469,
+            543
+          ],
+          [
+            509
+          ],
+          [
+            545
+          ]
+        ],
+        "actions": [
+          {
+            "task": {
+              "zh": "在两个 `Load Video` 节点里选择同一段视频。",
+              "en": "Select the same clip in both `Load Video` nodes."
+            }
+          },
+          {
+            "task": {
+              "zh": "在 `Video Mask` 节点里指明舞者，例如 the woman on the left。",
+              "en": "Identify the dancer in `Video Mask`, e.g. the woman on the left."
+            }
+          },
+          {
+            "task": {
+              "zh": "在 `text` 节点里写角色和动作。",
+              "en": "Describe the character and action in `text`."
+            }
+          }
+        ]
+      },
+      {
+        "name": {
+          "zh": "修改视频尺寸和时长",
+          "en": "Change dimensions and duration"
+        },
+        "shot": "inputs",
+        "focusNodes": [
+          [
+            342,
+            343
+          ],
+          [
+            469,
+            543
+          ]
+        ],
+        "anchor": "video-size",
+        "actions": [
+          {
+            "task": {
+              "zh": "在 `Int (Width)` 和 `Int (Height)` 节点里修改宽高。竖屏用 512 × 896，横屏可试 896 × 512。数值向下取整到 32 的倍数，记得检查裁剪。",
+              "en": "Set the dimensions in `Int (Width)` and `Int (Height)`. Try 512 × 896 for portrait or 896 × 512 for landscape. Check the crop after rounding down to multiples of 32."
+            }
+          },
+          {
+            "task": {
+              "zh": "将驱动视频剪到需要的长度，在两个 `Load Video` 节点里替换。分段拼接时，结尾可能因帧数对齐而略有变化。",
+              "en": "Trim the clip and replace it in both `Load Video` nodes. Joining segments can change the last few frames."
+            }
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "title": {
+          "zh": "为什么一运行，右上角就显示重连？",
+          "en": "Why does “Reconnecting” appear as soon as I click Run?"
+        },
+        "body": {
+          "zh": "运行时显示「重连中」，可能是显存不足导致 ComfyUI 中断。如果日志中出现 CUDA out of memory（OOM），可以尝试以下方法。",
+          "en": "Reconnecting can mean ComfyUI stopped because it ran out of GPU memory. If the log shows CUDA out of memory (OOM), try these steps."
+        },
+        "shot": "reconnect",
+        "caption": {
+          "zh": "右上角的重连提示",
+          "en": "Reconnecting notification"
+        },
+        "solutions": [
+          {
+            "label": {
+              "zh": "关闭其他占用显存的程序。",
+              "en": "Close other applications using GPU memory."
+            }
+          },
+          ...scailMemoryTips
+        ]
+      },
+      {
+        "title": {
+          "zh": "为什么这么慢？",
+          "en": "Why is generation so slow?"
+        },
+        "body": {
+          "zh": "如果进度条还在走，但生成特别慢，可能是显存占满了。数据在显存和系统内存之间频繁传输，会拖慢生成速度。",
+          "en": "If the progress bar is moving but generation is unusually slow, your GPU memory may be full. Frequently moving data between GPU memory and system RAM slows generation down."
+        },
+        "solutions": scailMemoryTips
+      },
+      {
+        "title": {
+          "zh": "角色没动，或跟错了人？",
+          "en": "Wrong dancer or little motion?"
+        },
+        "body": {
+          "zh": "检查 Replace Mode 是否关闭，再看两张蒙版预览。Image Mask 要选中参考图里的角色，Video Mask 要跟住视频里的舞者。遮挡太多时，先换一段单人全身舞试试。",
+          "en": "Turn Replace Mode off and inspect both masks. Image Mask should select your character and Video Mask should track the dancer. Try one unobstructed full-body dancer."
+        }
+      },
+      {
+        "title": {
+          "zh": "动作对不上或成片没声音？",
+          "en": "Out of sync or no sound?"
+        },
+        "body": {
+          "zh": "确认两个 Load Video 选择了同一个文件，保留原工作流的分段参数。检查源视频是否有音轨，并打开文件名带 audio 的输出。",
+          "en": "Choose the same file in both Load Video nodes and keep the saved segment settings. Check the source audio and open the output marked audio."
+        }
+      }
+    ],
+    "tutorial": {
+      "chapters": {
+        "models": {
+          "zh": "02:22",
+          "en": "02:26"
+        },
+        "setup": {
+          "zh": "04:35",
+          "en": "04:49"
+        },
+        "motion": {
+          "zh": "07:44",
+          "en": "08:05"
+        },
+        "loop": {
+          "zh": "25:09",
+          "en": "26:21"
+        }
+      },
+      "title": {
+        "zh": "跟着视频练习",
+        "en": "Watch the walkthrough"
+      },
+      "heading": {
+        "zh": "SCAIL-2：动作迁移与角色替换的开源天花板，能转绘分钟级的跳舞、打戏和剧情名场面",
+        "en": "SCAIL-2: motion transfer & character replacement — built for minute-long video re-rendering"
+      },
+      "cover": {
+        "zh": "tutorials/BV1eGM36VEKd.jpg",
+        "en": "tutorials/Ir4pcDIuXWQ.jpg"
+      },
+      "url": {
+        "zh": "https://www.bilibili.com/video/BV1eGM36VEKd/",
+        "en": "https://www.youtube.com/watch?v=Ir4pcDIuXWQ"
+      },
+      "chapterLabels": {
+        "models": {
+          "zh": "看下载演示",
+          "en": "Downloads"
+        },
+        "setup": {
+          "zh": "环境准备",
+          "en": "Setup"
+        },
+        "loop": {
+          "zh": "看运行演示",
+          "en": "Watch run"
+        },
+        "motion": {
+          "zh": "看操作演示",
+          "en": "Demo"
+        }
+      }
+    },
+    "intro": recipeIntro("SCAIL-2", "让图片中的角色跟着参考视频跳舞",
+      "make the character in your image dance along to a reference video"),
+    "output": "ComfyUI\\output",
+    "shots": {
+      "run": "recipe/guide/scail-run.png",
+      "mirror": "recipe/guide/mirror.png",
+      "manager": "recipe/guide/manager.webp",
+      "launcher": "recipe/guide/launcher.webp",
+      "missing": "recipe/guide/missing.webp",
+      "issues": "recipe/guide/node-warning.png",
+      "reconnect": "recipe/guide/reconnect.png"
+    },
+    "switchLabel": {
+      "zh": "换参考图",
+      "en": "Swap"
+    },
+    "installGroup": {
+      "zh": "还没有 ComfyUI",
+      "en": "I don’t have ComfyUI yet"
+    },
+    "runTitle": {
+      "zh": "生成视频",
+      "en": "Generate the video"
+    }
+  },
   "cats": {
     "zh": "https://www.bilibili.com/video/BV1YKhb6SEqt/",
     "en": "https://www.youtube.com/watch?v=jBM7JPZhyqQ"
@@ -663,8 +1544,24 @@ const portfolio = {
       "en": "My work"
     },
     "desc": {
-      "zh": "点开短片看完整片段，或打开图片查看我生成这张图时用的提示词。",
-      "en": "Play a clip or open an image to read and copy the prompt behind it."
+      "zh": "点开任意作品，下载工作流和素材，跟着步骤复刻。",
+      "en": "Open any work for its workflow, inputs and step-by-step guide."
     }
   }
 };
+
+// Each family shares setup, dependencies and guidance across its works.
+portfolio.scailRecipe.highlights = {
+  launcher: [[1.6,34,16.4,3.9,1], [68.4,4.8,6.4,3.3,2]],
+  issues: [[91,28,7.5,6.5],[7,38,47,5]],
+  manager: [[42, 3, 7.8, 5], [39.9, 25, 20.2, 4.6]]
+};
+for (const clip of portfolio.scailRecipe.clips) {
+  const { hero, drive } = portfolio.scailRecipe;
+  clip.files = [
+    {label: {zh:"工作流", en:"Workflow"}, locationLabel:{zh:"建议保存至", en:"Suggested folder"}, location:"ComfyUI\\user\\default\\workflows", path:clip.workflow, url:clip.workflowUrl, filename:clip.pageId + ".json"},
+    {location:"ComfyUI\\input", label:hero.reference, preview:clip.reference, path:clip.download, url:clip.downloadUrl, filename:clip.referenceName},
+    {location:"ComfyUI\\input", label:hero.driving, preview:drive.poster, path:drive.video, url:drive.downloadUrl, filename:drive.name}
+  ];
+}
+portfolio.recipeSets = [portfolio.scailRecipe];

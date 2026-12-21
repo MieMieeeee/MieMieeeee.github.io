@@ -8,14 +8,14 @@ const SHOWCASE_ITEMS = [
     model: "MiniMax H3 · Multi-Shot",
     pos: "50% 45%",
     zh: {
-      title: "职场双猫 · 多镜头有声短片",
+      title: "职场双猫",
       sub: "MiniMax H3",
       video: "assets/works/h3-cats-zh.mp4",
       note: "本地 ComfyUI 多镜头循环工作流成片（中文配音）",
       tutorialUrl: officeCatsTutorial.zh,
     },
     en: {
-      title: "Office Cats · Multi-Shot Short",
+      title: "Office Cats",
       sub: "MiniMax H3",
       video: "assets/works/h3-cats-en.mp4",
       note: "Local ComfyUI multi-shot context-loop clip (English audio)",
@@ -30,35 +30,16 @@ const SHOWCASE_ITEMS = [
     zh: {
       title: "天台落日与白床单",
       sub: "MiniMax H3 Image",
-      prompt: "An old city rooftop at dusk in late summer. Several clotheslines cross the foreground, with white sheets lifted by the wind into soft waves. Through the gaps, show dense distant rooftops, antennas, and a low pale-gold moon. On the right, a backlit person in a white shirt takes down laundry, visible as a clear profile silhouette. The concrete rooftop has warm-gray textures and shallow puddles. The sky transitions from rose pink to smoky purple, and sunset rim light passes through the fabric. Combine the authenticity of an everyday-life documentary with the poetic composition of a cinematic still. Use a 35 mm lens, natural wind, and slight film grain, without an excessive romantic filter.\nReal photographic and cinematic-still texture. Prioritize natural light and physically credible reflections, with a clear visual focal point and breathing room. Keep colors restrained with one or two narrative accents, finely realistic materials, and natural human gestures. Retain moderate 35 mm film grain, gentle highlight bloom, and realistic depth of field. The image should be refined, rewarding to look at, and capture a narrative moment. Avoid cheap-looking CG, plastic skin, excessive sharpening, HDR halos, randomly added objects, watermarks, borders, logos, or unnecessary text.",
+      prompt: recipePrompts["h3-rooftop"],
       note: "MiniMax H3 Image 本地直出原图提示词",
       tutorialUrl: "https://www.bilibili.com/video/BV1xty6zHEtA",
     },
     en: {
       title: "Late-Summer Rooftop at Dusk",
       sub: "MiniMax H3 Image",
-      prompt: "An old city rooftop at dusk in late summer. Several clotheslines cross the foreground, with white sheets lifted by the wind into soft waves. Through the gaps, show dense distant rooftops, antennas, and a low pale-gold moon. On the right, a backlit person in a white shirt takes down laundry, visible as a clear profile silhouette. The concrete rooftop has warm-gray textures and shallow puddles. The sky transitions from rose pink to smoky purple, and sunset rim light passes through the fabric. Combine the authenticity of an everyday-life documentary with the poetic composition of a cinematic still. Use a 35 mm lens, natural wind, and slight film grain, without an excessive romantic filter.\nReal photographic and cinematic-still texture. Prioritize natural light and physically credible reflections, with a clear visual focal point and breathing room. Keep colors restrained with one or two narrative accents, finely realistic materials, and natural human gestures. Retain moderate 35 mm film grain, gentle highlight bloom, and realistic depth of field. The image should be refined, rewarding to look at, and capture a narrative moment. Avoid cheap-looking CG, plastic skin, excessive sharpening, HDR halos, randomly added objects, watermarks, borders, logos, or unnecessary text.",
+      prompt: recipePrompts["h3-rooftop"],
       note: "Original ComfyUI prompt · MiniMax H3 Image 4K",
       tutorialUrl: "https://www.youtube.com/watch?v=61b_Es9ToqQ",
-    },
-  },
-  {
-    type: "video",
-    previewVideo: "assets/works/h3-speed-pika.mp4",
-    image: "assets/works/h3-speed-pika.webp",
-    model: "MiniMax H3 · Pika 6-Step",
-    pos: "50% 42%",
-    zh: {
-      title: "教室动画 · Pika 6 步加速",
-      sub: "MiniMax H3 加速实测",
-      note: "Pika 6 步加速 LoRA 实测效果片段",
-      tutorialUrl: "https://www.bilibili.com/video/BV1AsxD6JEJJ",
-    },
-    en: {
-      title: "Classroom Anime · Pika 6-Step",
-      sub: "MiniMax H3 Speed-Up",
-      note: "Sample output from Pika 6-step LoRA speed-up benchmark",
-      tutorialUrl: "https://www.youtube.com/watch?v=NgwWu4gIXeo",
     },
   },
   {
@@ -69,14 +50,14 @@ const SHOWCASE_ITEMS = [
     zh: {
       title: "盐湖晨曦与火烈鸟",
       sub: "MiniMax H3 Image",
-      prompt: "In the shallows of a salt lake at dawn, five flamingos are spread across a broad, mirror-like water surface. The nearest bends its head to feed, the second stands on one leg, and three distant birds create a gentle rhythm of pink. The lake reflects a pale-pink sky and distant white salt crusts. Use an eye-level telephoto composition with water filling almost the entire frame and ample breathing room between the birds. Feather colors should have delicate gradations from grayish pink to coral pink. Water ripples, reflections, salt crusts, and bird legs must be realistic. Elegant nature photography, without crowded flocks or highly saturated cartoon colors.\nReal photographic and cinematic-still texture. Prioritize natural light and physically credible reflections, with a clear visual focal point and breathing room. Keep colors restrained with one or two narrative accents, finely realistic materials, and natural human gestures. Retain moderate 35 mm film grain, gentle highlight bloom, and realistic depth of field. The image should be refined, rewarding to look at, and capture a narrative moment. Avoid cheap-looking CG, plastic skin, excessive sharpening, HDR halos, randomly added objects, watermarks, borders, logos, or unnecessary text.",
+      prompt: recipePrompts["h3-flamingos"],
       note: "MiniMax H3 Image 本地直出原图提示词",
       tutorialUrl: "https://www.bilibili.com/video/BV1xty6zHEtA",
     },
     en: {
       title: "Flamingos on a Dawn Salt Lake",
       sub: "MiniMax H3 Image",
-      prompt: "In the shallows of a salt lake at dawn, five flamingos are spread across a broad, mirror-like water surface. The nearest bends its head to feed, the second stands on one leg, and three distant birds create a gentle rhythm of pink. The lake reflects a pale-pink sky and distant white salt crusts. Use an eye-level telephoto composition with water filling almost the entire frame and ample breathing room between the birds. Feather colors should have delicate gradations from grayish pink to coral pink. Water ripples, reflections, salt crusts, and bird legs must be realistic. Elegant nature photography, without crowded flocks or highly saturated cartoon colors.\nReal photographic and cinematic-still texture. Prioritize natural light and physically credible reflections, with a clear visual focal point and breathing room. Keep colors restrained with one or two narrative accents, finely realistic materials, and natural human gestures. Retain moderate 35 mm film grain, gentle highlight bloom, and realistic depth of field. The image should be refined, rewarding to look at, and capture a narrative moment. Avoid cheap-looking CG, plastic skin, excessive sharpening, HDR halos, randomly added objects, watermarks, borders, logos, or unnecessary text.",
+      prompt: recipePrompts["h3-flamingos"],
       note: "Original ComfyUI prompt · MiniMax H3 Image 4K",
       tutorialUrl: "https://www.youtube.com/watch?v=61b_Es9ToqQ",
     },
@@ -88,36 +69,16 @@ const SHOWCASE_ITEMS = [
     model: "RelayVSR · 2× Upscale",
     pos: "50% 22%",
     zh: {
-      title: "RelayVSR 视频 2× 超清放大",
+      title: "视频超清放大",
       sub: "视频放大横评实测",
       note: "RelayVSR 2 倍超清视频放大实测片段",
       tutorialUrl: "https://www.bilibili.com/video/BV1sDWu6YEY3",
     },
     en: {
-      title: "RelayVSR 2× Video Upscaling",
+      title: "Video Upscaling",
       sub: "Upscaling Showdown",
       note: "Sample output from the RelayVSR 2× video upscaling test",
       tutorialUrl: "https://www.youtube.com/watch?v=jglJJOo88kc",
-    },
-  },
-  {
-    type: "image",
-    image: "assets/works/h3-noodle-poster.webp",
-    pos: "50% 30%",
-    model: "MiniMax H3 Image · Poster",
-    zh: {
-      title: "深海面馆 · 电影海报直出",
-      sub: "MiniMax H3 Image",
-      prompt: "A vertical 2:3 cinematic Chinese movie poster for the invented film \"深海面馆\", painted in a rich deep-teal-and-amber palette: the room sinks into deep teal-blue sea night, the lamp and the title glow warm amber, the steam and the whale phantom glow pale blue-white, cream and walnut brown fill the wood and paper props, with warm lamplight pooling over the counter and cool underwater light slanting from the window behind, crisp soft shadows under every object. Across the upper third the title \"深海面馆\" is written in large warm-amber brush calligraphy, each stroke carrying a soft glass-like glow as if neon shone behind wet paper, the stroke edges gently wavy as if seen through water, with a faint bloom, filling nearly the full width of the poster; directly beneath it, smaller and centered, one clean cream sans-serif line reads \"一碗热汤，藏着整片海洋\"; near the bottom, one medium amber line reads \"12月12日 全国上映\"; at the very bottom edge one thin pale-gray credits line reads \"出品 海光影业 · 导演 陈屿 · 领衔主演 林澜 周砚\". All lettering is Chinese only, and no other text appears anywhere on the poster. The center of the poster shows a late-night noodle counter: a large white ceramic bowl of noodles with a cracked egg and scattered scallion rings, bamboo chopsticks lifted mid-air above it, thick steam rising and curving into the translucent silhouette of a humpback whale that swims across the upper wall of the shop, its eye faintly catching the lamplight; a warm brass lamp hangs low over the bowl and casts a pool of amber light onto the counter; behind, a frosted window shows deep-blue underwater god rays falling into the room. The counter is populated rather than empty: a small ginger cat curled asleep on a round wooden stool at the lower right, three carved wooden fish ornaments hanging from strings at the upper right, a small chalkboard leaning at the left edge covered only in white line doodles of fish and waves with no writing on it, a stack of clean ceramic bowls, a kraft-paper bag of dried noodles, a small copper kettle at the back, and a few faint air bubbles drifting upward near the window. Every prop casts a soft shadow; the whale steam stays translucent so the wall and hanging fish behind it remain visible.",
-      note: "中文海报与字体排布实测原图提示词",
-      tutorialUrl: "https://www.bilibili.com/video/BV1xty6zHEtA",
-    },
-    en: {
-      title: "Deep Sea Noodle Shop · Poster",
-      sub: "MiniMax H3 Image",
-      prompt: "A vertical 2:3 cinematic Chinese movie poster for the invented film \"深海面馆\", painted in a rich deep-teal-and-amber palette: the room sinks into deep teal-blue sea night, the lamp and the title glow warm amber, the steam and the whale phantom glow pale blue-white, cream and walnut brown fill the wood and paper props, with warm lamplight pooling over the counter and cool underwater light slanting from the window behind, crisp soft shadows under every object. Across the upper third the title \"深海面馆\" is written in large warm-amber brush calligraphy, each stroke carrying a soft glass-like glow as if neon shone behind wet paper, the stroke edges gently wavy as if seen through water, with a faint bloom, filling nearly the full width of the poster; directly beneath it, smaller and centered, one clean cream sans-serif line reads \"一碗热汤，藏着整片海洋\"; near the bottom, one medium amber line reads \"12月12日 全国上映\"; at the very bottom edge one thin pale-gray credits line reads \"出品 海光影业 · 导演 陈屿 · 领衔主演 林澜 周砚\". All lettering is Chinese only, and no other text appears anywhere on the poster. The center of the poster shows a late-night noodle counter: a large white ceramic bowl of noodles with a cracked egg and scattered scallion rings, bamboo chopsticks lifted mid-air above it, thick steam rising and curving into the translucent silhouette of a humpback whale that swims across the upper wall of the shop, its eye faintly catching the lamplight; a warm brass lamp hangs low over the bowl and casts a pool of amber light onto the counter; behind, a frosted window shows deep-blue underwater god rays falling into the room. The counter is populated rather than empty: a small ginger cat curled asleep on a round wooden stool at the lower right, three carved wooden fish ornaments hanging from strings at the upper right, a small chalkboard leaning at the left edge covered only in white line doodles of fish and waves with no writing on it, a stack of clean ceramic bowls, a kraft-paper bag of dried noodles, a small copper kettle at the back, and a few faint air bubbles drifting upward near the window. Every prop casts a soft shadow; the whale steam stays translucent so the wall and hanging fish behind it remain visible.",
-      note: "Original ComfyUI prompt · Chinese typography poster test",
-      tutorialUrl: "https://www.youtube.com/watch?v=61b_Es9ToqQ",
     },
   },
   {
@@ -126,16 +87,16 @@ const SHOWCASE_ITEMS = [
     pos: "50% 24%",
     model: "Qwen Image 2.1",
     zh: {
-      title: "冬窗午后 · 人像质感",
+      title: "冬窗午后",
       sub: "Qwen Image 2.1",
-      prompt: "Create an editorial portrait of a beautiful young Asian lady in her early twenties, seated at a dark walnut table beside a large multi-pane winter window. Natural skin texture, long dark brown hair, pensive expression with reflective dark eyes. Wearing an oversized, fuzzy dusty-pink mohair sweater with delicate wool fibers catching soft rim light. One hand gently cups small purple blossoms over an open, ruffled paperback book. Foregound features a matte ceramic vessel with dried botanicals and an off-white teacup with soft condensation. Diffused overcast daylight streaming in from the window, soft feathered shadows, muted blush pink and walnut palette, shallow depth of field, subtle film grain, medium-format photography, calm atmosphere, no text or watermark.",
+      prompt: recipePrompts["qwen-window"],
       note: "Qwen Image 2.1 · Euler 25 步原图提示词",
       tutorialUrl: "https://www.bilibili.com/video/BV1shaz6TEQh",
     },
     en: {
-      title: "Winter Window Editorial Portrait",
+      title: "Winter Afternoon by the Window",
       sub: "Qwen Image 2.1",
-      prompt: "Create an editorial portrait of a beautiful young Asian lady in her early twenties, seated at a dark walnut table beside a large multi-pane winter window. Natural skin texture, long dark brown hair, pensive expression with reflective dark eyes. Wearing an oversized, fuzzy dusty-pink mohair sweater with delicate wool fibers catching soft rim light. One hand gently cups small purple blossoms over an open, ruffled paperback book. Foregound features a matte ceramic vessel with dried botanicals and an off-white teacup with soft condensation. Diffused overcast daylight streaming in from the window, soft feathered shadows, muted blush pink and walnut palette, shallow depth of field, subtle film grain, medium-format photography, calm atmosphere, no text or watermark.",
+      prompt: recipePrompts["qwen-window"],
       note: "Original ComfyUI prompt · Qwen Image 2.1 (Euler 25 steps)",
       tutorialUrl: "https://www.youtube.com/watch?v=ZJp6h5nKSy0",
     },
@@ -146,16 +107,16 @@ const SHOWCASE_ITEMS = [
     pos: "50% 42%",
     model: "MiniMax H3 Image · 工笔",
     zh: {
-      title: "临流照影 · 古绢工笔画",
+      title: "临流照影",
       sub: "MiniMax H3 Image",
-      prompt: "A Chinese gongbi meticulous-brush painting on aged silk, vertical composition. A white pelican stands at the edge of a quiet pond, its neck curved gracefully down toward the water, where its reflection mirrors the curve. Fine precise ink lines define each feather; delicate layers of white pigment and pale umber washes model the body; a touch of pale vermilion tints the beak pouch and the lotus buds at the lower right. A few slender reeds cross the upper left. In the upper right corner, four Chinese characters \"临流照影\" are written in elegant regular-script calligraphy in ink. Silk texture visible throughout, traditional museum mounting borders in pale blue-gray. No other text, seals or signatures appear in the painting.",
+      prompt: recipePrompts["h3-gongbi"],
       note: "古绢工笔与楷书落款直出原图提示词",
       tutorialUrl: "https://www.bilibili.com/video/BV1xty6zHEtA",
     },
     en: {
-      title: "Reflection by the Pond · Gongbi Silk",
+      title: "Reflection by the Pond",
       sub: "MiniMax H3 Image",
-      prompt: "A Chinese gongbi meticulous-brush painting on aged silk, vertical composition. A white pelican stands at the edge of a quiet pond, its neck curved gracefully down toward the water, where its reflection mirrors the curve. Fine precise ink lines define each feather; delicate layers of white pigment and pale umber washes model the body; a touch of pale vermilion tints the beak pouch and the lotus buds at the lower right. A few slender reeds cross the upper left. In the upper right corner, four Chinese characters \"临流照影\" are written in elegant regular-script calligraphy in ink. Silk texture visible throughout, traditional museum mounting borders in pale blue-gray. No other text, seals or signatures appear in the painting.",
+      prompt: recipePrompts["h3-gongbi"],
       note: "Original ComfyUI prompt · Chinese Gongbi silk painting",
       tutorialUrl: "https://www.youtube.com/watch?v=61b_Es9ToqQ",
     },
@@ -164,20 +125,20 @@ const SHOWCASE_ITEMS = [
     type: "image",
     image: "assets/works/flux3-bookstore.webp",
     pos: "50% 22%",
-    model: "Flux3 Klein",
+    model: "Moody Krea 2",
     zh: {
-      title: "午后书店 · 胶片感人像",
-      sub: "Flux3 Klein",
-      prompt: "moodyrealism Photorealistic, ultra-detailed portrait of a woman with medium-length wavy hair and warm skin, smiling gently at the camera and slightly turned to her left, standing in a cozy, sunlit bookstore filled with tall wooden bookshelves packed with books and illuminated by large windows. She wears a chunky textured off-white knit sweater that falls neatly across clean shoulder lines, natural makeup with defined eyes and rosy lips, and smooth skin showing subtle texture. Around her neck is a thin red strap connecting to a small structured handbag of supple textured leather, grippy finish, and red color, with a metallic lion-bag ring silhouette clasp and a plush penguin charm attached. Her left hand holds a book open, displaying tightly-printed interior text, while others browse in the distance creating soft ambient shadows and highlights that emphasize the warm atmosphere of the cobblestone or tiled floor and surrounding mixed-materials. Natural bright sunlight streams throughout, enhancing the inviting mood and detailed environment.",
-      note: "Flux3 Klein 本地生图原图提示词",
-      tutorialUrl: "https://www.bilibili.com/video/BV1ncnZ6nEvZ",
+      title: "午后书店",
+      sub: "Moody Krea 2",
+      prompt: recipePrompts["flux3-bookstore"],
+      note: "Moody Krea 2 本地生图原图提示词",
+      tutorialUrl: "https://www.bilibili.com/video/BV1Y8g161E2D/",
     },
     en: {
-      title: "Sunlit Bookstore Portrait",
-      sub: "Flux3 Klein",
-      prompt: "moodyrealism Photorealistic, ultra-detailed portrait of a woman with medium-length wavy hair and warm skin, smiling gently at the camera and slightly turned to her left, standing in a cozy, sunlit bookstore filled with tall wooden bookshelves packed with books and illuminated by large windows. She wears a chunky textured off-white knit sweater that falls neatly across clean shoulder lines, natural makeup with defined eyes and rosy lips, and smooth skin showing subtle texture. Around her neck is a thin red strap connecting to a small structured handbag of supple textured leather, grippy finish, and red color, with a metallic lion-bag ring silhouette clasp and a plush penguin charm attached. Her left hand holds a book open, displaying tightly-printed interior text, while others browse in the distance creating soft ambient shadows and highlights that emphasize the warm atmosphere of the cobblestone or tiled floor and surrounding mixed-materials. Natural bright sunlight streams throughout, enhancing the inviting mood and detailed environment.",
-      note: "Original ComfyUI prompt · Flux3 Klein",
-      tutorialUrl: "https://www.youtube.com/watch?v=mmKyhpA_3kA",
+      title: "An Afternoon at the Bookstore",
+      sub: "Moody Krea 2",
+      prompt: recipePrompts["flux3-bookstore"],
+      note: "Original ComfyUI prompt · Moody Krea 2",
+      tutorialUrl: "https://www.youtube.com/watch?v=kLy15YYnunk",
     },
   },
 ];
@@ -191,41 +152,27 @@ const h3Tutorial = {
   en: "https://www.youtube.com/watch?v=67XyWWkt0Bs"
 };
 
-function addClip(index, filename, ratio, zh, en, noteZh, noteEn, shortPreview = true) {
-  const base = "assets/works/" + filename;
-  const dance = filename.startsWith("scail-");
+function addClip(index, id, ratio, zh, en, noteZh, noteEn, mediaId = id) {
+  const base = "assets/works/" + mediaId;
+  const dance = id.startsWith("scail-");
   const model = dance ? "SCAIL-2" : "MiniMax H3";
   const tutorial = dance ? scailTutorial : h3Tutorial;
   SHOWCASE_ITEMS.splice(index, 0, {
     type: "video", model, ratio, video: base + ".mp4", image: base + ".webp",
-    previewVideo: base + (shortPreview ? "-preview.mp4" : ".mp4"),
+    workId: id, previewVideo: base + "-preview.mp4",
     zh: {title: zh, note: noteZh, tutorialUrl: tutorial.zh, sub: model},
     en: {title: en, note: noteEn, tutorialUrl: tutorial.en, sub: model}
   });
 }
 
-addClip(0, "scail-dances", "16 / 9", "2026 上半年舞蹈合集", "Dance Mix · Jan–Jun 2026",
-  "一口气跳完 2026 上半年热门舞蹈，看看同一支舞换成不同角色会怎样。", "A medley of popular dances from the first half of 2026, performed by different characters.");
-addClip(2, "h3-koi", "960 / 544", "雨夜游鱼", "Koi on a Rainy Night",
+addClip(1, "h3-koi", "960 / 544", "雨夜游鱼", "Koi on a Rainy Night",
   "窗上的一笔，变成了游向咖啡杯的锦鲤。", "A stroke on a rainy window becomes a koi swimming toward a coffee cup.");
-addClip(4, "scail-yellow", "512 / 896", "黄外套街舞", "Street Dance in Yellow",
-  "巷子里的全身舞，留意脚步和肩膀的节奏。", "Watch the footwork and shoulder movements in this alleyway dance.");
-addClip(6, "scail-attic", "512 / 896", "阁楼玩偶舞", "Dancing in the Attic",
-  "两个穿着连体衣的小舞伴，在阁楼里跳起了双人舞。", "Two little dancers in animal onesies perform a duet in a sunlit attic.");
-addClip(8, "h3-candy", "960 / 544", "棉花糖乐园", "Cotton Candy Carnival",
+addClip(6, "h3-candy", "960 / 544", "棉花糖乐园", "Cotton Candy Carnival",
   "穿过彩色绒球，逛一圈毛绒游乐园。", "A trip through a fairground made of soft, pastel pompoms.");
-addClip(10, "scail-jade", "512 / 896", "绿旗袍街头舞", "Dance in Jade Green",
-  "旗袍、转身和街景，一段街头舞蹈的动作迁移。", "A street dance transferred to a dancer in a green qipao.");
-addClip(11, "h3-egg", "544 / 960", "破壳之城", "City in an Egg",
+addClip(8, "scail-jade", "512 / 896", "波点裙手势舞", "Polka Dot Dance",
+  "让穿波点裙的女孩跟着参考视频做手势、眨眼和微笑。", "Transfer the hand gestures and expressions from a dance clip to a girl in a polka-dot dress.", "scail-polka-000924");
+addClip(9, "h3-egg", "544 / 960", "破壳之城", "City in an Egg",
   "一枚鸡蛋破壳，长出一座微缩城市。", "An eggshell cracks open to reveal a miniature skyline.");
-addClip(13, "scail-trio", "512 / 896", "公园里的三人舞", "Park Trio",
-  "三个毛绒舞伴在公园里交换位置，一起踩点。", "Three fluffy dancers trade places to the beat in a park.");
-addClip(14, "h3-desk", "1248 / 672", "书桌小剧场", "Desktop Theatre",
-  "纸上的小人走进了真实的书桌。", "A tiny paper character comes to life on a desk.");
-addClip(16, "scail-gesture", "512 / 896", "树影下的手势舞", "Gestures in the Shade",
-  "用 SCAIL-2 迁移手势和表情。", "A hand gesture and facial expression transferred with SCAIL-2.", false);
-addClip(18, "watermelon", "960 / 534", "小羊的西瓜", "The Lamb’s Watermelon",
-  "MiniMax H3 文生视频实验片段。", "A MiniMax H3 text-to-video experiment.", false);
 
 const english = {
   docTitle: "SweetValberry · AI Video Tutorials, iOS Apps & Open-Source Tools",
@@ -1550,9 +1497,7 @@ const workRatios = {
   "assets/works/h3-cats.webp": "720 / 400",
   "assets/works/h3-flamingos.webp": "1280 / 856",
   "assets/works/h3-gongbi.webp": "825 / 1100",
-  "assets/works/h3-noodle-poster.webp": "736 / 1100",
   "assets/works/h3-rooftop.webp": "1280 / 719",
-  "assets/works/h3-speed-pika.webp": "720 / 400",
   "assets/works/qwen-window.webp": "1024 / 1024",
   "assets/works/relayvsr-2x.webp": "720 / 720"
 };
@@ -1560,8 +1505,9 @@ const workRatios = {
 function buildWorkCard(item, isClone) {
   const info = item[language];
   const isVideo = item.type === "video";
-  const card = document.createElement("button");
-  card.type = "button";
+  const card = document.createElement(item.recipeUrl ? "a" : "button");
+  if (item.recipeUrl) card.href = item.recipeUrl;
+  else card.type = "button";
   card.className = `work-card ${isVideo ? "work-video" : "work-image"}`;
 
   if (isClone) {
@@ -1584,10 +1530,13 @@ function buildWorkCard(item, isClone) {
   card.innerHTML = `
     <div class="work-media">
       ${mediaMarkup}
-      <span class="work-badge">${badgeText}</span>
+      ${item.recipeUrl ? "" : `<span class="work-badge">${badgeText}</span>`}
     </div>
     <div class="work-meta">
-      <span class="work-title">${info.title}</span>
+      ${item.recipeUrl ? `<div class="work-recipe-heading">
+        <span class="work-title">${info.title}</span>
+        <span class="work-recipe-link">${language === "zh" ? "复刻" : "Recreate"}</span>
+      </div>` : `<span class="work-title">${info.title}</span>`}
       <div class="work-sub">
         <span>${info.sub}</span>
       </div>
@@ -1602,6 +1551,12 @@ function buildWorkCard(item, isClone) {
     });
   }
 
+  if (item.recipeUrl) {
+    card.addEventListener("click", e => {
+      if (galleryDragged && card.closest("#gallery-track")) e.preventDefault();
+    });
+    return card;
+  }
   card.addEventListener("click", e => {
     if (galleryDragged) { e.preventDefault(); return; }
     openWorkModal(item);
@@ -1611,26 +1566,29 @@ function buildWorkCard(item, isClone) {
 }
 
 function advanceGallery(direction) {
-  const [first, second] = galleryTrack.children;
-  if (!second) return;
-  const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-  if (step <= 0) return;
+  const cards = Array.from(galleryTrack.children);
+  if (cards.length < 2) return;
+  const end = galleryTrack.scrollWidth - galleryTrack.clientWidth;
+  if (end <= 0) return;
+  const positions = cards.map(card => card.offsetLeft - cards[0].offsetLeft);
   const size = galleryTrack.querySelectorAll(".work-card:not([aria-hidden])").length;
-  let index = Math.round(galleryTrack.scrollLeft / step);
-  const loop = galleryTrack.children.length > size;
-  const last = Math.round((galleryTrack.scrollWidth - galleryTrack.clientWidth) / step);
-  if (loop && (index + direction > size || index + direction < 0)) {
+  const loop = cards.length > size;
+  const offset = galleryTrack.scrollLeft;
+  let index = positions.reduce((best, x, i) =>
+    Math.abs(Math.min(x, end) - offset) < Math.abs(Math.min(positions[best], end) - offset) ? i : best, 0);
+  if (loop && (index >= size || (index === 0 && direction < 0))) {
     index = index >= size ? index - size : size;
-    galleryTrack.scrollTo({left: index * step, behavior: "instant"});
+    galleryTrack.scrollTo({left: positions[index], behavior: "instant"});
   }
-  const target = (index + direction + last + 1) % (last + 1);
-  galleryTrack.scrollTo({left: target * step, behavior: motionReduced.matches ? "instant" : "smooth"});
+  const target = index + direction;
+  const left = target < 0 ? end : !loop && direction > 0 && offset >= end - 2 ? 0 : positions[target] ?? 0;
+  galleryTrack.scrollTo({left, behavior: motionReduced.matches ? "instant" : "smooth"});
 }
 
-function renderGallery() {
+function renderGallery(works) {
   if (!galleryTrack) return;
-  const picks = ["watermelon", "scail-dances", "h3-rooftop", "h3-koi", "h3-flamingos", "h3-candy", "h3-desk"];
-  const items = picks.map(name => SHOWCASE_ITEMS.find(item => item.image === "assets/works/" + name + ".webp")).filter(Boolean);
+  const picks = ["scail-girl", "scail-jade", "h3-egg", "h3-gongbi", "qwen-window", "h3-koi", "h3-candy"];
+  const items = picks.map(id => works.find(item => item.recipeId === id)).filter(Boolean);
   const all = document.querySelector("#showcase .all-works");
   all.textContent = language === "zh" ? "查看全部" : "View all";
   galleryTrack.innerHTML = "";
