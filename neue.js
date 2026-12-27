@@ -174,10 +174,42 @@ addClip(8, "scail-jade", "512 / 896", "波点裙手势舞", "Polka Dot Dance",
 addClip(9, "h3-egg", "544 / 960", "破壳之城", "City in an Egg",
   "一枚鸡蛋破壳，长出一座微缩城市。", "An eggshell cracks open to reveal a miniature skyline.");
 
+addClip(1, "h3-book", "960 / 544", "书页小侦探", "The Paper Detective",
+  "钢笔轻轻一点，书里的小侦探走出了插画。", "A tap of the pen brings a tiny illustrated detective to life.");
+addClip(5, "h3-ink", "960 / 544", "月下猫侠", "Ink & Moonlight",
+  "月光下，披着红斗篷的小猫跃过水墨屋脊。", "A red cape sweeps across the ink-wash rooftops under a full moon.");
+
+const classroomTutorial = {
+  zh: "https://www.bilibili.com/video/BV1tJCFzrEoU/",
+  en: "https://www.youtube.com/watch?v=CyyQUMOqUro"
+};
+const classroom = {
+  type: "video", workId: "tela-classroom", model: "Mie Tela · MiniMax H3", ratio: "1280 / 704",
+  video: "assets/demos/tela-classroom.mp4", previewVideo: "assets/demos/tela-classroom.mp4",
+  image: "assets/demos/tela-classroom.webp",
+  zh: {title: "考了第几名？", sub: "Mie Tela · MiniMax H3", tutorialUrl: classroomTutorial.zh},
+  en: {title: "Class Rankings", sub: "Mie Tela · MiniMax H3", tutorialUrl: classroomTutorial.en}
+};
+function printWork(key, ratio, zh, en) {
+  const id = "h3-" + key;
+  const model = "MiniMax H3 Image";
+  return {
+    type: "image", workId: id, image: "assets/works/" + id + ".webp", model, ratio,
+    zh: {title: zh, sub: model, prompt: recipePrompts[id], tutorialUrl: "https://www.bilibili.com/video/BV1xty6zHEtA"},
+    en: {title: en, sub: model, prompt: recipePrompts[id], tutorialUrl: "https://www.youtube.com/watch?v=61b_Es9ToqQ"}
+  };
+}
+SHOWCASE_ITEMS.unshift(classroom,
+  printWork("beacon", "3360 / 5024", "蒲公英灯塔", "Dandelion Light"),
+  printWork("ribbon", "3552 / 4736", "窗边的白缎带", "White Ribbon"),
+  printWork("paddy", "5472 / 3072", "稻田有鱼", "Paddy Pond"),
+  printWork("moon", "6272 / 2688", "青山月夜", "Moonlit Peaks")
+);
+
 const english = {
   docTitle: "SweetValberry · AI Video Tutorials, iOS Apps & Open-Source Tools",
   projectIntro: "I love tinkering with AI and bringing ideas to life.",
-  projectApp: "I make shorts, record tutorials, build tools and occasionally make an app.",
+  projectApp: "I make short films, tutorials, tools and the occasional app.",
   eyebrow: "AI CREATION · TUTORIALS · OPEN SOURCE",
   displayName: "SweetValberry",
   heroSubPrefix: "Hi there~ Want to make AI images and videos? Let's start from your very first frame together. Here you'll find my video tutorials, prepacked ",
@@ -301,8 +333,8 @@ function updateSoundLabel() {
   if (!soundBtn) return;
   soundBtn.setAttribute("aria-pressed", String(soundOn));
   soundBtn.textContent = language === "en"
-    ? (soundOn ? "SOUND: ON" : "SOUND: OFF")
-    : (soundOn ? "音效：开" : "音效：关");
+    ? (soundOn ? "UI SOUND: ON" : "UI SOUND: OFF")
+    : (soundOn ? "交互音效：开" : "交互音效：关");
 }
 soundBtn?.addEventListener("click", () => {
   soundOn = !soundOn;
@@ -467,8 +499,12 @@ if (pluckCanvas && !showPaper && !motionReduced.matches) {
    PROCEDURAL ORGANIC TORN-PAPER SHEET + TOP-TO-BOTTOM STICKER LAMB OPENER
    ============================================================================ */
 const navType = performance.getEntriesByType?.("navigation")?.[0]?.type;
-const hasSectionHash = Boolean(location.hash && location.hash !== "#top") && navType !== "reload";
-const skipOpener = !showPaper || motionReduced.matches || hasSectionHash || new URLSearchParams(location.search).has("focus");
+const hasSectionHash = Boolean(location.hash && location.hash !== "#top");
+const returningHome = navType === "back_forward" || (navType === "navigate" &&
+  document.referrer.startsWith(location.origin + "/") && new URL(document.referrer).pathname !== location.pathname);
+const skipOpener = !showPaper || motionReduced.matches || hasSectionHash || returningHome ||
+  new URLSearchParams(location.search).has("focus");
+if (skipOpener && showPaper) document.documentElement.classList.add("skip-opener");
 const sheetCanvas = document.getElementById("sheet-canvas");
 let revealStickersAfterOpener = () => {};
 
@@ -478,8 +514,8 @@ if (sheetCanvas && showPaper) {
   const ctx = sheetCanvas.getContext("2d");
   let w = 0, h = 0;
   let reveal = skipOpener ? 1 : 0;
-  const startTime = performance.now() + 180;
-  const revealDur = 1280;
+  const startTime = performance.now();
+  const revealDur = 860;
   let contentRevealed = skipOpener;
 
   // Clone the die-cut sticker lamb for the top-to-bottom curtain reveal
@@ -563,7 +599,7 @@ if (sheetCanvas && showPaper) {
     const baseAmp = w <= 760 ? 0.55 : 1;
     const step = 2.5;
     const viewH = window.innerHeight;
-    const slitSplit = 0.44;
+    const slitSplit = 0.40;
     const isSlitPhase = reveal < slitSplit;
 
     let currentHalfW, edgeAmp, maxY, slitY;
@@ -671,10 +707,10 @@ if (sheetCanvas && showPaper) {
         openerLamb = null;
       } else {
         const pLamb = Math.min(1, reveal / slitSplit);
-        const hops = Math.PI * 4.5;
-        const swayX = Math.sin(pLamb * hops) * 14;
-        const hopY = -Math.abs(Math.sin(pLamb * hops)) * 16;
-        const tilt = Math.sin(pLamb * hops) * 10;
+        const hops = Math.PI * 2.5;
+        const swayX = Math.sin(pLamb * hops) * 9;
+        const hopY = -Math.abs(Math.sin(pLamb * hops)) * 9;
+        const tilt = Math.sin(pLamb * hops) * 6;
         const lx = centerX - 66 + swayX;
         const ly = slitY - 62 + hopY;
         const fade = reveal > slitSplit ? Math.max(0, 1 - (reveal - slitSplit) / 0.16) : 1;
@@ -704,7 +740,7 @@ if (sheetCanvas && showPaper) {
         resizeSheet(false);
         reveal = Math.min(1, (now - startTime) / revealDur);
         drawSheet();
-        if (!contentRevealed && reveal >= 0.94) {
+        if (!contentRevealed && reveal >= 0.60) {
           contentRevealed = true;
           document.documentElement.classList.add("ready");
           revealStickersAfterOpener();
@@ -1353,7 +1389,7 @@ if (sheepCanvas && miePath && mieDot && sheepActor) {
       runSheepShow();
     }
   });
-  if (showPaper) setTimeout(runSheepShow, skipOpener ? 0 : 1320);
+  if (showPaper) setTimeout(runSheepShow, skipOpener ? 0 : 620);
 }
 
 /* ============================================================================
@@ -1645,8 +1681,9 @@ if (galleryTrack) {
     if (document.hidden || motionPaused || motionReduced.matches || galleryHover || galleryFocus ||
         galleryDown || promptDialog?.open || performance.now() < galleryPauseUntil) return;
     const box = galleryTrack.getBoundingClientRect();
-    if (box.height && box.top < innerHeight && box.bottom > 0) advanceGallery(1);
-  }, 6000);
+    if (box.height && box.top >= 0 && box.bottom <= innerHeight &&
+        !document.querySelector(".app-display.is-listening")) advanceGallery(1);
+  }, 11500);
 }
 
 /* ============================================================================

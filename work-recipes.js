@@ -96,6 +96,10 @@
   const change = (zh, en, body) => ({name: t(zh, en), body});
 
   const images = {
+    "h3-beacon": ["h3", "3360 × 5024", 9123, t("一座在海边亮起的蒲公英灯塔", "a lighthouse crowned with a glowing dandelion"), "LCM"],
+    "h3-ribbon": ["h3", "3552 × 4736", 7712, t("一张窗边暖光人像", "a warm portrait in window light"), "LCM"],
+    "h3-paddy": ["h3", "5472 × 3072", 9121, t("一幅巨型锦鲤游进稻田的超现实画面", "a giant koi swimming through a flooded rice field"), "LCM"],
+    "h3-moon": ["h3", "6272 × 2688", 9133, t("一幅月下青绿山水长卷", "a panoramic moonlit landscape in blue and green ink"), "LCM"],
     "h3-rooftop": ["h3", "5472 × 3072", 42, t("一张落日逆光下的天台照片", "a rooftop photograph backlit by the setting sun")],
     "h3-flamingos": ["h3", "5024 × 3360", 42, t("一张火烈鸟倒映在盐湖中的风光照片", "a photograph of flamingos reflected in a salt lake")],
     "h3-gongbi": ["h3", "3552 × 4736", 832, t("带有中文落款的古绢工笔画", "a gongbi painting on aged silk with a Chinese inscription")],
@@ -107,12 +111,14 @@
     return recipeIntro(item.zh.sub, "通过文字提示词生成" + output.zh, "generate " + output.en + " from a text prompt");
   }
   function still(id, item) {
-    const [family, size, seed, result] = images[id];
+    const [family, size, seed, result, sampler] = images[id];
     const h3 = family === "h3", qwen = family === "qwen";
     const node = h3 ? "MiniMaxH3ImageConditioning" : qwen ? "TextEncodeQwenImage21" : "CLIP Text Encode";
-    const sampling = "Euler · " + (h3 ? 6 : qwen ? 25 : 16) + " steps · CFG " + (qwen ? 2 : 1);
+    const seedNode = sampler ? "RandomNoise" : "KSampler";
+    const sampling = sampler ? "LCM · 6 steps" : "Euler · " + (h3 ? 6 : qwen ? 25 : 16) + " steps · CFG " + (qwen ? 2 : 1);
     return {
-      intro: textIntro(item, result), image: true, models: imageModels[family], plugins: [],
+      intro: textIntro(item, result), image: true,
+      environment: sampler ? environment(t("MiniMax H3 Image", "MiniMax H3 Image"), true).slice(0, 2) : undefined, models: imageModels[family], plugins: [],
       tutorial: h3 ? lesson(item, "MiniMax H3 Image 百科全书：如何不踩坑的生成一张 4K 超清、人像皮肤真实的高质感大图？",
         "MiniMax H3 Image: Generate a 4K Ultra-Clear, Lifelike-Skin Image Without Stepping on Any Landmines")
         : qwen ? lesson(item, "Qwen Image 2.1 百科全书：同时支持生图和编辑，效果不错，显存需求低，运行速度快，值得一用！",
@@ -131,14 +137,16 @@
       ],
       faq: [
         question("为什么图片和示例有差别？", "Why does my image look different?",
-          t("请核对模型版本、尺寸和 KSampler 里的种子 " + seed + "。更改分辨率也会改变构图。",
-            "Check model versions, dimensions and the KSampler seed (" + seed + "). A different resolution can change the composition.")),
+          t("请核对模型版本、尺寸和 " + seedNode + " 里的种子 " + seed + "。更改分辨率也会改变构图。",
+            "Check model versions, dimensions and the " + seedNode + " seed (" + seed + "). A different resolution can change the composition.")),
         question("生成时显存不足怎么办？", "Running out of VRAM?",
           t("保持原图比例，同时调低宽度和高度，再运行一次。", "Reduce both dimensions while keeping the same aspect ratio."))
       ]
     };
   }
   const movies = {
+    "h3-book": ["960 × 544", 5, 77, t("一段让插画侦探走出书页的动画", "an animation of a tiny detective walking off a book page")],
+    "h3-ink": ["960 × 544", 5, 77, t("一段红披风小猫在屋脊上腾跃的水墨动画", "an ink-wash animation of a caped cat leaping across a rooftop")],
     "h3-koi": ["960 × 544", 5, 77, t("一段锦鲤从玻璃窗游向咖啡杯的特效视频", "a video of a koi swimming from a windowpane to a coffee cup")],
     "h3-candy": ["960 × 544", 15, 350, t("一段一镜到底的 3D 乐园动画", "a continuous 3D fly-through of a candy-themed amusement park")],
     "h3-egg": ["544 × 960", 8, 1057393507776434, t("一段蛋壳里长出微缩城市的特效视频", "a video of a miniature city emerging from an eggshell")]
@@ -149,7 +157,9 @@
       intro: textIntro(item, result), models: h3Video(false), plugins: [base.plugins[2]],
       tutorial: lesson(item, "MiniMax H3 百科全书：强大的模型往往只需要最朴素的标题",
         "Minimax H3 Encyclopedia: Powerful Models Often Need Only the Plainest Titles"),
-      run: t("提示词已写入工作流。点击「运行」，等待画面和声音合成为视频。", "The prompt is ready. Click Run and wait for the video and sound to be combined."),
+      run: id === "h3-ink"
+        ? t("工作流内置了水墨猫的扩写提示词，跳过在线扩写，直接点击「运行」。动作和笔触可能与示例不同。", "The expanded prompt is included, so no online prompt generator is needed. Click Run. The motion and brushwork may vary.")
+        : t("提示词已写入工作流。点击「运行」，等待画面和声音合成为视频。", "The prompt is ready. Click Run and wait for the video and sound to be combined."),
       settings: size + " · " + seconds + " s · 24 fps · 20 steps · Seed " + seed,
       output: "MiniMax_H3",
       find: t("选择文件名以 t2v 开头、带 audio 的 MP4。", "Open the t2v MP4 with audio in the filename."),
@@ -163,6 +173,46 @@
           "Open the file marked audio. If only the silent file exists, check the audio VAE and the audio input on Video Combine.")),
         question("生成太慢或显存不足怎么办？", "Slow generation or out of memory?",
           t("先缩短时长，或按原比例调低宽高。", "Try a shorter clip or lower the resolution while keeping the aspect ratio."))]
+    };
+  }
+
+  function classroomGuide(id, item) {
+    const role = [t("白猫同学", "Kitten"), t("戴帽子的小羊", "Lamb"), t("橘猫老师", "Teacher")];
+    const inputs = role.flatMap(({zh, en}, i) => {
+      const stem = "recipe/inputs/" + id + "-" + (i + 1);
+      return [[t(zh + " · 参考图", en + " · image"), stem + ".jpg"],
+        [t(zh + " · 声线", en + " · voice"), stem + ".wav", stem + ".jpg"]];
+    });
+    const [model, clip, audio] = h3Video(true);
+    const models = [model, clip, audio,
+      h3("vae", "minimax_h3_video_vae_int8_convrot", t("视频 VAE", "Video VAE"), 2811065184),
+      h3("loras", "pika_h3_flex_ref2va_v1_bf16", t("一采 LoRA", "First pass LoRA"), 1956172304),
+      {name: "TaoMate-H3-3step-ComfyUI.safetensors", role: t("二采 LoRA", "Second pass LoRA"), path: "loras",
+        bytes: 1240539224, url: "https://huggingface.co/CZMartin22/TaoMate-H3-3step-ComfyUI/resolve/main/TaoMate-H3-3step-ComfyUI.safetensors"},
+      {name: "minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors", role: t("放大模型", "Upscaler"), path: "latent_upscale_models",
+        bytes: 690592672, url: "https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler/resolve/main/minimax_h3_latent_upscaler_3d_conv_v1/minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors"}
+    ];
+    const setup = environment(t("MiniMax H3", "MiniMax H3"), false).slice(0, 2);
+    setup[0] = {...setup[0], summary: t("确认 Mie Tela 和 Video Helper Suite 已安装。", "Check that Mie Tela and Video Helper Suite are installed.")};
+    return {
+      intro: t("用 Mie Tela 在 ComfyUI 里运行 MiniMax H3，给三位角色分别配上参考图和声音，做一段教室里的对白短剧。",
+        "Pair three characters with their voices in Mie Tela and use MiniMax H3 to create a short classroom comedy in ComfyUI."),
+      environment: setup, files: getFiles(id, inputs), models,
+      plugins: [{name: "ComfyUI-Mie-Tela", url: "https://github.com/MieMieeeee/ComfyUI-Mie-Tela"}, base.plugins[2]],
+      tutorial: lesson(item, "Tela × ComfyUI V2 · 多音频参考、注意力优化、实时预览", "Tela × ComfyUI V2 · Multiple Audio References, Attention Optimization and Live Preview"),
+      run: t("第一次使用先在采样节点点 Update Tela，准备好运行时。核对三组图像和音频的编号，再点「运行」。先生成对白和画面，再放大画面并合成原声。",
+        "On first use, click Update Tela in the sampler to set up the runtime. Match each image to its numbered audio file, then click Run. The second pass upscales the picture and keeps the first pass audio."),
+      settings: "864 × 480 → 1280 × 704 · 24 fps · Pika 6 + Euler 3 · Seed 77",
+      output: "tela", find: t("打开文件名以 ref2va 开头、带 audio 的 MP4。", "Open the ref2va MP4 marked audio."),
+      tweakTitle: t("换角色或改对白", "Change the cast or dialogue"),
+      tweaks: [
+        change("更换角色", "Replace a character", t("左侧 01 是白猫，02 是小羊，03 是老师。成对更换图片和音频，并修改提示词里的对应外貌。", "01 is the kitten, 02 the lamb and 03 the teacher. Replace each image and voice together and update the appearance in the prompt.")),
+        change("修改台词", "Edit the lines", t("在多行文本框中替换 [Chinese] 后的台词，保留说话人的编号。参考音频决定声线，实际对白由提示词指定。", "Edit the dialogue after [Chinese] in the multiline prompt. Keep the speaker numbers intact. Audio sets the voice, while the prompt supplies the lines."))
+      ],
+      faq: [
+        question("为什么角色的声音串了？", "Voices swapped?", t("检查图片和音频文件末尾的数字是否一致，以及每句对白前的 Subject 编号。", "Check the number in each image and audio filename against the Subject number in the prompt.")),
+        question("找不到运行时或缺少音频接口？", "Missing runtime or audio inputs?", t("更新 ComfyUI-Mie-Tela 并重启 ComfyUI，在采样节点执行 Update Tela。", "Update ComfyUI-Mie-Tela, restart ComfyUI and click Update Tela in the sampler."))
+      ]
     };
   }
 
@@ -279,6 +329,7 @@
     const id = item.workId || item.image.split("/").pop().split(".")[0];
     if (images[id]) register(id, item, still(id, item));
     else if (movies[id]) register(id, item, movie(id, item));
+    else if (id === "tela-classroom") register(id, item, classroomGuide(id, item));
     else if (id === "h3-cats") register(id, item, story(id, item));
     else if (id === "relayvsr-2x") register(id, item, upscale(id, item));
     else if (id === "scail-jade") register(id, item, motion(id, item));

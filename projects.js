@@ -409,9 +409,16 @@ const portfolio = {
           "en": "ComfyUI bundle"
         },
         "desc": {
-          "zh": "V9 整合包包含 ComfyUI、启动器、WebUI 工作台、常用自定义节点和示例工作流。仅供学习使用。",
-          "en": "The V9 bundle includes ComfyUI, a launcher, a WebUI workspace, custom nodes and sample workflows. For learning purposes only."
+          "zh": "这是我平时在 Windows 上用的 ComfyUI 环境。我配好了 Python 依赖和常用插件，集成了自己开发的启动器，还按用途整理了工作流。",
+          "en": "I packaged my everyday ComfyUI setup for Windows with Python, common custom nodes, my launcher and workflows organized by task."
         },
+        "downloads": [
+          {"label": {"zh": "夸克网盘", "en": "Quark Drive"}, "url": "https://pan.quark.cn/s/4b98f758d6d4", "primary": true},
+          {"label": {"zh": "百度网盘", "en": "Baidu Netdisk"}, "url": "https://pan.baidu.com/s/1-shiphL-2RSt51RqyLBzGA?pwd=ukhx"}
+        ],
+        "setupVideo": {"zh": "https://www.bilibili.com/video/BV1TFM96HEQR/", "en": "https://www.youtube.com/watch?v=FapN4rPN0kA"},
+        "modelList": "https://dcn8q5lcfe3s.feishu.cn/wiki/MadwwDudcidW3QkfLutc9ouxnte",
+        "troubleshooting": "https://dcn8q5lcfe3s.feishu.cn/wiki/ELY2wwPgciIA56kS3eBciY4RnPd",
         "links": [
           {
             "label": {
@@ -419,7 +426,6 @@ const portfolio = {
               "en": "Downloads and setup"
             },
             "url": "resources.html#downloads",
-            "directFromCard": true,
             "primary": true
           }
         ]
@@ -610,6 +616,23 @@ const portfolio = {
       },
       "projects": [
         {
+          "id": "miaoke",
+          "title": {"zh": "喵刻", "en": "PurrTime"},
+          "icon": "miaoke-icon.jpg",
+          "screens": [
+            {"zh": "miaoke-bird.jpg", "en": "miaoke-bird-en.jpg"},
+            {"zh": "miaoke-focus.jpg", "en": "miaoke-focus-en.jpg", "lightPreview": true}
+          ],
+          "purpose": {"zh": "专注时钟", "en": "Focus timer"},
+          "headline": {"zh": "你专注，小猫打盹。", "en": "You focus. Your cat naps."},
+          "summary": {
+            "zh": "从七只字符小动物里挑个伴，定好专注时间。听着雨声读书、写作，时间到了就一起休息。",
+            "en": "Choose one of seven text-art companions, set a timer and settle in with the sound of rain. When time’s up, take a break together."
+          },
+          "links": [{"url": "https://apps.apple.com/cn/app/id6846309302", "primary": true}]
+        },
+        {
+          "id": "app",
           "title": {
             "zh": "叫我起床",
             "en": "叫我起床 · Wake Me Up"
@@ -624,6 +647,13 @@ const portfolio = {
           },
           "image": "wake-character.webp",
           "icon": "wake-icon.webp",
+          "screens": ["wake-alarms.jpg"],
+          "purpose": {"zh": "语音闹钟", "en": "Voice alarm"},
+          "headline": {"zh": "明早想听谁叫你起床？", "en": "Wake up to a favorite voice."},
+          "summary": {
+            "zh": "先试听角色的声音，挑一句喜欢的台词，再定好闹钟。工作日要早起，周末就让她晚点叫你。",
+            "en": "Listen to the voices, pick a line and set your alarm. Choose which days it repeats so you can sleep in on weekends."
+          },
           "layout": "horizontal",
           "lifetimeOffer": {
             "url": "https://apps.apple.com/redeem?ctx=offercodes&id=6824212892&code=MIEMIEMIE",
@@ -804,7 +834,7 @@ const portfolio = {
         },
         "workTitle": {
           "zh": "白裙女孩跳舞",
-          "en": "Dancer in white"
+          "en": "Dancer in White"
         },
         "workflow": "recipe/scail-girl.json",
         "shots": {
@@ -1565,3 +1595,487 @@ for (const clip of portfolio.scailRecipe.clips) {
   ];
 }
 portfolio.recipeSets = [portfolio.scailRecipe];
+
+// Newest first. The first episode in each language also supplies the home preview.
+const tutorialEditions = {
+  "zh": [
+    {
+      "id": "BV1VJUUzeEUK",
+      "shortTitle": "Tela V4 · 角色复用与换角",
+      "published": 1798016400,
+      "title": "ComfyUI Tela 海量更新：RefMod、潜空间数据存储、Plato Key小编码器、Viggle ReMake换角色、RelayVSR 等多款视频放大",
+      "url": "https://www.bilibili.com/video/BV1VJUUzeEUK/",
+      "cover": "tutorials/BV1VJUUzeEUK.webp",
+      "demo": "demos/tela-refmod",
+      "caption": "ComfyUI Tela · 用 RefMod 复用角色",
+      "topics": [
+        "tools",
+        "video"
+      ]
+    },
+    {
+      "id": "BV16wUAzEEkV",
+      "shortTitle": "Tela V3 · 原生放大与视频续接",
+      "published": 1797306318,
+      "title": "ComfyUI Tela 插件大升级：原生放大、视频续接、模型常驻，支持 H3 Image 图像",
+      "url": "https://www.bilibili.com/video/BV16wUAzEEkV/",
+      "cover": "tutorials/BV16wUAzEEkV.webp",
+      "topics": [
+        "tools",
+        "video"
+      ]
+    },
+    {
+      "id": "BV1tJCFzrEoU",
+      "shortTitle": "Tela V2 · 多音频参考与实时预览",
+      "published": 1796731592,
+      "title": "我更新了ComfyUI Tela插件，适配最新版本，支持多音频参考、实时预览、灵活显存预算设置",
+      "url": "https://www.bilibili.com/video/BV1tJCFzrEoU/",
+      "cover": "tutorials/BV1tJCFzrEoU.webp",
+      "topics": [
+        "tools",
+        "video"
+      ]
+    },
+    {
+      "id": "BV1CDCgzcEHv",
+      "shortTitle": "Tela · 低显存运行 MiniMax H3",
+      "published": 1796560690,
+      "title": "我把 Tela 接进 ComfyUI 跑 MiniMax H3，速度更快，显存门槛大幅降低，6G 也可以试试",
+      "url": "https://www.bilibili.com/video/BV1CDCgzcEHv/",
+      "cover": "tutorials/BV1CDCgzcEHv.webp",
+      "topics": [
+        "tools",
+        "video"
+      ]
+    },
+    {
+      "id": "BV1vZknzGELc",
+      "shortTitle": "OpenJutsu · 多人视频换角",
+      "published": 1796365800,
+      "title": "OpenJutsu：基于 MiniMax H3 复杂工作流的开源视频换角色服务，带后处理，多人也能换｜附整合包",
+      "url": "https://www.bilibili.com/video/BV1vZknzGELc/",
+      "cover": "tutorials/BV1vZknzGELc.webp",
+      "topics": [
+        "video",
+        "practice",
+        "tools"
+      ]
+    },
+    {
+      "id": "BV1xty6zHEtA",
+      "shortTitle": "MiniMax H3 Image 百科",
+      "published": 1795598970,
+      "title": "MiniMax H3 Image 百科全书：如何不踩坑的生成一张 4K 超清、人像皮肤真实的高质感大图？",
+      "url": "https://www.bilibili.com/video/BV1xty6zHEtA",
+      "cover": "tutorials/BV1xty6zHEtA.webp",
+      "topics": [
+        "image"
+      ]
+    },
+    {
+      "id": "BV1sDWu6YEY3",
+      "shortTitle": "RelayVSR 视频放大横评",
+      "published": 1794301500,
+      "title": "怎么放大一个视频？新出的 RelayVSR 值得试试吗，对比 RTX VSR、SeedVR2，以及 H3 和 LTX 的二次采样",
+      "url": "https://www.bilibili.com/video/BV1sDWu6YEY3",
+      "cover": "tutorials/BV1sDWu6YEY3.webp",
+      "topics": [
+        "video"
+      ]
+    },
+    {
+      "id": "BV1AsxD6JEJJ",
+      "shortTitle": "Pika 6 步加速实测",
+      "published": 1793772900,
+      "title": "MiniMax H3 加速方案大横评：推荐 Pika 6 步 或 FastH3 Omni 做一阶段采样，TaoMate 3 步做二阶段放大",
+      "url": "https://www.bilibili.com/video/BV1AsxD6JEJJ",
+      "cover": "tutorials/BV1AsxD6JEJJ.webp",
+      "topics": [
+        "video"
+      ]
+    },
+    {
+      "id": "BV1ncnZ6nEvZ",
+      "shortTitle": "FLUX.3 Klein 百科",
+      "published": 1793074500,
+      "title": "Flux3 Klein 百科全书：与 Qwen Image 2.1 同赛道的性价比生图和编辑模型，到底应该选谁？",
+      "url": "https://www.bilibili.com/video/BV1ncnZ6nEvZ",
+      "cover": "tutorials/BV1ncnZ6nEvZ.webp",
+      "topics": [
+        "image"
+      ]
+    },
+    {
+      "id": "BV1s2nu6sEpD",
+      "shortTitle": "MiniMax H3 · 角色资产与声线一致性",
+      "published": 1792383300,
+      "title": "MiniMax H3 从想法到落地视频流程 v2.0：创建数字资产方便一键换角，锁定声线跨场景不出戏",
+      "url": "https://www.bilibili.com/video/BV1s2nu6sEpD/",
+      "cover": "tutorials/BV1s2nu6sEpD.webp",
+      "topics": [
+        "video",
+        "practice"
+      ]
+    },
+    {
+      "id": "BV1shaz6TEQh",
+      "shortTitle": "Qwen Image 2.1 百科",
+      "published": 1790838310,
+      "title": "Qwen Image 2.1 百科全书：同时支持生图和编辑，效果不错，显存需求低，运行速度快，值得一用！",
+      "url": "https://www.bilibili.com/video/BV1shaz6TEQh",
+      "cover": "tutorials/BV1shaz6TEQh.webp",
+      "topics": [
+        "image"
+      ]
+    },
+    {
+      "id": "BV1YKhb6SEqt",
+      "shortTitle": "MiniMax H3 长视频制作",
+      "published": 1790154000,
+      "title": "MiniMax H3 从想法到落地视频流程 v1.0：一个想法  =>  一行文字  =>  一段完整视频",
+      "url": "https://www.bilibili.com/video/BV1YKhb6SEqt/",
+      "cover": "tutorials/BV1YKhb6SEqt.webp",
+      "topics": [
+        "video",
+        "practice"
+      ]
+    },
+    {
+      "id": "BV1w4tJ6eEW9",
+      "shortTitle": "LTX 2.5 生成与实测",
+      "published": 1788339741,
+      "title": "LTX 2.5 百科全书：四十分钟全面了解模型的优缺点，对比 MiniMax H3 理解视频生成真正需求",
+      "url": "https://www.bilibili.com/video/BV1w4tJ6eEW9/",
+      "cover": "tutorials/BV1w4tJ6eEW9.webp",
+      "topics": [
+        "video"
+      ]
+    },
+    {
+      "id": "BV19K8F6PEzN",
+      "shortTitle": "MiniMax H3 百科全书",
+      "published": 1787220000,
+      "title": "MiniMax H3 百科全书：强大的模型往往只需要最朴素的标题",
+      "url": "https://www.bilibili.com/video/BV19K8F6PEzN/",
+      "cover": "tutorials/BV19K8F6PEzN.webp",
+      "topics": [
+        "video",
+        "start"
+      ]
+    },
+    {
+      "id": "BV1TFM96HEQR",
+      "shortTitle": "ComfyUI V9 整合包安装与使用",
+      "published": 1785753300,
+      "title": "全新的V9版本自用ComfyUI整合包来啦！有启动器和WebUI工作台，支持龙虾Codex，可选预置模型的完整版或支持老显卡的兼容版。解压即可用，新手入门首选",
+      "url": "https://www.bilibili.com/video/BV1TFM96HEQR/",
+      "cover": "tutorials/BV1TFM96HEQR.webp",
+      "topics": [
+        "start",
+        "tools"
+      ]
+    },
+    {
+      "id": "BV1eGM36VEKd",
+      "shortTitle": "SCAIL-2 动作迁移",
+      "published": 1783504794,
+      "title": "SCAIL-2：动作迁移与角色替换的开源天花板，能转绘分钟级的跳舞、打戏和剧情名场面",
+      "url": "https://www.bilibili.com/video/BV1eGM36VEKd/",
+      "cover": "tutorials/BV1eGM36VEKd.webp",
+      "topics": [
+        "video",
+        "practice"
+      ]
+    },
+    {
+      "id": "BV14UdPBaErY",
+      "shortTitle": "Agent Skill · 用自然语言运行 ComfyUI",
+      "published": 1778157844,
+      "title": "让OpenClaw使用本地ComfyUI：只需聊天就能生成图片、视频、语音等，还支持导入自定义工作流",
+      "url": "https://www.bilibili.com/video/BV14UdPBaErY/",
+      "cover": "tutorials/BV14UdPBaErY.webp",
+      "topics": [
+        "tools",
+        "practice"
+      ]
+    },
+    {
+      "id": "BV1QsoLB6EfU",
+      "shortTitle": "MieNodes · 一键生成换装舞蹈",
+      "published": 1777011869,
+      "title": "ComfyUI：使用循环节点一键生成连续换装的跳舞视频",
+      "url": "https://www.bilibili.com/video/BV1QsoLB6EfU/",
+      "cover": "tutorials/BV1QsoLB6EfU.webp",
+      "topics": [
+        "video",
+        "practice",
+        "tools"
+      ]
+    },
+    {
+      "id": "BV15Um7B8EXa",
+      "shortTitle": "Z-Image-Turbo · 新手生图入门",
+      "published": 1766203200,
+      "title": "Z-Image-Turbo百科全书：二十分钟了解这个最适合新手入门的生图模型",
+      "url": "https://www.bilibili.com/video/BV15Um7B8EXa/",
+      "cover": "tutorials/BV15Um7B8EXa.webp",
+      "topics": [
+        "image",
+        "start"
+      ]
+    },
+    {
+      "id": "BV14tyYBEErT",
+      "shortTitle": "从口播到多人对话短剧",
+      "published": 1761821759,
+      "title": "在ComfyUI中使用InfiniteTalk+Wan生成对话类视频，单人口播、冷笑话、多人短剧都行，一分钟以上也没问题",
+      "url": "https://www.bilibili.com/video/BV14tyYBEErT/",
+      "cover": "tutorials/BV14tyYBEErT.webp",
+      "topics": [
+        "video",
+        "practice"
+      ]
+    }
+  ],
+  "en": [
+    {
+      "id": "_NK0Ny_sjD0",
+      "shortTitle": "Tela V4 · Reuse and swap characters",
+      "published": 1798120009,
+      "title": "ComfyUI Tela — RefMod, Saving Latents, Plato Key, Viggle Remake, RelayVSR, SeedVR2, RefVSR",
+      "url": "https://www.youtube.com/watch?v=_NK0Ny_sjD0",
+      "cover": "tutorials/_NK0Ny_sjD0.webp",
+      "demo": "demos/tela-refmod-en",
+      "caption": "ComfyUI Tela · Reuse characters with RefMod",
+      "topics": [
+        "tools",
+        "video"
+      ]
+    },
+    {
+      "id": "pDAgbCgXZ3w",
+      "shortTitle": "Tela V3 · Upscale and extend videos",
+      "published": 1797411629,
+      "title": "ComfyUI-Mie-Tela: A Big Upgrade with Native Upscaling, Video Continuation, Model Residency",
+      "url": "https://www.youtube.com/watch?v=pDAgbCgXZ3w",
+      "cover": "tutorials/pDAgbCgXZ3w.webp",
+      "topics": [
+        "tools",
+        "video"
+      ]
+    },
+    {
+      "id": "CyyQUMOqUro",
+      "shortTitle": "Tela V2 · Audio refs and live preview",
+      "published": 1796818282,
+      "title": "I Updated the ComfyUI-Mie-Tela: Multiple Audio References, Live Preview, and Flexible VRAM Budget",
+      "url": "https://www.youtube.com/watch?v=CyyQUMOqUro",
+      "cover": "tutorials/CyyQUMOqUro.webp",
+      "topics": [
+        "tools",
+        "video"
+      ]
+    },
+    {
+      "id": "NV93OD3LEsg",
+      "shortTitle": "Tela · Run MiniMax H3 on 6 GB of VRAM",
+      "published": 1796633897,
+      "title": "I Plugged Tela into ComfyUI to Run MiniMax H3: Faster, VRAM Low Enough for a 6 GB Try",
+      "url": "https://www.youtube.com/watch?v=NV93OD3LEsg",
+      "cover": "tutorials/NV93OD3LEsg.webp",
+      "topics": [
+        "tools",
+        "video"
+      ]
+    },
+    {
+      "id": "Y2vetpfCKlA",
+      "shortTitle": "OpenJutsu · Swap multiple characters",
+      "published": 1796365822,
+      "title": "OpenJutsu：基于 MiniMax H3 复杂工作流的开源视频换角色服务，带后处理，多人也能换｜附整合包",
+      "url": "https://www.youtube.com/watch?v=Y2vetpfCKlA",
+      "cover": "tutorials/Y2vetpfCKlA.webp",
+      "topics": [
+        "video",
+        "practice",
+        "tools"
+      ]
+    },
+    {
+      "id": "61b_Es9ToqQ",
+      "shortTitle": "MiniMax H3 Image guide",
+      "published": 1795699053,
+      "title": "MiniMax H3 Image: Generate a 4K Ultra-Clear, Lifelike-Skin Image Without Stepping on Any Landmines",
+      "url": "https://www.youtube.com/watch?v=61b_Es9ToqQ",
+      "cover": "tutorials/61b_Es9ToqQ.webp",
+      "topics": [
+        "image"
+      ]
+    },
+    {
+      "id": "jglJJOo88kc",
+      "shortTitle": "RelayVSR video upscaling",
+      "published": 1794323848,
+      "title": "How to Upscale a Video? Is the RelayVSR Worth Trying? vs RTX VSR, SeedVR2, and Second-Pass Sampling",
+      "url": "https://www.youtube.com/watch?v=jglJJOo88kc",
+      "cover": "tutorials/jglJJOo88kc.webp",
+      "topics": [
+        "video"
+      ]
+    },
+    {
+      "id": "NgwWu4gIXeo",
+      "shortTitle": "Pika 6-step LoRA test",
+      "published": 1793784423,
+      "title": "MiniMax H3 Speed-Up Showdown: Sampling Down to One-Fifth of the Original Time",
+      "url": "https://www.youtube.com/watch?v=NgwWu4gIXeo",
+      "cover": "tutorials/NgwWu4gIXeo.webp",
+      "topics": [
+        "video"
+      ]
+    },
+    {
+      "id": "mmKyhpA_3kA",
+      "shortTitle": "FLUX.3 Klein guide",
+      "published": 1793103436,
+      "title": "FLUX3 Image Klein: A Cost-Effective Text-to-Image & Editing Model in the Same Lane as Qwen Image 2.1",
+      "url": "https://www.youtube.com/watch?v=mmKyhpA_3kA",
+      "cover": "tutorials/mmKyhpA_3kA.webp",
+      "topics": [
+        "image"
+      ]
+    },
+    {
+      "id": "xB5o3l-Arew",
+      "shortTitle": "MiniMax H3 · Consistent voices and roles",
+      "published": 1792499075,
+      "title": "MiniMax H3 From Idea to Shippable Video V2: One-Click Character Swaps with Voice Locking",
+      "url": "https://www.youtube.com/watch?v=xB5o3l-Arew",
+      "cover": "tutorials/xB5o3l-Arew.webp",
+      "topics": [
+        "video",
+        "practice"
+      ]
+    },
+    {
+      "id": "ZJp6h5nKSy0",
+      "shortTitle": "Qwen Image 2.1 guide",
+      "published": 1791034876,
+      "title": "Qwen Image 2.1: Handles Both Generation and Editing, Solid Results, Low VRAM, Fast Sampling",
+      "url": "https://www.youtube.com/watch?v=ZJp6h5nKSy0",
+      "cover": "tutorials/ZJp6h5nKSy0.webp",
+      "topics": [
+        "image"
+      ]
+    },
+    {
+      "id": "jBM7JPZhyqQ",
+      "shortTitle": "Long videos with MiniMax H3",
+      "published": 1790606778,
+      "title": "(Fixed)MiniMax H3 From Idea to Shippable Video v1: One Idea Becomes a Prompt, Then a Complete Video",
+      "url": "https://www.youtube.com/watch?v=jBM7JPZhyqQ",
+      "cover": "tutorials/jBM7JPZhyqQ.webp",
+      "topics": [
+        "video",
+        "practice"
+      ]
+    },
+    {
+      "id": "f4cBpgGfWd0",
+      "shortTitle": "LTX 2.5 · Video generation tests",
+      "published": 1788597670,
+      "title": "LTX 2.5: deep dive into the model, its strengths and weaknesses, and what video generation needs",
+      "url": "https://www.youtube.com/watch?v=f4cBpgGfWd0",
+      "cover": "tutorials/f4cBpgGfWd0.webp",
+      "topics": [
+        "video"
+      ]
+    },
+    {
+      "id": "67XyWWkt0Bs",
+      "shortTitle": "MiniMax H3 encyclopedia",
+      "published": 1787370723,
+      "title": "Minimax H3 Encyclopedia: Powerful Models Often Need Only the Plainest Titles",
+      "url": "https://www.youtube.com/watch?v=67XyWWkt0Bs",
+      "cover": "tutorials/67XyWWkt0Bs.webp",
+      "topics": [
+        "video",
+        "start"
+      ]
+    },
+    {
+      "id": "FapN4rPN0kA",
+      "shortTitle": "ComfyUI V9 bundle setup",
+      "published": 1785753304,
+      "title": "全新的V9版本自用ComfyUI整合包来啦！有启动器和WebUI工作台，支持龙虾Codex，可选预置模型的完整版或支持老显卡的兼容版。解压即可用，新手入门首选",
+      "url": "https://www.youtube.com/watch?v=FapN4rPN0kA",
+      "cover": "tutorials/FapN4rPN0kA.webp",
+      "topics": [
+        "start",
+        "tools"
+      ]
+    },
+    {
+      "id": "Ir4pcDIuXWQ",
+      "shortTitle": "Motion transfer with SCAIL-2",
+      "published": 1783608899,
+      "title": "SCAIL-2: motion transfer & character replacement — built for minute-long video re-rendering",
+      "url": "https://www.youtube.com/watch?v=Ir4pcDIuXWQ",
+      "cover": "tutorials/Ir4pcDIuXWQ.webp",
+      "topics": [
+        "video",
+        "practice"
+      ]
+    },
+    {
+      "id": "ZX2JWyPJV98",
+      "shortTitle": "Agent Skill · Run ComfyUI with OpenClaw",
+      "published": 1778158630,
+      "title": "让OpenClaw使用本地ComfyUI：只需聊天就能生成图片、视频、语音等，还支持导入自定义工作流",
+      "url": "https://www.youtube.com/watch?v=ZX2JWyPJV98",
+      "cover": "tutorials/ZX2JWyPJV98.webp",
+      "topics": [
+        "tools",
+        "practice"
+      ]
+    },
+    {
+      "id": "Icq6ZyZ_ivs",
+      "shortTitle": "MieNodes · Outfit swaps in dance videos",
+      "published": 1777194644,
+      "title": "ComfyUI: Generating Continuous Outfit-Swap Dance Videos in One Click with Loop Nodes",
+      "url": "https://www.youtube.com/watch?v=Icq6ZyZ_ivs",
+      "cover": "tutorials/Icq6ZyZ_ivs.webp",
+      "topics": [
+        "video",
+        "practice",
+        "tools"
+      ]
+    },
+    {
+      "id": "zOXCJEkK3hc",
+      "shortTitle": "Z-Image-Turbo for beginners",
+      "published": 1766743573,
+      "title": "Z-Image-Turbo Encyclopedia: Understand This Beginner-Friendly Image Generation Model in 20 Minutes",
+      "url": "https://www.youtube.com/watch?v=zOXCJEkK3hc",
+      "cover": "tutorials/zOXCJEkK3hc.webp",
+      "topics": [
+        "image",
+        "start"
+      ]
+    },
+    {
+      "id": "zC8CPZL3W_g",
+      "shortTitle": "Lip sync for dialogue scenes",
+      "published": 1761831168,
+      "title": "利用开源对口型模型创作口播、冷笑话、多人短剧，对比InfiniteTalk、Humo、Ovi、Sonic等",
+      "url": "https://www.youtube.com/watch?v=zC8CPZL3W_g",
+      "cover": "tutorials/zC8CPZL3W_g.webp",
+      "topics": [
+        "video",
+        "practice"
+      ]
+    }
+  ]
+};

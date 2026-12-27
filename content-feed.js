@@ -6,18 +6,26 @@
   const view = document.documentElement.dataset.view || params.get("view");
   const requested = ["minimax-h3"].includes(view) ? "tutorials" : view;
   const focusEntry = params.get("focus");
-  const feedNavType = performance.getEntriesByType?.("navigation")?.[0]?.type;
-  const skipFeedIntro = Boolean(focusEntry || (location.hash && location.hash !== "#top" && feedNavType !== "reload"));
+  const skipFeedIntro = skipOpener;
   feed.classList.toggle("skip-intro", skipFeedIntro);
   if (lab) lab.classList.toggle("skip-intro", skipFeedIntro);
   const pick = value => typeof value === "string" ? value : value?.[language] ?? "";
   const tr = (zh, en) => ({zh, en});
+  const journalDemo = name => tr(`demos/${name}-journal`, `demos/${name}-journal-en`);
   const sections = new Map(portfolio.sections.map(section => [section.id, section]));
-  const tutorials = sections.get("tutorials");
+  // The home excerpt and the first tutorial always refer to the same episode.
+  const latestTutorial = {
+    demo: tr(tutorialEditions.zh[0].demo, tutorialEditions.en[0].demo),
+    caption: tr(tutorialEditions.zh[0].caption, tutorialEditions.en[0].caption)
+  };
   const { worksPage } = portfolio;
   const comfy = sections.get("comfyui");
   const launcher = comfy.feature;
-  const app = sections.get("apps").projects[0];
+  const products = sections.get("apps").projects;
+  const app = products.find(item => item.id === "app");
+  const apps = [app, ...products.filter(item => item !== app)];
+  let selectedApp = apps.find(item => location.hash === "#feed-" + item.id
+    || (location.hash === "#content" && focusEntry === item.id)) ?? apps[0];
   // Only the isolated loopback server supplies this marker. Static pages keep the product link.
   const previewClaims = location.origin === "http://127.0.0.1:47831"
     && document.querySelector('meta[name="demo-claim"]')?.content === "/offer/";
@@ -28,36 +36,43 @@
 
   const entries = [
     {
-      id: "tutorials", title: tr("AI 视频教程", "AI video tutorials"), image: "works/h3-cats.webp",
-      short: tr("教程", "Videos"), preview: "works/h3-cats-preview.mp4",
+      id: "tutorials", title: tr("AI 视频教程", "AI video tutorials"),
+      cardTitle: tr("AI 视频教程", "AI Video Tutorials"),
+      short: tr("教程", "Videos"), homeDemo: latestTutorial.demo,
       desc: tr("在 B 站看我的视频制作、动作迁移和图像模型教程。","Watch tutorials on video production, motion transfer and image models on YouTube."),
-      caption: tr("长视频、动作迁移与图像模型百科", "Long videos, motion and image models"),
+      caption: latestTutorial.caption,
       links: [{url: portfolio.channels, label: tr("在 B 站查看全部视频", "All videos on YouTube"), primary: true}]
     },
     {
-      id: "app", short: tr("闹钟", "Alarm"), kind: "app", ...app,
-      cardTitle: tr(app.title.zh + " · 闹钟 App", "Wake Me Up · Alarm App"),
-      caption: tr("挑个喜欢的声音，叫你起床 · iOS", "An iOS alarm with character voices")
+      id: "bundle", kind: "pack", ...comfy.bundle,
+      image: "comfyui-v9-cover.jpg", thumb: "home-bundle.webp",
+      short: tr("整合包", "Bundle"),
+      title: tr("ComfyUI 整合包 V9", "ComfyUI V9 Bundle"),
+      navTitle: comfy.bundle.title,
+      homeDemo: journalDemo("bundle"),
+      caption: tr("预配置运行环境，集成常用工具与工作流", "Preconfigured environment, tools and workflows")
+    },
+    {
+      ...app, kind: "app", hidden: true,
+      cardTitle: tr(app.title.zh + " · 闹钟 App", "Wake Me Up · Alarm App")
     },
     {
       id: "launcher", ...launcher, image: "launcher-home.png", thumb: "launcher-icon.webp",
       short: tr("启动器", "Launch"),
-      caption: tr("在 Windows 上切换环境、管理插件和模型目录", "Switch environments and manage plugins and models on Windows")
+      homeDemo: journalDemo("launcher"),
+      caption: tr("管理运行环境、插件与外置模型库", "Manage environments, plugins and external model folders")
     },
     {
-      id: "skill", ...skill, short: "Agent", preview: "agent-preview.mp4",
+      id: "skill", ...skill, short: "Agent", homeDemo: journalDemo("skill"), thumb: "home-skill.webp",
       caption: tr("用自然语言运行 ComfyUI 工作流", "Run ComfyUI workflows with natural language")
     },
     {
-      id: "bundle", short: tr("整合包", "Bundle"), kind: "pack", ...comfy.bundle,
-      cardTitle: tr("ComfyUI整合包V9.0", "ComfyUI Bundle V9.0"),
-      image: "comfyui-v9-cover.jpg", thumb: "bundle-icon.svg",
-      caption: tr("版本选择、安装教程、模型库与工作流", "Editions, installation, models and workflows")
-    },
-    {
-      id: "plugins", short: tr("插件", "Nodes"), image: "plugin-workflow.png", title: tr("ComfyUI 插件", "ComfyUI custom nodes"),
+      id: "plugins", short: tr("插件", "Nodes"), image: "plugin-workflow.png", thumb: "home-plugins.webp",
+      title: tr("ComfyUI 插件", "ComfyUI custom nodes"),
+      cardTitle: tr("ComfyUI 插件", "ComfyUI Custom Nodes"),
       desc: tr("点击插件名，在 GitHub 查看安装说明和使用示例。", "Open a plugin on GitHub for installation and usage instructions."),
-      caption: tr("批量处理、图像打标与视频生成节点", "Custom nodes for batches, captioning and video generation")
+      homeDemo: journalDemo("plugins"),
+      caption: tr("视频生成、循环处理与图像打标", "Video generation, loops and image captioning")
     },
     ...portfolio.recipeSets.flatMap(guide => [
       ...(guide.hub ? [{ ...guide, guide, kind: "recipe", hidden: true, navTitle: guide.title }] : []),
@@ -67,19 +82,23 @@
       }))
     ]),
     {
+      cardTitle: tr("比一比", "Compare"),
       id: "compare", group: "experiments", kind: "compare", ...creative.get("compare"), image: "works/h3-rooftop.webp",
-      caption: tr("对比图片和视频", "Compare images and videos")
+      caption: tr("拖动滑块，对比图片或视频", "Slide to compare images or videos")
     },
     {
       id: "follow-image", group: "experiments", kind: "image-flow", ...creative.get("image-flow"),
-      caption: tr("参考图复刻", "Recreate an image")
+      cardTitle: tr("参考图复刻", "Follow This Image"),
+      caption: tr("拆解构图、光线与提示词", "Study framing, light and prompts")
     },
     {
       id: "follow-video", group: "experiments", kind: "video-flow", ...creative.get("video-flow"),
-      caption: tr("参考视频复刻", "Recreate a video")
+      cardTitle: tr("参考视频复刻", "Follow This Video"),
+      caption: tr("分析动作、停顿与剪辑节奏", "Study motion, pauses and cuts")
     },
     {
-      id: "templates", group: "experiments", ...templates, caption: tr("我的常用镜头", "My reusable shots")
+      id: "templates", group: "experiments", ...templates, caption: tr("预览常用转场与对比镜头", "Preview transitions and comparisons"),
+      cardTitle: tr("视频模板库", "Video Template Library")
     }
   ];
   const detailEntry = [worksPage, ...entries].find(entry => entry.id === requested);
@@ -129,27 +148,61 @@
   const mainProjects = entries.filter(item => !item.group && !item.hidden);
   let activeId = mainProjects.find(p => location.hash === "#feed-" + p.id)?.id
     ?? (location.hash === "#content" ? focusEntry : null) ?? "tutorials";
+  let demoAudible = false;
   const videoObserver = new IntersectionObserver(changes => {
     for (const {target, isIntersecting} of changes) {
-      if (target.isConnected && isIntersecting && !still.matches && !motionPaused) target.play().catch(() => {});
-      else target.pause();
+      if (!target.isConnected || !isIntersecting || still.matches || motionPaused) {
+        target.pause();
+        continue;
+      }
+      target.play().catch(error => {
+        if (error.name !== "NotAllowedError" || !target.isConnected || target.muted) return;
+        target.muted = true;
+        target.play().catch(() => {});
+      });
     }
   });
 
-  function projectBrowser() {
+  function projectBrowser(head) {
     const browser = element("div", "project-browser");
     const stage = link("#", "", "project-stage");
     const media = element("div", "project-media");
     media.id = "covers";
     media.setAttribute("aria-hidden", "true");
+    const sound = element("button", "demo-sound");
+    sound.type = "button";
+    head.append(sound);
+    function showSound(on) {
+      sound.title = pick(on ? tr("关闭视频声音", "Mute video") : tr("开启视频声音", "Unmute video"));
+      sound.setAttribute("aria-label", sound.title);
+      sound.replaceChildren(toolIcon({id: on ? "volume" : "muted"}));
+    }
+    sound.addEventListener("click", () => {
+      const video = media.querySelector("video");
+      if (!video) return;
+      demoAudible = video.muted;
+      if (demoAudible) stopSample?.();
+      video.muted = !demoAudible;
+      showSound(demoAudible);
+    });
     // Stack the captions in one grid cell so changing projects never moves the rail.
     const captions = mainProjects.map(entry => {
       const copy = element("div", "project-copy");
-      copy.append(element("h3", "", pick(entry.cardTitle ?? entry.title)),
+      copy.append(element("h3", "", pick(entry.title)),
         element("p", "", pick(entry.caption)));
       return copy;
     });
-    const more = element("span", "project-more", pick(tr("查看项目", "View project")));
+    const actionLabels = {
+      tutorials: tr("浏览教程", "Tutorials"),
+      bundle: tr("选版与下载", "Downloads"),
+      launcher: tr("功能与安装", "Installation"),
+      skill: tr("查看用法", "How to use"),
+      plugins: tr("浏览插件", "View nodes")
+    };
+    const more = element("span", "project-more");
+    // Reserve the widest label so the caption never reflows on project changes.
+    const labels = mainProjects.map(entry => element("span", "", pick(actionLabels[entry.id])));
+    more.append(...labels);
     const print = element("div", "project-print");
     const caption = element("div", "project-caption");
     print.append(media);
@@ -161,12 +214,13 @@
     let current = -1;
     let timer;
     const covers = mainProjects.map(entry => {
-      const cover = artwork(entry);
+      const cover = artwork(entry.homeDemo ? {...entry, image: pick(entry.homeDemo) + ".webp"} : entry);
       cover.classList.add("cover-" + entry.id);
-      if (entry.id === "app") cover.querySelector(".feed-icon").replaceWith(image("wake-alarms.jpg", "alarm-screen"));
+      cover.firstChild.loading = "eager";
       media.append(cover);
       return cover;
     });
+    const posters = covers.map(cover => cover.firstChild);
     function select(index) {
       clearTimeout(timer);
       if (index === current || (current !== -1 && !browser.isConnected)) return;
@@ -176,7 +230,7 @@
       if (oldVideo) {
         videoObserver.unobserve(oldVideo);
         oldVideo.pause();
-        oldVideo.remove();
+        oldVideo.replaceWith(posters[current]);
       }
       if (current !== -1) {
         covers[current].classList.remove("visible");
@@ -187,16 +241,26 @@
       item.setAttribute("aria-current", "true");
       const cover = covers[index];
       cover.classList.add("visible");
-      cover.firstChild.loading = "eager";
       stage.setAttribute("href", item.getAttribute("href"));
+      labels.forEach((label, i) => label.classList.toggle("visible", i === index));
       captions.forEach((copy, i) => copy.classList.toggle("visible", i === index));
-      if (entry.preview && !still.matches) {
+      const preview = entry.homeDemo ? pick(entry.homeDemo) + ".mp4" : entry.preview;
+      sound.hidden = !entry.homeDemo || still.matches;
+      const audible = demoAudible && !sound.hidden;
+      showSound(audible);
+      if (preview && !still.matches) {
         const clip = element("video");
-        clip.muted = clip.defaultMuted = clip.loop = clip.playsInline = true;
+        clip.loop = clip.playsInline = true;
+        clip.muted = clip.defaultMuted = !audible;
+        clip.addEventListener("volumechange", () => {
+          if (!clip.isConnected || sound.hidden) return;
+          demoAudible = !clip.muted;
+          showSound(demoAudible);
+        });
         clip.preload = "none";
-        clip.poster = "assets/" + entry.image;
-        clip.src = "assets/" + entry.preview;
-        cover.append(clip);
+        clip.poster = cover.firstChild.getAttribute("src");
+        clip.src = "assets/" + preview;
+        posters[index].replaceWith(clip);
         videoObserver.observe(clip);
       }
       if (rail.scrollWidth > rail.clientWidth) {
@@ -204,22 +268,27 @@
       }
     }
 
+    const stills = {
+      tutorials: pick(latestTutorial.demo) + ".webp", bundle: "demos/bundle-print.webp",
+      launcher: pick(journalDemo("launcher")) + ".webp",
+      skill: "agent-poster.webp", plugins: pick(journalDemo("plugins")) + ".webp"
+    };
     mainProjects.forEach((entry, index) => {
       // Return links always bring the whole preview into view, including on phones.
       const anchor = element("span", "project-anchor");
       anchor.id = "feed-" + entry.id;
       browser.prepend(anchor);
-      const direct = entry.links?.find(link => link.directFromCard);
-      const item = link(direct?.url ?? detailUrl(entry.id), "", "project-option");
+      const item = link(detailUrl(entry.id), "", "project-option");
       item.id = "open-" + entry.id;
       const label = pick(entry.cardTitle ?? entry.title);
       item.setAttribute("aria-label", label);
       const thumb = element("span", "project-thumb thumb-" + entry.id);
-      thumb.append(image(entry.thumb ?? entry.icon ?? entry.image));
+      thumb.append(image(stills[entry.id]));
       item.append(thumb, element("span", "full-name", label), element("span", "short-name", pick(entry.short)));
       rail.append(item);
       item.addEventListener("pointerenter", event => {
-        if (event.pointerType === "mouse") timer = setTimeout(() => select(index), 75);
+        // Skip cards crossed in passing, but respond as soon as the pointer settles.
+        if (event.pointerType === "mouse") timer = setTimeout(() => select(index), 40);
       });
       item.addEventListener("pointerleave", () => clearTimeout(timer));
       let touch = false;
@@ -275,11 +344,8 @@
   }
 
   const iconPaths = {
-    compare: "M12 2v20M9 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M15 5h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4M3 16l4-4 2 2M15 12l2-2 4 4",
-    "follow-image": "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 17l5-5 4 4 4-5 5 6M11 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0",
-    "follow-video": "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM10 8l6 4-6 4z",
-    templates: "M3 4h18v6H3zM3 14h6v6H3zM13 14h8v6h-8z",
-    "scail-2": "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM10 8l6 4-6 4zM3 20h18"
+    volume: "M3 9h4l5-4v14l-5-4H3z M16 9a5 5 0 0 1 0 6 M19 6a9 9 0 0 1 0 12",
+    muted: "M3 9h4l5-4v14l-5-4H3z M16 9l6 6m0-6-6 6",
   };
   function toolIcon(entry) {
     const icon = element("span", "tool-icon");
@@ -299,47 +365,262 @@
     row.id = "feed-" + entry.id;
     const main = link(detailUrl(entry.id), "", "project-link");
     main.id = "open-" + entry.id;
-    main.append(toolIcon(entry));
     const copy = element("div", "project-copy");
-    const heading = element("h3", "", pick(entry.cardTitle ?? entry.title));
-    copy.append(heading, element("p", "", pick(entry.caption)));
+    copy.append(element("h3", "", pick(entry.cardTitle ?? entry.title)),
+      element("p", "", pick(entry.caption)));
     main.append(copy);
     row.append(main);
     return row;
   }
 
+  function resourceIndex() {
+    const nav = element("nav", "resource-index");
+    nav.id = "comfy-resources";
+    nav.setAttribute("aria-labelledby", "resource-index-heading");
+    const heading = element("h3", "", pick(tr("ComfyUI 配套资源", "ComfyUI Resources")));
+    heading.id = "resource-index-heading";
+    nav.append(heading);
+    const categories = [
+      ["downloads", "整合包下载", "Get bundle"],
+      ["models-download", "模型库", "Models"],
+      ["workflow-download", "工作流", "Workflows"],
+      ["prompts", "提示词", "Prompts"],
+      ["platform-mirrors", "云端镜像", "Cloud Images"]
+    ];
+    for (const [id, zh, en] of categories) {
+      const item = link("resources.html#" + id, tr(zh, en), "resource-link");
+      if (id === "downloads") item.id = "download-bundle";
+      nav.append(item);
+    }
+    return nav;
+  }
+
+  let stopSample;
+  function voiceSample(slide) {
+    const button = element("button", "listen-sample");
+    button.type = "button";
+    const label = element("span");
+    const wave = element("span", "sample-wave");
+    wave.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 5; i++) wave.append(element("i"));
+    button.append(wave, label);
+    const clip = element("audio", "sample-audio");
+    clip.preload = "none";
+    clip.setAttribute("aria-label", pick(tr("桃夭的声音", "Taoyao’s voice")));
+    const line = element("span", "sample-line");
+    const speak = [
+      tr("有句话一直想告诉你。", "I’ve been meaning to tell you…"),
+      tr("今天最想分享的好事……", "The best part of today…"),
+      tr("就是遇见你。", "was meeting you.")
+    ].map(pick);
+    clip.addEventListener("timeupdate", () => {
+      const text = speak[clip.currentTime < 2.78 ? 0 : clip.currentTime < 4.53 ? 1 : 2];
+      if (line.textContent !== text) line.textContent = text;
+    });
+    const controls = element("div", "voice-preview");
+    controls.append(clip, line, button);
+    function setPlaying(on) {
+      slide.classList.toggle("is-listening", on);
+      button.setAttribute("aria-pressed", String(on));
+      label.textContent = pick(on ? tr("停止试听", "Stop") : tr("试听桃夭", "Hear Taoyao"));
+      rotation?.sync();
+    }
+    function stop() {
+      clip.pause();
+      setPlaying(false);
+    }
+    stopSample = stop;
+    setPlaying(false);
+    button.addEventListener("click", () => {
+      if (slide.classList.contains("is-listening")) return stop();
+      if (demoAudible) {
+        demoAudible = false;
+        const demo = document.querySelector("#covers video");
+        if (demo) demo.muted = true;
+      }
+      if (!clip.src) clip.src = "assets/demos/taoyao.m4a";
+      clip.currentTime = 0;
+      line.textContent = speak[0];
+      setPlaying(true);
+      clip.play().catch(error => {
+        if (error.name === "AbortError") return;
+        stop();
+        label.textContent = pick(tr("重新试听", "Retry"));
+      });
+    });
+    clip.addEventListener("ended", stop);
+    clip.addEventListener("error", stop);
+    return controls;
+  }
+
+  let rotation;
+  function appShelf() {
+    const shelf = element("section", "app-shelf");
+    shelf.id = "apps";
+    shelf.setAttribute("aria-labelledby", "apps-heading");
+    const head = element("div", "project-head");
+    const title = element("h2", "", pick(tr("我做的APP", "Apps I Made")));
+    title.id = "apps-heading";
+    const choices = element("div", "app-choices");
+    choices.setAttribute("role", "group");
+    choices.setAttribute("aria-labelledby", title.id);
+    const display = element("div", "app-slides");
+    display.id = "app-display";
+    head.append(title, choices);
+    shelf.append(head, display);
+    const controls = apps.map(product => {
+      const anchor = element("span", "app-anchor");
+      anchor.id = "feed-" + product.id;
+      shelf.prepend(anchor);
+      const button = element("button", "app-choice");
+      button.type = "button";
+      button.setAttribute("aria-controls", display.id);
+      const name = product === app ? tr("叫我起床", "Wake Me Up") : product.title;
+      const label = element("span", "", pick(name));
+      button.append(image(product.icon), label);
+      button.addEventListener("click", () => {
+        show(product);
+        rotation?.sync();
+      });
+      choices.append(button);
+      return button;
+    });
+    const slides = apps.map(product => {
+      const slide = element("div", "app-display");
+      slide.setAttribute("role", "group");
+      slide.setAttribute("aria-label", [pick(product.title), pick(product.purpose)].filter(Boolean).join(" · "));
+      const preview = element("div", "app-screens");
+      if (product.image) preview.append(image(product.image, "app-portrait"));
+      for (const screen of product.screens) {
+        if (screen.lightPreview) {
+          const phone = element("span", "app-phone light-preview");
+          phone.append(image(pick(screen)));
+          preview.append(phone);
+        } else {
+          preview.append(image(pick(screen), "app-phone"));
+        }
+      }
+      const copy = element("div", "app-copy");
+      const heading = element("h3", "", pick(product.headline));
+      const actions = element("div", "app-links");
+      if (product === app) {
+        const details = link(detailUrl(product.id), tr("兑换永久权益", "Lifetime access"), "app-details");
+        details.id = "open-app";
+        preview.append(voiceSample(slide));
+        actions.append(details);
+      }
+      const store = link(product.links.find(item => item.primary).url,
+        tr("App Store", "App Store (China)"), "app-store");
+      if (product !== app) store.id = "open-" + product.id;
+      if (product === app) actions.insertBefore(store, actions.lastChild);
+      else actions.prepend(store);
+      copy.append(heading, element("p", "", pick(product.summary)), actions);
+      slide.append(copy, preview);
+      display.append(slide);
+      return slide;
+    });
+    function show(product) {
+      if (product !== selectedApp) stopSample?.();
+      selectedApp = product;
+      slides.forEach((slide, i) => {
+        slide.inert = product !== apps[i];
+        controls[i].setAttribute("aria-pressed", String(!slide.inert));
+      });
+    }
+    let touchStart;
+    display.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "touch" || !event.isPrimary || !event.target.closest(".app-screens")) return;
+      if (event.target.closest(".voice-preview")) return;
+      touchStart = event;
+      display.setPointerCapture(event.pointerId);
+    });
+    display.addEventListener("pointercancel", () => { touchStart = null; });
+    display.addEventListener("pointerup", event => {
+      if (touchStart?.pointerId !== event.pointerId) return;
+      const dx = event.clientX - touchStart.clientX;
+      touchStart = null;
+      if (Math.abs(dx) < 42) return;
+      show(apps[(apps.indexOf(selectedApp) - Math.sign(dx) + apps.length) % apps.length]);
+      rotation?.sync();
+    });
+    show(selectedApp);
+    const stopAway = () => { if (document.hidden) stopSample?.(); };
+    const sampleObserver = new IntersectionObserver(([change]) => {
+      if (!change.isIntersecting) stopSample?.();
+    });
+    sampleObserver.observe(display);
+    document.addEventListener("visibilitychange", stopAway);
+    function disposeSample() {
+      sampleObserver.disconnect();
+      document.removeEventListener("visibilitychange", stopAway);
+      stopSample?.();
+      stopSample = null;
+    }
+    if (still.matches || apps.length < 2) {
+      display.setAttribute("aria-live", "polite");
+      rotation = {sync() {}, dispose: disposeSample};
+      return shelf;
+    }
+
+    let timer;
+    let visible = false;
+    let hovering = false;
+    function syncRotation() {
+      clearTimeout(timer);
+      const paused = !visible || hovering || document.hidden || shelf.matches(":focus-within") || shelf.querySelector(".is-listening");
+      display.setAttribute("aria-live", paused ? "polite" : "off");
+      if (paused) return;
+      timer = setTimeout(() => {
+        show(apps[(apps.indexOf(selectedApp) + 1) % apps.length]);
+        syncRotation();
+      }, 12000);
+    }
+    display.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") {
+        hovering = true;
+        syncRotation();
+      }
+    });
+    display.addEventListener("pointerleave", () => {
+      hovering = false;
+      syncRotation();
+    });
+    shelf.addEventListener("focusin", syncRotation);
+    shelf.addEventListener("focusout", () => queueMicrotask(syncRotation));
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.5;
+      syncRotation();
+    }, {threshold: 0.5});
+    observer.observe(display);
+    document.addEventListener("visibilitychange", syncRotation);
+    rotation = {
+      sync: syncRotation,
+      dispose() {
+        disposeSample();
+        clearTimeout(timer);
+        observer.disconnect();
+        document.removeEventListener("visibilitychange", syncRotation);
+      }
+    };
+    syncRotation();
+    return shelf;
+  }
+
   function projectIndex() {
     const root = document.createDocumentFragment();
     const head = element("div", "project-head");
-    const title = element("h2", "", pick(tr("我的项目", "My projects")));
+    const title = element("h2", "", pick(tr("我的 AI 教程与工具", "My AI Tutorials & Tools")));
     head.append(title);
-    if (!still.matches) {
-      const toggle = element("button", "motion-control");
-      toggle.type = "button";
-      function updateLabel() {
-        toggle.textContent = pick(motionPaused ? tr("继续播放", "Resume motion") : tr("暂停动态", "Pause motion"));
-        document.documentElement.classList.toggle("motion-paused", motionPaused);
-      }
-      toggle.addEventListener("click", () => {
-        motionPaused = !motionPaused;
-        updateLabel();
-        const clip = feed.querySelector("#covers video");
-        if (motionPaused) clip?.pause();
-        else clip?.play().catch(() => {});
-      });
-      updateLabel();
-      head.append(toggle);
-    }
     const projects = element("section");
     title.id = "projects-heading";
     projects.setAttribute("aria-labelledby", title.id);
-    projects.append(head, projectBrowser());
+    projects.append(head, projectBrowser(head), resourceIndex());
     const labHead = element("div", "project-head");
-    const labTitle = element("h2", "", pick(tr("创作实验", "Creative lab")));
+    const labTitle = element("h2", "", pick(tr("创作实验", "Creative Lab")));
     labTitle.id = "lab-heading";
-    labHead.append(labTitle, element("small", "", pick(tr("自用中 · 暂未公开", "Personal use · Unreleased"))));
+    labHead.append(labTitle, element("small", "", pick(tr("工具自用中 · 可看演示", "Personal tools · Demos available"))));
     lab.replaceChildren(labHead);
-    root.append(projects);
+    root.append(projects, appShelf());
     const block = element("div", "project-grid");
     for (const entry of entries.filter(item => item.group === "experiments")) block.append(experimentLink(entry));
     lab.append(block);
@@ -347,7 +628,7 @@
   }
 
   const description = document.querySelector('meta[name="description"]');
-  const homepageDescription = tr(description.content, "AI video tutorials, the Wake Me Up iOS voice alarm, ComfyUI tools and creative experiments by SweetValberry.");
+  const homepageDescription = tr(description.content, "AI video tutorials, ComfyUI tools and resources, and two iOS apps by SweetValberry: PurrTime and Wake Me Up.");
   const detailUrl = id => document.documentElement.hasAttribute("data-static")
     ? encodeURIComponent(id) + "/"
     : "index.html?view=" + encodeURIComponent(id);
@@ -419,84 +700,66 @@
     return player("works/" + pick(portfolio.heroMedia), "works/h3-cats.webp", portfolio.labels.heroTitle);
   }
 
-  function tutorialIndex(container, entry) {
-    const highlights = section(tr("精选教程", "Featured tutorials"), "tutorial-grid");
-    const featured = [
-      {
-        src: "works/h3-cats.webp",
-        title: tr("MiniMax H3 长视频制作", "Long videos with MiniMax H3"),
-        pos: "45%",
-        url: { zh: "https://www.bilibili.com/video/BV1YKhb6SEqt/", en: "https://www.youtube.com/watch?v=jBM7JPZhyqQ" }
-      },
-      {
-        src: "works/scail-gesture.webp",
-        title: tr("SCAIL-2 动作迁移", "Motion transfer with SCAIL-2"),
-        pos: "26%",
-        url: { zh: "https://www.bilibili.com/video/BV1eGM36VEKd/", en: "https://www.youtube.com/watch?v=Ir4pcDIuXWQ" }
-      },
-      {
-        src: "works/qwen-window.webp",
-        title: tr("Qwen Image 2.1 百科", "Qwen Image 2.1 guide"),
-        pos: "28%",
-        url: { zh: "https://www.bilibili.com/video/BV1shaz6TEQh", en: "https://www.youtube.com/watch?v=ZJp6h5nKSy0" }
-      },
-      {
-        src: "works/flux3-bookstore.webp",
-        title: tr("FLUX.3 Klein 百科", "FLUX.3 Klein guide"),
-        pos: "18%",
-        url: { zh: "https://www.bilibili.com/video/BV1ncnZ6nEvZ", en: "https://www.youtube.com/watch?v=mmKyhpA_3kA" }
-      },
-      {
-        src: "works/h3-rooftop.webp",
-        title: tr("MiniMax H3 Image 百科", "MiniMax H3 Image guide"),
-        pos: "45%",
-        url: { zh: "https://www.bilibili.com/video/BV1xty6zHEtA", en: "https://www.youtube.com/watch?v=61b_Es9ToqQ" }
-      },
-      {
-        src: "works/h3-speed-pika.webp",
-        title: tr("Pika 6 步加速实测", "Pika 6-step LoRA test"),
-        pos: "42%",
-        url: { zh: "https://www.bilibili.com/video/BV1AsxD6JEJJ", en: "https://www.youtube.com/watch?v=NgwWu4gIXeo" }
-      },
-      {
-        src: "works/relayvsr-2x.webp",
-        title: tr("RelayVSR 视频放大横评", "RelayVSR video upscaling"),
-        pos: "24%",
-        url: { zh: "https://www.bilibili.com/video/BV1sDWu6YEY3", en: "https://www.youtube.com/watch?v=jglJJOo88kc" }
-      },
-      {
-        src: "works/h3-desk.webp",
-        title: tr("MiniMax H3 百科全书", "MiniMax H3 encyclopedia"),
-        pos: "50%",
-        url: { zh: "https://www.bilibili.com/video/BV19K8F6PEzN/", en: "https://www.youtube.com/watch?v=67XyWWkt0Bs" }
-      },
-      {
-        src: "comfyui-v9-cover.jpg",
-        title: tr("ComfyUI V9 整合包安装与使用", "ComfyUI V9 bundle setup"),
-        pos: "40%",
-        url: { zh: "https://www.bilibili.com/video/BV1TFM96HEQR/", en: "https://www.youtube.com/watch?v=FapN4rPN0kA" }
-      }
-    ];
-    for (const item of featured) {
+  let tutorialTopic = "all";
+  function tutorialIndex(container) {
+    const channel = link(portfolio.channels, tr("去 B 站看全部视频", "All videos on YouTube"), "project-more tutorial-channel-cta");
+    const head = document.querySelector("#entry-title");
+    head.parentNode.querySelector(".tutorial-channel-cta")?.remove();
+    head.after(channel);
+
+    const topics = {
+      all: tr("全部", "All"),
+      video: tr("视频生成", "Video"),
+      image: tr("图像生成", "Images"),
+      practice: tr("创作实战", "Hands-on projects"),
+      tools: tr("工具与插件", "Tools & plugins"),
+      start: tr("新手入门", "Getting started")
+    };
+    const compact = {video: tr("视频", "Video"), image: tr("图像", "Images"),
+      practice: tr("实战", "Projects"), tools: tr("工具", "Tools"), start: tr("入门", "Basics")};
+    const filters = element("div", "tutorial-filters");
+    filters.setAttribute("role", "group");
+    filters.setAttribute("aria-label", pick(tr("按主题筛选教程", "Filter tutorials by topic")));
+    const grid = element("div", "tutorial-grid");
+    container.append(filters, grid);
+
+    const episodes = tutorialEditions[language];
+    const cards = episodes.map((item, index) => {
       const card = link(item.url, "", "tutorial-card");
-      const cover = image(item.src);
-      cover.loading = "eager";
-      cover.style.objectPosition = "50% " + item.pos;
-      card.append(cover, element("h3", "", pick(item.title)));
-      highlights.append(card);
+      card.title = item.title;
+      const cover = image(item.cover);
+      if (index < 6) cover.loading = "eager";
+      const text = element("div", "tutorial-copy");
+      const title = (item.shortTitle || item.title).replaceAll(" · ", "\u00a0· ");
+      text.append(element("h2", "", title));
+      if (!index) card.append(element("span", "tutorial-sticker", pick(tr("最新", "Latest"))));
+      card.append(cover, text);
+      grid.append(card);
+      return card;
+    });
+
+    function display() {
+      for (const button of filters.children) {
+        button.setAttribute("aria-pressed", String(button.dataset.topic === tutorialTopic));
+      }
+      cards.forEach((card, i) => {
+        card.hidden = tutorialTopic !== "all" && !episodes[i].topics?.includes(tutorialTopic);
+      });
     }
-
-    const ctaCard = link(portfolio.channels, "", "tutorial-channel-cta");
-    const ctaCopy = element("div", "tutorial-cta-copy");
-    ctaCopy.append(
-      element("span", "tutorial-cta-kicker", pick(tr("BILIBILI · 完整教程频道", "YOUTUBE · FULL TUTORIALS"))),
-      element("strong", "", pick(tr("去 B 站查看全部教程", "Browse all tutorials on YouTube"))),
-      element("p", "", pick(tr("持续更新 ComfyUI 工作流、视频生成实测与长视频制作拆解。", "More ComfyUI workflows, model tests, and step-by-step filmmaking breakdowns.")))
-    );
-    const ctaBtn = element("span", "tutorial-cta-pill", pick(tr("前往 B 站频道 ↗", "Open YouTube ↗")));
-    ctaCard.append(ctaCopy, ctaBtn);
-
-    container.append(highlights, ctaCard);
+    for (const [key, label] of Object.entries(topics)) {
+      const button = element("button");
+      button.type = "button";
+      button.dataset.topic = key;
+      button.setAttribute("aria-label", pick(label));
+      button.append(element("span", "topic-full", pick(label)), element("span", "topic-small", pick(compact[key] || label)));
+      button.addEventListener("click", () => {
+        if (tutorialTopic === key) return;
+        tutorialTopic = key;
+        display();
+      });
+      filters.append(button);
+    }
+    display();
   }
 
   function pluginDirectory(container) {
@@ -516,7 +779,9 @@
       zh: {title: clip.workTitle.zh, sub: set.status.zh},
       en: {title: clip.workTitle.en, sub: set.status.en}
     })));
-    return [...recipes, ...SHOWCASE_ITEMS];
+    // Keep direct recipe links usable for pieces removed from both galleries.
+    const unlisted = new Set(["h3-paddy", "h3-ink", "h3-moon"]);
+    return [...SHOWCASE_ITEMS, ...recipes].filter(item => !unlisted.has(item.recipeId));
   }
 
   function workDirectory(container) {
@@ -1702,11 +1967,59 @@
     preview.before(redemption);
   }
 
+  function bundlePage(container, entry) {
+    const overview = element("div", "pack-overview");
+    const demo = element("video", "pack-video");
+    demo.controls = demo.playsInline = true;
+    demo.preload = "none";
+    const source = "assets/" + pick(entry.homeDemo);
+    demo.src = source + ".mp4";
+    demo.poster = source + ".webp";
+    demo.setAttribute("aria-label", pick(tr("整合包内容演示", "Bundle tour")));
+    const versions = section(tr("我该选哪个版本？", "Which build should I use?"), "pack-versions");
+    for (const [name, note] of [
+      ["CU130", tr("NVIDIA GTX 16 系列、RTX 20 至 50 系列。", "NVIDIA GTX 16 or RTX 20 through 50 series.")],
+      ["CU126", tr("更早的 NVIDIA 显卡，选兼容版 Base。", "For older NVIDIA cards, choose the Base build.")],
+    ]) {
+      const row = element("p");
+      row.append(element("strong", "", name), pick(note));
+      versions.append(row);
+    }
+    versions.append(element("p", "pack-models", pick(tr(
+      "已有模型就选 Base（不含模型）。想直接试用预装工作流，选含模型的 CU130 Large。",
+      "Choose Base if you have your own models. CU130 Large includes models for the ready-to-run workflows."
+    ))));
+    overview.append(demo, versions);
+    const download = section(tr("下载整合包 V9", "Download the V9 bundle"), "pack-download");
+    download.append(element("p", "", pick(tr("任选一个网盘，下载对应版本的压缩包。仅供学习使用。", "Choose either drive and download your build. For learning purposes only."))),
+      actions(entry.downloads));
+    const launch = section(tr("第一次启动", "First launch"), "pack-launch");
+    const steps = element("ol");
+    const extract = element("li");
+    extract.append(pick(tr("完整解压压缩包，双击包内的 ", "Extract the entire archive and double-click ")),
+      element("code", "", "ComfyUI启动器.exe"), pick(tr("。", ".")));
+    steps.append(extract, element("li", "", pick(tr(
+      "在启动器的「启动与更新」页，点击右侧的启动按钮。看到「正常运行」后，打开 ComfyUI。",
+      "In 启动与更新 (Launch & update), click the start button on the right. Open ComfyUI when the status reads 正常运行 (Running)."
+    ))));
+    const workflow = element("li");
+    workflow.append(pick(tr("Large 版可在 ComfyUI 侧栏的「开箱即用」中打开工作流，点击「运行」。Base 版请先按", "On Large, open a workflow under 开箱即用 in the ComfyUI sidebar and click Run. On Base, use the ")),
+      link(entry.modelList, tr("模型清单", "model checklist"), "pack-link"),
+      pick(tr("备齐所需模型。", " to add the required models first.")));
+    steps.append(workflow);
+    launch.append(steps, actions([
+      {url: entry.setupVideo, label: tr("看安装演示", "Watch setup")},
+      {url: entry.troubleshooting, label: tr("启动问题排查", "Troubleshooting")},
+      {url: "resources.html#bundle-ready", label: tr("查看预装工作流", "Included workflows")}
+    ]));
+    container.append(overview, download, launch);
+  }
+
   function renderContent(container, entry) {
     if (entry.kind === "recipe") return recipeHub(container);
     if (entry.kind === "recipe-page") return recipePage(container, entry);
     switch (entry.id) {
-      case "tutorials": return tutorialIndex(container, entry);
+      case "tutorials": return tutorialIndex(container);
       case "skill": return skillGuide(container, entry);
       case "plugins": return pluginDirectory(container);
       case "works": return workDirectory(container);
@@ -1721,17 +2034,16 @@
             tr("下载独立启动器后，在「当前环境」里核对 ComfyUI 根目录和 Python 路径。使用 V9 整合包时，可以直接用包内的启动器。", "Check the ComfyUI root folder and Python path under Current environment. The V9 bundle already includes the launcher.")),
           interfacePreview("launcher-home.png", tr("启动器 v1.1.2 的当前环境、启动选项和快捷目录", "Launcher v1.1.2 showing environment, launch options and folder shortcuts")));
         return;
-      case "bundle":
+      case "bundle": return bundlePage(container, entry);
       case "app":
-        if (entry.id === "app" && previewClaims) {
+        if (previewClaims) {
           const demo = example(tr("本地领码演示", "Local redemption demo"),
             tr("月卡和永久权益各可领取一次。演示使用虚构码，不能在 App Store 兑换。",
               "Try one monthly and one lifetime code per account. Demo codes cannot be redeemed."));
           demo.append(link("/offer/?lang=" + language, tr("体验领取流程", "Try a demo claim"), "related-link"));
           container.append(demo);
         }
-        if (entry.id === "app") appPreview(container, entry);
-        else container.append(actions(entry.links), artwork(entry));
+        appPreview(container, entry);
         return;
     }
   }
@@ -1817,6 +2129,8 @@
       description.content = pick(homepageDescription);
       videoObserver.disconnect();
       for (const video of feed.querySelectorAll("video")) video.pause();
+      rotation?.dispose();
+      rotation = null;
       feed.replaceChildren(projectIndex());
     }
   }
@@ -1834,10 +2148,10 @@
     still.addEventListener("change", render);
     window.addEventListener("hashchange", () => {
       const match = mainProjects.find(p => location.hash === "#feed-" + p.id);
-      if (match) {
-        activeId = match.id;
-        render();
-      }
+      const product = apps.find(item => location.hash === "#feed-" + item.id);
+      if (product) selectedApp = product;
+      if (match) activeId = match.id;
+      if (match || product) render();
     });
     if (focusEntry && location.hash === "#content") {
       document.getElementById("open-" + focusEntry)?.focus({preventScroll: true});
