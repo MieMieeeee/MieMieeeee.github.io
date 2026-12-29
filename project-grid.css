@@ -458,16 +458,8 @@ html:not(.detail-view) .bar { width: var(--home-width); padding-block: 9px 0; }
   #showcase .work-card { transition: transform .26s var(--ease), box-shadow .26s var(--ease); }
   #showcase .work-card:is(:hover,:focus-visible) { transform: rotate(0deg) translateY(-4px); box-shadow: var(--lift-shadow); }
 }
-.work-image .work-badge { display: none; }
-.work-video .work-badge {
-  top: auto; right: auto; bottom: 9px; left: 9px; padding: 0;
-  width: 25px; height: 25px; border: 0; border-radius: 50%;
-  display: grid; place-items: center; font-size: 0; background: #141923b3;
-}
-.work-video .work-badge::after {
-  content: ""; margin-left: 2px; border: solid transparent;
-  border-width: 5px 0 5px 8px; border-left-color: white;
-}
+/* Leave the top edge clear for the tape on featured prints. */
+#showcase .work-badge { top: 13px; }
 .gal-btn svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .gallery-controls .gal-btn { width: 28px; height: 28px; border-radius: 6px; position: relative; }
 .gallery-controls .gal-btn:hover { transform: none; }
@@ -532,7 +524,6 @@ html:not(.detail-view) .bar { width: var(--home-width); padding-block: 9px 0; }
   #experiments { padding-bottom: 24px; }
   .demo-sound .tool-icon { height: 27px; }
   #showcase .work-card { padding: 6px 6px 0; }
-  #showcase .work-video .work-badge { left: 5px; bottom: 5px; width: 21px; height: 21px; }
   #projects-heading, #showcase-heading, #lab-heading,
   .project-head h2, #showcase .sec-head h2 { font-size: 19px; }
 }

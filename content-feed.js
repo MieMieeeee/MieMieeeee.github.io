@@ -77,7 +77,8 @@
     ...portfolio.recipeSets.flatMap(guide => [
       ...(guide.hub ? [{ ...guide, guide, kind: "recipe", hidden: true, navTitle: guide.title }] : []),
       ...guide.clips.map(clip => ({
-        id: clip.pageId, guide, clip, hidden: true, parentId: guide.id, kind: "recipe-page",
+        id: clip.pageId, clip, hidden: true, parentId: guide.id, kind: "recipe-page",
+        guide: clip.instructions ? {...guide, ...clip.instructions, intro: clip.desc} : guide,
         title: clip.pageTitle, desc: clip.desc, status: guide.status, navTitle: clip.workTitle
       }))
     ]),
@@ -89,19 +90,19 @@
     {
       id: "follow-image", group: "experiments", kind: "image-flow", ...creative.get("image-flow"),
       cardTitle: tr("参考图复刻", "Follow This Image"),
-      caption: tr("拆解构图、光线与提示词", "Study framing, light and prompts")
+      caption: tr("对照原图和生成结果", "Compare the reference and result")
     },
     {
       id: "follow-video", group: "experiments", kind: "video-flow", ...creative.get("video-flow"),
       cardTitle: tr("参考视频复刻", "Follow This Video"),
-      caption: tr("分析动作、停顿与剪辑节奏", "Study motion, pauses and cuts")
+      caption: tr("同步对比两段手势舞", "Compare two dances in sync")
     },
     {
       id: "templates", group: "experiments", ...templates, caption: tr("预览常用转场与对比镜头", "Preview transitions and comparisons"),
       cardTitle: tr("视频模板库", "Video Template Library")
     }
   ];
-  const detailEntry = [worksPage, ...entries].find(entry => entry.id === requested);
+  let detailEntry = [worksPage, ...entries].find(entry => entry.id === requested);
   document.documentElement.classList.toggle("detail-view", Boolean(detailEntry));
   document.getElementById("resource-styles").media = detailEntry ? "all" : "not all";
 
@@ -696,10 +697,6 @@
     return video;
   }
 
-  function clipPlayer() {
-    return player("works/" + pick(portfolio.heroMedia), "works/h3-cats.webp", portfolio.labels.heroTitle);
-  }
-
   let tutorialTopic = "all";
   function tutorialIndex(container) {
     const channel = link(portfolio.channels, tr("去 B 站看全部视频", "All videos on YouTube"), "project-more tutorial-channel-cta");
@@ -780,7 +777,7 @@
       en: {title: clip.workTitle.en, sub: set.status.en}
     })));
     // Keep direct recipe links usable for pieces removed from both galleries.
-    const unlisted = new Set(["h3-paddy", "h3-ink", "h3-moon"]);
+    const unlisted = new Set(["h3-ink"]);
     return [...SHOWCASE_ITEMS, ...recipes].filter(item => !unlisted.has(item.recipeId));
   }
 
@@ -797,7 +794,7 @@
     function select(type) {
       for (const btn of controls.children) btn.setAttribute("aria-pressed", String(btn.dataset.type === type));
       const items = itemsFor(type);
-      grid.replaceChildren(...items.map(item => buildWorkCard(item, false)));
+      grid.replaceChildren(...items.map(item => buildWorkCard(item, false, {showRecipeLabel: false})));
     }
     for (const [type, name] of filters) {
       const button = element("button", "", pick(name));
@@ -849,30 +846,42 @@
     container.append(canvas, label);
   }
 
-  function referenceStudy(container, isVideo) {
-    const figure = element("figure", "reference-study");
-    const note = element("figcaption", "", pick(tr("参考示例选自我的 MiniMax H3 作品，仅用于讲解。", "A reference from my portfolio, shown here to illustrate what to look for.")));
-    if (isVideo) {
-      figure.append(clipPlayer(), note);
-      container.append(figure,
-        example(tr("先看动作，再看节奏", "Read the movement"),
-          tr("把进度条拉回开头，留意两只猫的视线和手部动作。再看第二遍，试着找出动作停顿和镜头切换的时刻。", "Start with the cats’ eyes and paws. Replay the clip and mark the pauses and cuts.")),
-        actions([{label: tr("看《职场双猫》制作流程", "Making Office Cats"), url: portfolio.cats, primary: true}]));
-      return;
+  function videoStudy(container) {
+    const study = element("div", "video-study");
+    const row = element("div", "recipe-trio recipe-pair");
+    const original = tr("原视频", "Original video");
+    const generated = tr("生成结果", "Generated video");
+    const driver = recipeVideo("recipe-input-video", "follow-video-original.mp4", "follow-video-original.webp", original);
+    const result = recipeVideo("recipe-result-video", "follow-video-result.mp4", "follow-video-result.webp", generated);
+    row.append(playableTile(driver, original), element("span", "recipe-operator", "→"), playableTile(result, generated));
+    const tools = element("div", "recipe-tools");
+    tools.append(comparisonControls(row, result, driver));
+    study.append(row, tools);
+    container.append(study);
+  }
+
+  function imageStudy(container) {
+    const pair = element("div", "portrait-pair");
+    const photos = [
+      ["original", 720, tr("原图", "Original"), tr("穿粉色开衫的女孩把纸袋递向镜头", "A woman in a pink cardigan offers a paper bag to the camera")],
+      ["result", 832, tr("生成结果", "Generated image"), tr("女孩双手捧着纸袋，身后是红色出租车", "She holds the bag against her chest with a red taxi behind her")]
+    ];
+    for (const [key, width, label, alt] of photos) {
+      const photo = image("follow-image-" + key + ".webp");
+      photo.alt = pick(alt);
+      photo.width = width;
+      photo.height = 1280;
+      photo.loading = "eager";
+      const frame = element("span", "recipe-shot-frame");
+      frame.append(photo);
+      const button = element("button", "portrait-print");
+      button.type = "button";
+      button.title = pick(tr("点击放大", "Click to enlarge"));
+      button.append(frame, element("span", "portrait-label", pick(label)));
+      button.addEventListener("click", () => enlargeShot(frame, label));
+      pair.append(button);
     }
-    const work = SHOWCASE_ITEMS.find(item => item.image === "assets/works/h3-rooftop.webp");
-    const stillImage = image("works/h3-rooftop.webp");
-    stillImage.alt = pick(tr("白床单之间，夕阳落在远处的楼顶上方", "The setting sun framed by two white sheets above the city"));
-    figure.append(stillImage, note);
-    container.append(figure,
-      example(tr("先看位置，再看光线", "Read the composition"),
-        tr("左边的大块床单和右边的人物把视线引向中间的落日。再看背光下的白布，靠近太阳的边缘透着暖色，阴影里则偏蓝。", "The sheet on the left and the figure on the right frame the sun. Notice the warm backlight along the fabric and the cool blue shadows.")));
-    if (work) {
-      const prompt = element("button", "btn-ink", pick(tr("查看原图与提示词", "View image and prompt")));
-      prompt.type = "button";
-      prompt.addEventListener("click", () => openWorkModal(work));
-      container.append(prompt);
-    }
+    container.append(pair);
   }
 
   function interfacePreview(src, alt) {
@@ -892,7 +901,7 @@
   }
 
   // The page and its downloads use the same work-specific configuration.
-  const guide = detailEntry?.guide;
+  let guide = detailEntry?.guide;
   const isZh = () => language === "zh";
 
   function breakableCode(value) {
@@ -1719,6 +1728,85 @@
     return note;
   }
 
+  function exampleStrip(clip) {
+    const nav = element("nav", "example-strip");
+    const caption = pick(tr("切换作品", "Choose an example"));
+    nav.setAttribute("aria-label", caption);
+    nav.append(element("span", "example-label", caption));
+    const total = guide.clips.length;
+    nav.style.setProperty("--example-columns", total > 5 ? Math.ceil(total / 2) : total);
+    for (const work of guide.clips) {
+      const tile = link(detailUrl(work.pageId), "", "example-tile");
+      tile.title = pick(work.workTitle);
+      tile.setAttribute("aria-label", tile.title);
+      if (work === clip) tile.setAttribute("aria-current", "page");
+      const thumb = image(work.poster);
+      if (work.thumbPosition) thumb.style.objectPosition = work.thumbPosition;
+      tile.append(thumb, element("span", "", tile.title));
+      tile.addEventListener("click", event => {
+        if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (work === clip) return;
+        history.pushState(null, "", tile.href);
+        selectExample(work.pageId);
+      });
+      nav.append(tile);
+    }
+    return nav;
+  }
+
+  // All examples in this guide use the same stages and setup selection.
+  function selectExample(id, restoring = false) {
+    if (id === detailEntry.id || !guide.clips.some(work => work.pageId === id)) return;
+    detailEntry = entries.find(entry => entry.id === id);
+    guide = detailEntry.guide;
+    if (document.documentElement.hasAttribute("data-static")) document.documentElement.dataset.view = id;
+    renderDetail(detailEntry);
+    if (!restoring) {
+      document.querySelector(".example-tile[aria-current]").focus({preventScroll: true});
+      if (document.querySelector("#entry-title").getBoundingClientRect().top < 0) {
+        document.querySelector(".entry-head").scrollIntoView({block: "start", behavior: "instant"});
+      }
+    }
+  }
+
+  function syncExampleMetadata(id) {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical || !document.querySelector('meta[property="og:url"]')) return;
+    const url = new URL("../" + id + "/", canonical.href);
+    const cover = new URL("../assets/share/" + id + ".jpg", url);
+    canonical.href = url.href;
+    const tags = {url: url.href, image: cover.href, title: document.title, description: description.content};
+    for (const [name, value] of Object.entries(tags)) {
+      document.querySelector('meta[property="og:' + name + '"]').content = value;
+    }
+    const schema = document.querySelector('script[type="application/ld+json"]');
+    if (schema) {
+      const page = JSON.parse(schema.textContent);
+      schema.textContent = JSON.stringify({...page, name: tags.title, description: tags.description,
+        url: tags.url, image: tags.image, inLanguage: document.documentElement.lang});
+    }
+  }
+
+  function exampleDetails(clip) {
+    const info = element("div", "example-details");
+    const {size: dimensions, seconds, count} = clip.example;
+    const spec = count ? dimensions + " · " + count + pick(tr(" 段分镜", " shots"))
+      : seconds ? dimensions + " · " + seconds + pick(tr(" 秒", " s"))
+      : pick(tr("原图尺寸 ", "Image size ")) + dimensions;
+    const size = element("div", "example-spec", spec);
+    if (clip.firstFrame) {
+      const first = element("figure", "example-first-frame");
+      const label = pick(clip.files[1].label);
+      const thumb = image(clip.firstFrame);
+      thumb.alt = "";
+      first.append(thumb, element("figcaption", "", label));
+      info.append(first);
+    }
+    info.append(promptNote(pick(clip.heroPrompt)), size);
+    return info;
+  }
+
   function recipeHero(clip) {
     const drive = guide.drive;
     const copy = guide.hero;
@@ -1730,7 +1818,18 @@
       if (clip.video) media.controls = true;
       else media.alt = pick(clip.workTitle);
       const frame = element("figure", "recipe-solo");
-      frame.append(media);
+      if (clip.example && !clip.video) {
+        const zoom = element("button", "example-zoom");
+        zoom.type = "button";
+        zoom.title = pick(tr("查看大图", "View larger image"));
+        zoom.setAttribute("aria-label", zoom.title + " · " + media.alt);
+        media.loading = "eager";
+        const print = element("span", "recipe-shot-frame");
+        print.append(media);
+        zoom.append(print);
+        zoom.addEventListener("click", () => enlargeShot(print, clip.workTitle));
+        frame.append(zoom);
+      } else frame.append(media);
       hero.append(frame);
       return hero;
     }
@@ -1795,7 +1894,11 @@
       const [width, height] = (clip.ratio || "1/1").split("/").map(Number);
       hero.classList.add("recipe-text-hero");
       hero.dataset.format = width > height ? "landscape" : width < height ? "portrait" : "square";
-      hero.append(promptNote(pick(clip.heroPrompt)));
+      if (clip.example) {
+        hero.classList.add("example-hero");
+        if (guide.clips.length > 1) hero.append(exampleStrip(clip));
+        hero.append(exampleDetails(clip));
+      } else hero.append(promptNote(pick(clip.heroPrompt)));
     }
     container.append(hero);
     const workflow = element("div", "recipe-workflow");
@@ -2024,8 +2127,8 @@
       case "plugins": return pluginDirectory(container);
       case "works": return workDirectory(container);
       case "compare": return comparison(container, entry);
-      case "follow-image": return referenceStudy(container, false);
-      case "follow-video": return referenceStudy(container, true);
+      case "follow-image": return imageStudy(container);
+      case "follow-video": return videoStudy(container);
 
       case "templates": return templatePreview(container, entry);
       case "launcher":
@@ -2097,6 +2200,7 @@
     related.hidden = related.childElementCount === 1;
     document.title = pick(entry.title) + " · SweetValberry";
     description.content = pick(entry.desc);
+    if (entry.clip?.example) syncExampleMetadata(entry.id);
   }
 
   function revealRecipeAnchor() {
@@ -2138,7 +2242,13 @@
   render();
   if (guide) {
     window.addEventListener("hashchange", revealRecipeAnchor);
-    window.addEventListener("popstate", () => requestAnimationFrame(revealRecipeAnchor));
+    window.addEventListener("popstate", () => {
+      if (detailEntry.clip?.example) {
+        const current = new URL(location.href);
+        selectExample(current.searchParams.get("view") || current.pathname.split("/").filter(Boolean).pop(), true);
+      }
+      requestAnimationFrame(revealRecipeAnchor);
+    });
     // A reload can restore a scroll offset measured with other panels expanded.
     window.addEventListener("pageshow", event => {
       if (!event.persisted && location.hash) requestAnimationFrame(revealRecipeAnchor);

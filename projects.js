@@ -307,8 +307,8 @@ const portfolio = {
             "en": "Follow This Image"
           },
           "desc": {
-            "zh": "用一张图片作参考，尝试还原它的构图和光线。下面用我的作品《天台落日与白床单》举例，看看一张图可以怎么拆解。",
-            "en": "This personal tool uses a reference image to guide a new composition. Here’s how to read the light and framing in one of my own stills."
+            "zh": "我用左边的街头人像作参考，生成了右边这张新图。逆光和红色出租车都保留了下来，女孩把纸袋捧在了胸前。",
+            "en": "I used the portrait on the left to generate the one on the right. The backlight and red taxi remain, but she now holds the bag close to her chest."
           },
           "status": {
             "zh": "自用中 · 暂未发布",
@@ -322,8 +322,8 @@ const portfolio = {
             "en": "Follow This Video"
           },
           "desc": {
-            "zh": "用一段视频作参考，尝试复刻镜头里的动作和节奏。下面用我的短片《职场双猫》举例，看看选参考片时可以留意哪些细节。",
-            "en": "This personal tool uses a reference clip to guide motion and timing. Here’s what to look for when choosing a reference, using my short Office Cats."
+            "zh": "我把原视频里的手势舞搬到了海边。同步播放两段视频，看看两位女孩抬手、眨眼的时机有多接近。",
+            "en": "I recreated the hand dance on the beach. Play both clips together to compare when the dancers raise their hands and blink."
           },
           "status": {
             "zh": "自用中 · 暂未发布",

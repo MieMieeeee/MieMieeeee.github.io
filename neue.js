@@ -191,12 +191,14 @@ const classroom = {
   en: {title: "Class Rankings", sub: "Mie Tela · MiniMax H3", tutorialUrl: classroomTutorial.en}
 };
 function printWork(key, ratio, zh, en) {
-  const id = "h3-" + key;
-  const model = "MiniMax H3 Image";
+  const qwen = key.startsWith("qwen-");
+  const id = qwen ? key : "h3-" + key;
+  const model = qwen ? "Qwen Image 2.1" : "MiniMax H3 Image";
+  const source = qwen ? SHOWCASE_ITEMS.find(item => item.model === model) : null;
   return {
     type: "image", workId: id, image: "assets/works/" + id + ".webp", model, ratio,
-    zh: {title: zh, sub: model, prompt: recipePrompts[id], tutorialUrl: "https://www.bilibili.com/video/BV1xty6zHEtA"},
-    en: {title: en, sub: model, prompt: recipePrompts[id], tutorialUrl: "https://www.youtube.com/watch?v=61b_Es9ToqQ"}
+    zh: {title: zh, sub: model, prompt: recipePrompts[id], tutorialUrl: source?.zh.tutorialUrl || "https://www.bilibili.com/video/BV1xty6zHEtA"},
+    en: {title: en, sub: model, prompt: recipePrompts[id], tutorialUrl: source?.en.tutorialUrl || "https://www.youtube.com/watch?v=61b_Es9ToqQ"}
   };
 }
 SHOWCASE_ITEMS.unshift(classroom,
@@ -204,6 +206,33 @@ SHOWCASE_ITEMS.unshift(classroom,
   printWork("ribbon", "3552 / 4736", "窗边的白缎带", "White Ribbon"),
   printWork("paddy", "5472 / 3072", "稻田有鱼", "Paddy Pond"),
   printWork("moon", "6272 / 2688", "青山月夜", "Moonlit Peaks")
+);
+
+function film(key, ratio, zh, en, tutorial = h3Tutorial) {
+  const id = "h3-" + key;
+  const base = "assets/works/" + id;
+  const model = "MiniMax H3";
+  return {
+    type: "video", workId: id, model, ratio, image: base + ".webp",
+    video: base + ".mp4", previewVideo: base + "-preview.mp4",
+    zh: {title: zh, sub: model, tutorialUrl: tutorial.zh},
+    en: {title: en, sub: model, tutorialUrl: tutorial.en}
+  };
+}
+SHOWCASE_ITEMS.unshift(
+  film("summer", "864 / 480", "从山坡到海边", "From Hilltop to Sea", officeCatsTutorial),
+  film("catfish", "544 / 960", "掌心里的猫鱼", "A Catfish in the Palm"),
+  printWork("sunhat", "3552 / 4736", "柠檬黄的风", "A Breeze in Lemon Yellow"),
+  film("forest", "864 / 480", "咪花森林奇遇", "The Catflower Forest", officeCatsTutorial),
+  printWork("qwen-leopard", "2176 / 1440", "岩上雪豹", "Snow Leopard on the Ridge"),
+  film("kungfu", "960 / 544", "屋脊上的功夫猫", "Rooftop Kung Fu"),
+  printWork("nodegraph", "1 / 1", "NODE GRAPH 封面", "NODE GRAPH Cover"),
+  film("family", "864 / 480", "小猫的回答", "The Kitten’s Answer", officeCatsTutorial),
+  printWork("qwen-twilight", "1440 / 2560", "海崖暮色", "Twilight on the Cliff"),
+  film("dinner", "480 / 864", "和爸爸吃饭", "Dinner with Dad"),
+  film("miki", "960 / 544", "MIKI 的剪贴世界", "MIKI in Collage"),
+  printWork("farm", "3360 / 5024", "牧场合影", "Farm Portrait"),
+  film("durian", "736 / 1152", "榴莲从天而降", "A Flying Durian")
 );
 
 const english = {
@@ -1538,7 +1567,7 @@ const workRatios = {
   "assets/works/relayvsr-2x.webp": "720 / 720"
 };
 
-function buildWorkCard(item, isClone) {
+function buildWorkCard(item, isClone, {showRecipeLabel = true} = {}) {
   const info = item[language];
   const isVideo = item.type === "video";
   const card = document.createElement(item.recipeUrl ? "a" : "button");
@@ -1553,9 +1582,10 @@ function buildWorkCard(item, isClone) {
 
   const ratio = item.ratio || workRatios[item.image];
   if (ratio) card.style.setProperty("--work-ratio", ratio);
-  const badgeText = isVideo
-    ? (language === "en" ? "▶ VIDEO" : "▶ 视频")
-    : (language === "en" ? "✦ IMAGE" : "✦ 图片");
+  const playIcon = isVideo ? `
+    <svg class="work-badge" role="img" aria-label="${language === "en" ? "Video" : "视频"}" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M9 7.5a1 1 0 0 1 1.5-.86l7 4.5a1 1 0 0 1 0 1.72l-7 4.5A1 1 0 0 1 9 16.5Z"/>
+    </svg>` : "";
 
   const objPos = item.pos ? ` style="object-position:${item.pos}"` : "";
   const previewSrc = info.video || item.previewVideo;
@@ -1566,10 +1596,10 @@ function buildWorkCard(item, isClone) {
   card.innerHTML = `
     <div class="work-media">
       ${mediaMarkup}
-      ${item.recipeUrl ? "" : `<span class="work-badge">${badgeText}</span>`}
+      ${playIcon}
     </div>
     <div class="work-meta">
-      ${item.recipeUrl ? `<div class="work-recipe-heading">
+      ${item.recipeUrl && showRecipeLabel ? `<div class="work-recipe-heading">
         <span class="work-title">${info.title}</span>
         <span class="work-recipe-link">${language === "zh" ? "复刻" : "Recreate"}</span>
       </div>` : `<span class="work-title">${info.title}</span>`}
@@ -1623,7 +1653,7 @@ function advanceGallery(direction) {
 
 function renderGallery(works) {
   if (!galleryTrack) return;
-  const picks = ["scail-girl", "scail-jade", "h3-egg", "h3-gongbi", "qwen-window", "h3-koi", "h3-candy"];
+  const picks = ["h3-catfish", "scail-girl", "h3-sunhat", "h3-forest", "scail-jade", "h3-egg", "h3-gongbi", "qwen-window", "h3-koi", "h3-candy"];
   const items = picks.map(id => works.find(item => item.recipeId === id)).filter(Boolean);
   const all = document.querySelector("#showcase .all-works");
   all.textContent = language === "zh" ? "查看全部" : "View all";
