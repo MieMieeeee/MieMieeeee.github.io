@@ -1,0 +1,597 @@
+{
+  "id": "e987dfc2-d951-4324-a13e-c915298dccd3",
+  "revision": 0,
+  "last_node_id": 514,
+  "last_link_id": 771,
+  "nodes": [
+    {
+      "id": 13,
+      "type": "ResolutionSelector",
+      "pos": [
+        427.7420969070616,
+        3137.587953413691
+      ],
+      "size": [
+        300,
+        154.02824201815747
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "showAdvanced": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            748
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            749
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "ResolutionSelector"
+      },
+      "widgets_values": [
+        "1:1 (Square)",
+        1,
+        8
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "1:1 (Square)",
+        "megapixels": 1,
+        "multiple": 8
+      },
+      "color": "#3a549f",
+      "bgcolor": "#26408b"
+    },
+    {
+      "id": 483,
+      "type": "UNETLoader",
+      "pos": [
+        -205.1460610610701,
+        2610.8504169311896
+      ],
+      "size": [
+        510,
+        90
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            771
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "UNETLoader",
+        "models": [
+          {
+            "directory": "diffusion_models",
+            "name": "flux3-image-klein-int8-convrot.safetensors",
+            "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/diffusion_models/flux3-image-klein-int8-convrot.safetensors"
+          }
+        ]
+      },
+      "widgets_values": [
+        "flux3-image-klein-int8-convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "flux3-image-klein-int8-convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#3a549f",
+      "bgcolor": "#26408b"
+    },
+    {
+      "id": 485,
+      "type": "CLIPLoader",
+      "pos": [
+        -207.12450775007142,
+        2779.448660729548
+      ],
+      "size": [
+        510,
+        120
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            733
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "directory": "text_encoders",
+            "name": "qwen3vl_4b_int8_convrot.safetensors",
+            "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors"
+          }
+        ]
+      },
+      "widgets_values": [
+        "qwen3vl_4b_int8_convrot.safetensors",
+        "flux3",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
+        "type": "flux3",
+        "device": "default"
+      },
+      "color": "#3a549f",
+      "bgcolor": "#26408b"
+    },
+    {
+      "id": 486,
+      "type": "VAELoader",
+      "pos": [
+        -207.12450775007142,
+        2979.4486607295494
+      ],
+      "size": [
+        510,
+        70
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            714
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "directory": "vae",
+            "name": "flux2-vae.safetensors",
+            "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/vae/flux2-vae.safetensors"
+          }
+        ]
+      },
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "flux2-vae.safetensors"
+      },
+      "color": "#3a549f",
+      "bgcolor": "#26408b"
+    },
+    {
+      "id": 488,
+      "type": "VAEDecode",
+      "pos": [
+        1586.4623964323714,
+        2610.8504169311896
+      ],
+      "size": [
+        230,
+        60
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 716
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 714
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            757
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": 489,
+      "type": "KSampler",
+      "pos": [
+        1207.8423088522177,
+        2610.8504169311896
+      ],
+      "size": [
+        270,
+        270
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 771
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 734
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 747
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 750
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            716
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        77,
+        "fixed",
+        16,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 77,
+        "control_after_generate": "fixed",
+        "steps": 16,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 500,
+      "type": "CLIPTextEncode",
+      "pos": [
+        496.6755095083986,
+        2610.8504169311896
+      ],
+      "size": [
+        539.5976972428005,
+        304.97746832658595
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 733
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            734,
+            747
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.0",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "Close-up indoor chest-up selfie photograph with a 50mm f/1.8 look, warm tungsten room lighting and soft shadows across the face. A young East Asian woman in her twenties with fair skin fills most of the frame strictly from the chest upward, seated upright close to the camera in a cream-colored gaming chair. She has long dark hair gathered into a high ponytail secured at the crown with a plain black elastic hair tie; loose strands curve around her temples and catch individual highlights along their edges. Her raised hand enters from the right near her cheek, fingers forming a playful peace sign beside her eye while she looks directly into the lens. She wears light makeup, defined brows, red lipstick with a glossy finish. The lower portion of her portrait shows only a red long-sleeved T-shirt with visible knit texture, bearing a white Hello Kitty graphic paired with a plaid bow on the chest, cleanly cropped at the bottom of the frame. Behind her head, the plain, unbranded padded cream headrest curves smoothly around the upper background. One shoulder rests against the side cushion, whose seams and fine fabric grain remain clear near her arm. In the shallow-focus background, the chair’s cream upholstery fades into muted beige shapes, with a dim amber lamp glow and indistinct neutral wall tones. Warm highlights fall across her cheeks, nose, lips, and fingertips, while the far side of her face retains soft shadow detail. "
+      ],
+      "widgets_values_named": {
+        "text": "Close-up indoor chest-up selfie photograph with a 50mm f/1.8 look, warm tungsten room lighting and soft shadows across the face. A young East Asian woman in her twenties with fair skin fills most of the frame strictly from the chest upward, seated upright close to the camera in a cream-colored gaming chair. She has long dark hair gathered into a high ponytail secured at the crown with a plain black elastic hair tie; loose strands curve around her temples and catch individual highlights along their edges. Her raised hand enters from the right near her cheek, fingers forming a playful peace sign beside her eye while she looks directly into the lens. She wears light makeup, defined brows, red lipstick with a glossy finish. The lower portion of her portrait shows only a red long-sleeved T-shirt with visible knit texture, bearing a white Hello Kitty graphic paired with a plaid bow on the chest, cleanly cropped at the bottom of the frame. Behind her head, the plain, unbranded padded cream headrest curves smoothly around the upper background. One shoulder rests against the side cushion, whose seams and fine fabric grain remain clear near her arm. In the shallow-focus background, the chair’s cream upholstery fades into muted beige shapes, with a dim amber lamp glow and indistinct neutral wall tones. Warm highlights fall across her cheeks, nose, lips, and fingertips, while the far side of her face retains soft shadow detail. "
+      },
+      "color": "#3a549f",
+      "bgcolor": "#26408b"
+    },
+    {
+      "id": 502,
+      "type": "EmptyFlux2LatentImage",
+      "pos": [
+        778.9703631588229,
+        3137.587953413691
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 748
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 749
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            750
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.0",
+        "Node name for S&R": "EmptyFlux2LatentImage"
+      },
+      "widgets_values": [
+        1024,
+        1024,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 511,
+      "type": "SaveImage",
+      "pos": [
+        1830.321606369206,
+        2607.96621820906
+      ],
+      "size": [
+        532.4620837138273,
+        610.3354492113367
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 757
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.0"
+      },
+      "widgets_values": [
+        "Flux3-klein/t2i"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "Flux3-klein/t2i"
+      }
+    }
+  ],
+  "links": [
+    [
+      714,
+      486,
+      0,
+      488,
+      1,
+      "VAE"
+    ],
+    [
+      716,
+      489,
+      0,
+      488,
+      0,
+      "LATENT"
+    ],
+    [
+      733,
+      485,
+      0,
+      500,
+      0,
+      "CLIP"
+    ],
+    [
+      734,
+      500,
+      0,
+      489,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      747,
+      500,
+      0,
+      489,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      748,
+      13,
+      0,
+      502,
+      0,
+      "INT"
+    ],
+    [
+      749,
+      13,
+      1,
+      502,
+      1,
+      "INT"
+    ],
+    [
+      750,
+      502,
+      0,
+      489,
+      3,
+      "LATENT"
+    ],
+    [
+      757,
+      488,
+      0,
+      511,
+      0,
+      "IMAGE"
+    ],
+    [
+      771,
+      483,
+      0,
+      489,
+      0,
+      "MODEL"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 44,
+      "title": "🐏Prompt / 提示词",
+      "bounding": [
+        393.7164781706176,
+        2519.061327553234,
+        722.1086215240543,
+        516.1697985839869
+      ],
+      "color": "#02c39a",
+      "flags": {}
+    },
+    {
+      "id": 45,
+      "title": "🐏Image Size / 图片尺寸",
+      "bounding": [
+        393.71610139722435,
+        3044.465430194453,
+        722.6113333450592,
+        302.2248021154078
+      ],
+      "color": "#02c39a",
+      "flags": {}
+    },
+    {
+      "id": 46,
+      "title": "🐏Sampling & Scheduling / 采样与调度",
+      "bounding": [
+        1131.4597349116032,
+        2519.0346640799257,
+        423.1677244429243,
+        825.5079953896552
+      ],
+      "color": "#02c39a",
+      "flags": {}
+    },
+    {
+      "id": 47,
+      "title": "🐏Decode & Image Save / 图像解码与保存",
+      "bounding": [
+        1569.352306689511,
+        2519.139554293325,
+        813.6972112957246,
+        823.5338493844665
+      ],
+      "color": "#02c39a",
+      "flags": {}
+    },
+    {
+      "id": 48,
+      "title": "🐏Model Loader / 模型加载",
+      "bounding": [
+        -268.1660307844238,
+        2519.6803317108747,
+        649.9344523817388,
+        829.5386127558681
+      ],
+      "color": "#02c39a",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

@@ -20,7 +20,17 @@
     text, h3("vae", "minimax_h3_audio_vae_fp32", t("音频 VAE", "Audio VAE"), 605254808),
     h3("vae", "minimax_h3_video_vae_fp16", t("视频 VAE", "Video VAE"), 5207808496)
   ];
+  const kleinModel = (role, path, stem) => {
+    const name = stem + ".safetensors";
+    return {role, path, name, url: "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/" + path + "/" + name};
+  };
   const imageModels = {
+    klein: [
+      kleinModel(main, "diffusion_models", "flux3-image-klein-int8-convrot"),
+      kleinModel(encoder, "text_encoders", "qwen3vl_4b_int8_convrot"),
+      kleinModel("VAE", "vae", "flux2-vae"),
+      kleinModel(t("提示词增强", "Prompt expansion"), "text_encoders", "qwen3.5_9b_flux3_prompt_upsampler_w4a8")
+    ],
     h3: [
       hf("MiniMax-H3-Image", "diffusion_models", "minimax_h3_image_pruned_int8_convrot", main, 20979314802),
       text, hf("MiniMax-H3-Image", "vae", "minimax_h3_image_vae_fp16", "VAE", 1168505312)
@@ -29,6 +39,11 @@
       hf("Qwen-Image-2.1", "diffusion_models", "qwen_image_2.1_int8_convrot", main, 7256783064),
       hf("Qwen-Image-2.1", "text_encoders", "qwen3vl_8b_int8_convrot", encoder, 9350798360),
       hf("Qwen-Image-2.1", "vae", "qwen_image_2.1_vae_bf16", "VAE", 675509688)
+    ],
+    turbo: [
+      hf("Krea-2", "diffusion_models", "krea2_turbo_bf16", t("主模型 · BF16", "Model · BF16")),
+      hf("Krea-2", "text_encoders", "qwen3vl_4b_fp8_scaled", encoder, 5242467968),
+      hf("Krea-2", "vae", "qwen_image_vae", "VAE")
     ],
     krea: [
       {name: "moodyKrea2MixV9IsHere_v80_int8.safetensors", path: "diffusion_models", role: main,
@@ -55,7 +70,7 @@
   const coverFor = url => {
     const video = new URL(url);
     const id = video.searchParams.get("v") || video.pathname.split("/").filter(Boolean).pop();
-    return "tutorials/" + id + ".jpg";
+    return "tutorials/" + id + (["BV1ncnZ6nEvZ", "mmKyhpA_3kA", "BV1w4tJ6eEW9", "f4cBpgGfWd0", "BV1Y8g161E2D", "kLy15YYnunk"].includes(id) ? ".webp" : ".jpg");
   };
   const lesson = (item, zh, en) => ({
     title: base.tutorial.title, heading: t(zh, en),
@@ -96,6 +111,13 @@
   const change = (zh, en, body) => ({name: t(zh, en), body});
 
   const images = {
+    "krea-opera": ["turbo", "1024 × 1280", 77, t("一张红衣凤冠的京剧定妆照", "a studio portrait of a Peking opera performer in a phoenix coronet")],
+    "krea-jelly": ["turbo", "1024 × 1024", 77, t("一张透着微光的水母特写", "an underwater close-up of a glowing jellyfish")],
+    "krea-airship": ["turbo", "1344 × 768", 77, t("一幅蒸汽飞艇穿过雷云的概念图", "a concept illustration of a steam-powered airship crossing a thunderstorm")],
+    "klein-lantern": ["klein", "896 × 1152", 20261019, t("一张纸灯笼照亮孩子脸庞的夜景人像", "a night portrait of a child lit by a paper lantern")],
+    "klein-bird": ["klein", "1024 × 1024", 20261019, t("一只停在树枝上的黏土小鸟", "a clay bird perched on a branch")],
+    "klein-pavilion": ["klein", "1280 × 720", 20261019, t("一幅山崖上有座凉亭的水墨画", "an ink wash landscape with a pavilion on a cliff")],
+    "klein-bakery": ["klein", "1280 × 720", 20261019, t("一张挂着「FRESH BREAD」手绘招牌的面包店橱窗照片", "a bakery window with a hand-painted “FRESH BREAD” sign")],
     "h3-farm": ["h3", "3360 × 5024", 42, t("一张雾天的牧场纪实照", "a documentary-style farm portrait on a misty day")],
     "h3-sunhat": ["h3", "3552 × 4736", 42, t("一张黄纱帽随风飘起的闪光灯人像", "a flash portrait with a yellow scarf caught in the wind")],
     "h3-nodegraph": ["h3", "3072 × 3072", 9201, t("一张以橙色大字为主体的蓝底杂志封面", "a blue magazine cover with oversized orange lettering")],
@@ -117,29 +139,36 @@
   }
   function still(id, item) {
     const [family, size, seed, result, sampler] = images[id];
-    const h3 = family === "h3", qwen = family === "qwen";
-    const node = h3 ? "MiniMaxH3ImageConditioning" : qwen ? "TextEncodeQwenImage21" : "CLIP Text Encode";
+    const h3 = family === "h3", qwen = family === "qwen", klein = family === "klein";
+    const turbo = family === "turbo";
+    const node = turbo ? "Text String (User Prompt)" : klein ? "TextGenerate" : h3 ? "MiniMaxH3ImageConditioning" : qwen ? "TextEncodeQwenImage21" : "CLIP Text Encode";
+    const dimensions = klein ? "EmptyFlux2LatentImage" : h3 ? node : "Empty Latent Image";
     const seedNode = sampler ? "RandomNoise" : "KSampler";
-    const sampling = sampler ? "LCM · 6 steps" : "Euler · " + (h3 ? 6 : qwen ? 25 : 16) + " steps · CFG " + (id === "qwen-window" ? 2 : 1);
+    const sampling = sampler ? "LCM · 6 steps" : "Euler · " + (h3 ? 6 : qwen ? 25 : turbo ? 8 : 16) + " steps · CFG " + (id === "qwen-window" ? 2 : 1);
     return {
       intro: textIntro(item, result), image: true,
-      example: h3 || qwen ? {group: family + "-image", size} : undefined,
+      example: h3 || qwen || klein || turbo ? {group: family + "-image", size} : undefined,
+      workflow: klein || turbo ? false : undefined,
       environment: sampler ? environment(t("MiniMax H3 Image", "MiniMax H3 Image"), true).slice(0, 2) : undefined, models: imageModels[family], plugins: [],
       tutorial: h3 ? lesson(item, "MiniMax H3 Image 百科全书：如何不踩坑的生成一张 4K 超清、人像皮肤真实的高质感大图？",
         "MiniMax H3 Image: Generate a 4K Ultra-Clear, Lifelike-Skin Image Without Stepping on Any Landmines")
         : qwen ? lesson(item, "Qwen Image 2.1 百科全书：同时支持生图和编辑，效果不错，显存需求低，运行速度快，值得一用！",
           "Qwen Image 2.1: Handles Both Generation and Editing, Solid Results, Low VRAM, Fast Sampling")
+        : klein ? lesson(item, "Flux3 Klein 百科全书：与 Qwen Image 2.1 同赛道的性价比生图和编辑模型，到底应该选谁？",
+          "FLUX3 Image Klein: A Cost-Effective Text-to-Image & Editing Model in the Same Lane as Qwen Image 2.1")
         : lesson(item, 'Krea-2 百科全书：三十分钟了解这个速度快、"AI味"淡、生态繁荣的生图模型',
           "Krea-2 Encyclopedia: 30 Min to Understand This Fast, Subtle, Ecosystem-Rich Image Generation Model"),
-      run: t("点击右上角「运行」。工作流已设好原图的尺寸和种子。", "Click Run in the top right. The original size and seed are set for you."),
+      run: klein ? t("点击「运行」。TextGenerate 会先扩写上方的短提示词，再生成图片。无需上传参考图。",
+        "Click Run. TextGenerate expands the short prompt before the image is generated. No reference image is needed.")
+        : t("点击右上角「运行」。工作流已设好原图的尺寸和种子。", "Click Run in the top right. The original size and seed are set for you."),
       settings: size + " · " + sampling + " · Seed " + seed,
       find: h3 || qwen ? undefined : t("查看文件名以 " + id + " 开头的 PNG。", "Look for the PNG starting with " + id + "."),
       tweakTitle: t("跑通后，修改画面", "Customize the image"),
       tweaks: [
         change("修改提示词", "Edit the prompt",
           t("在 " + node + " 节点中修改画面描述。", "Edit the description in " + node + ".")),
-        change("修改图片尺寸", "Change image size", t("在 " + (h3 ? node : "Empty Latent Image") + " 里调整宽度和高度。原图为 " + size + "。",
-          "Set width and height in " + (h3 ? node : "Empty Latent Image") + ". Original size: " + size + "."))
+        change("修改图片尺寸", "Change image size", t("在 " + dimensions + " 里调整宽度和高度。原图为 " + size + "。",
+          "Set width and height in " + dimensions + ". Original size: " + size + "."))
       ],
       faq: [
         question("为什么图片和示例有差别？", "Why does my image look different?",
@@ -148,6 +177,45 @@
         question("生成时显存不足怎么办？", "Running out of VRAM?",
           t("保持原图比例，同时调低宽度和高度，再运行一次。", "Reduce both dimensions while keeping the same aspect ratio."))
       ]
+    };
+  }
+  const ltxModel = (path, stem, role) => {
+    const name = stem + ".safetensors";
+    return {name, path, role, url: "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/" + path + "/" + name};
+  };
+  const ltxModels = [
+    ltxModel("diffusion_models", "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot", t("蒸馏模型", "Distilled model")),
+    ltxModel("text_encoders", "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot", encoder),
+    ltxModel("vae", "ltx-2.5-video-vae-bf16", t("视频 VAE", "Video VAE")),
+    ltxModel("vae", "ltx-2.5-audio-vae-bf16", t("音频 VAE", "Audio VAE")),
+    ltxModel("latent_upscale_models", "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0", t("空间放大", "Spatial upscaler"))
+  ];
+  const ltxVideos = {
+    "ltx-dragon": [10, 13275519, 428242, t("一段小龙把饼干洒在桌上的 3D 动画", "a 3D animation of a baby dragon spilling cookies on the counter")],
+    "ltx-moon": [5, 62031017, 2001000, t("一段小羊在月球上蹦跳、呼气让头盔起雾的动画", "an animation of a lamb bouncing on the Moon and fogging up its visor")],
+    "ltx-manta": [20, 62186017, 2006000, t("一段潜水员与蝠鲼在水下相遇的长镜头", "a continuous underwater shot of a diver meeting a manta ray")]
+  };
+  function ltxVideo(id, item) {
+    const [seconds, first, second, result] = ltxVideos[id];
+    const [width, height] = item.ratio.split("/").map(Number);
+    const size = width + " × " + height;
+    const initial = width / 2 + " × " + height / 2;
+    return {
+      intro: textIntro(item, result), workflow: false, example: {group: "ltx-text", size, seconds},
+      models: ltxModels, plugins: [base.plugins[2], {name: "ComfyMath", url: "https://github.com/evanspearman/ComfyMath"}],
+      tutorial: lesson(item, "LTX 2.5 百科全书：四十分钟全面了解模型的优缺点，对比 MiniMax H3 理解视频生成真正需求",
+        "LTX 2.5: deep dive into the model, its strengths and weaknesses, and what video generation needs"),
+      run: t("直接点击「运行」。先以 " + initial + " 采样 8 步，再放大两倍采样 3 步。两个 RandomNoise 节点的种子已固定。",
+        "Click Run. The workflow samples for 8 steps at " + initial + ", then doubles the resolution for 3 more steps. Both RandomNoise seeds are fixed."),
+      settings: size + " · " + seconds + " s · 24 fps · Seed 1 " + first + " · Seed 2 " + second,
+      output: "ltx-2.5", find: t("打开文件名以 " + id + " 开头、带 audio 的 MP4。", "Open the MP4 starting with " + id + " and ending in audio.mp4."),
+      tweaks: [
+        change("修改画面和声音", "Change the scene and audio", t("在正向 CLIP Text Encode 节点中修改动作、镜头和声音描述。", "Edit the action, camera movement and audio cues in the positive CLIP Text Encode node.")),
+        change("修改时长", "Change the duration", t("在 Duration 节点填写秒数。工作流会自动计算帧数。", "Enter seconds in Duration. The frame count adjusts automatically."))
+      ],
+      faq: [question("为什么只有画面没有声音？", "Why is there no sound?",
+        t("先打开带 audio 的文件。若没有这个文件，检查音频 VAE 和 Video Combine 的 audio 连线。", "Open the file marked audio. If it is missing, check the audio VAE and the audio connection on Video Combine."))],
+      tweakTitle: t("跑通后，修改视频", "Customize the video"),
     };
   }
   const movies = {
@@ -367,7 +435,7 @@
     const video = cats ? t("works/h3-cats-zh.mp4", "works/h3-cats-en.mp4") : item.video?.slice(7) || "works/" + id + ".mp4";
     const clip = {
       pageId: id, workTitle: title, pageTitle: title, desc: spec.intro,
-      poster: item.image.slice(7), video: spec.image ? undefined : spec.result || video,
+      poster: item.image.slice(7), thumbnail: item.thumbnail?.slice(7), video: spec.image ? undefined : spec.result || video,
       firstFrame: spec.firstFrame ? files[1].preview : undefined, thumbPosition: spec.thumbPosition,
       ratio: item.ratio || workRatios[item.image], reference: spec.reference,
       heroPrompt: spec.heroPrompt ?? recipePrompts[id], shots: {workflow: spec.workflow ?? (withoutCanvas.has(id) ? false : canvas(id))}, files
@@ -407,6 +475,12 @@
         : spec.output ? output + "\\" + spec.output : output,
       tweakTitle: spec.tweakTitle, tutorial: spec.tutorial
     };
+    if (spec.models === ltxModels) {
+      recipe.modelNote = t("下载前请登录 Hugging Face，在 LTX 2.5 模型主页接受访问条款。", "Sign in to Hugging Face and accept the access terms on the LTX 2.5 model page.");
+    }
+    if (spec.models === imageModels.klein) {
+      recipe.modelNote = t("从 Hugging Face 下载前，需先登录并在模型主页接受访问条款。", "Sign in and accept the access terms on the Hugging Face model page before downloading.");
+    }
     if (spec.example) sharedGuides.set(spec.example.group, recipe);
     portfolio.recipeSets.push(recipe);
   }
@@ -414,6 +488,7 @@
   for (const item of SHOWCASE_ITEMS) {
     const id = item.workId || item.image.split("/").pop().split(".")[0];
     if (images[id]) register(id, item, still(id, item));
+    else if (ltxVideos[id]) register(id, item, ltxVideo(id, item));
     else if (films[id]) register(id, item, multiShot(id, item));
     else if (movies[id]) register(id, item, movie(id, item));
     else if (id === "tela-classroom") register(id, item, classroomGuide(id, item));

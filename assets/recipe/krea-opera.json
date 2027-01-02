@@ -1,0 +1,561 @@
+{
+  "revision": 0,
+  "last_node_id": 31,
+  "last_link_id": 34,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1043.616403511208,
+        -1511.2683354925869
+      ],
+      "size": [
+        229.89135000000033,
+        120.37705000000005
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 2,
+      "type": "VAEDecode",
+      "pos": [
+        1720.6338047846718,
+        -1520.3156352481665
+      ],
+      "size": [
+        230,
+        100
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 2
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            31
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 3,
+      "type": "UNETLoader",
+      "pos": [
+        97.24417978393654,
+        -1525.6720679108944
+      ],
+      "size": [
+        386.265625,
+        108
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "krea2_turbo_bf16.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        86.37710335282861,
+        -957.3808095275499
+      ],
+      "size": [
+        394.984375,
+        80
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "EmptyLatentImage",
+      "pos": [
+        793.6568475327057,
+        -975.4905992070604
+      ],
+      "size": [
+        331.703125,
+        144
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        1024,
+        1280,
+        1
+      ]
+    },
+    {
+      "id": 7,
+      "type": "CLIPLoader",
+      "pos": [
+        95.37225039206879,
+        -1155.415054189748
+      ],
+      "size": [
+        394.734375,
+        140
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            1,
+            28
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_4b_fp8_scaled.safetensors",
+        "krea2",
+        "default"
+      ]
+    },
+    {
+      "id": 9,
+      "type": "KSampler",
+      "pos": [
+        1328.0478672944619,
+        -1514.9876675437033
+      ],
+      "size": [
+        320,
+        590
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 9
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 6
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 29
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        77,
+        "fixed",
+        8,
+        1,
+        "euler",
+        "simple",
+        1
+      ]
+    },
+    {
+      "id": 10,
+      "type": "SaveImage",
+      "pos": [
+        1981.2311437981293,
+        -1512.6294682702774
+      ],
+      "size": [
+        490.703125,
+        630.328125
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "krea-opera"
+      ]
+    },
+    {
+      "id": 19,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        599.7671017348249,
+        -1517.9488784000332
+      ],
+      "size": [
+        398.1800000000003,
+        179.27000000000135
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "title": "Text String (User Prompt)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "Studio portrait of a young Chinese Peking opera performer in full traditional makeup, elaborate phoenix coronet headdress with dangling pearls and silk tassels, intricate painted red and white facial patterns, deep red silk brocade robe with gold embroidery, dramatic studio lighting with a single key light from above-left casting crisp shadows, soft rim light separating her from a deep black background, direct confident gaze into camera, hyper-detailed skin texture showing fine pores under stage makeup, medium format Hasselblad aesthetic, editorial fashion photography"
+      ]
+    },
+    {
+      "id": 26,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1046.302151142775,
+        -1348.4576151777696
+      ],
+      "size": [
+        218.659765625,
+        88
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            29
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.27.0",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    }
+  ],
+  "links": [
+    [
+      1,
+      7,
+      0,
+      1,
+      0,
+      "CLIP"
+    ],
+    [
+      2,
+      9,
+      0,
+      2,
+      0,
+      "LATENT"
+    ],
+    [
+      3,
+      4,
+      0,
+      2,
+      1,
+      "VAE"
+    ],
+    [
+      6,
+      1,
+      0,
+      9,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      8,
+      6,
+      0,
+      9,
+      3,
+      "LATENT"
+    ],
+    [
+      9,
+      3,
+      0,
+      9,
+      0,
+      "MODEL"
+    ],
+    [
+      23,
+      19,
+      0,
+      1,
+      1,
+      "STRING"
+    ],
+    [
+      28,
+      7,
+      0,
+      26,
+      0,
+      "CLIP"
+    ],
+    [
+      29,
+      26,
+      0,
+      9,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      31,
+      2,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "🐏Model Loader / 模型加载",
+      "bounding": [
+        75.59555986286091,
+        -1610.1149144018577,
+        495.4802098075607,
+        785.4860466323498
+      ],
+      "color": "#02c39a",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "🐏Prompt / 提示词",
+      "bounding": [
+        581.7184919798924,
+        -1612.364591333606,
+        707.3865445836141,
+        541.3217535799467
+      ],
+      "color": "#02c39a",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "🐏Image Size / 图片尺寸",
+      "bounding": [
+        581.9289552617748,
+        -1065.071929719108,
+        707.7926854282244,
+        244.49948175277632
+      ],
+      "color": "#02c39a",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "🐏Sampling & Scheduling / 采样与调度",
+      "bounding": [
+        1299.2636778913272,
+        -1609.9724831125286,
+        400.87118023930316,
+        791.3199609441027
+      ],
+      "color": "#02c39a",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "🐏Decode & Image Save / 图像解码与保存",
+      "bounding": [
+        1713.448013252016,
+        -1611.3175863186439,
+        778.477270672153,
+        793.3505936774152
+      ],
+      "color": "#02c39a",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

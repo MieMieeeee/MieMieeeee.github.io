@@ -1777,6 +1777,15 @@ const tutorialEditions = {
       ]
     },
     {
+      "id": "BV1Y8g161E2D",
+      "shortTitle": "Krea-2 百科",
+      "published": 1784780100,
+      "title": "Krea-2 百科全书：三十分钟了解这个速度快、\"AI味\"淡、生态繁荣的生图模型",
+      "url": "https://www.bilibili.com/video/BV1Y8g161E2D/",
+      "cover": "tutorials/BV1Y8g161E2D.webp",
+      "topics": ["image"]
+    },
+    {
       "id": "BV1eGM36VEKd",
       "shortTitle": "SCAIL-2 动作迁移",
       "published": 1783504794,
@@ -2015,6 +2024,14 @@ const tutorialEditions = {
         "start",
         "tools"
       ]
+    },
+    {
+      "id": "kLy15YYnunk",
+      "shortTitle": "Krea-2 guide",
+      "title": "Krea-2 Encyclopedia: 30 Min to Understand This Fast, Subtle, Ecosystem-Rich Image Generation Model",
+      "url": "https://www.youtube.com/watch?v=kLy15YYnunk",
+      "cover": "tutorials/kLy15YYnunk.webp",
+      "topics": ["image"]
     },
     {
       "id": "Ir4pcDIuXWQ",

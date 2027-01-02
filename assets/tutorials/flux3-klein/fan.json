@@ -1,0 +1,1115 @@
+{
+  "id": "c4d5921b-bbad-453d-8f8d-e5356198bd94",
+  "revision": 0,
+  "last_node_id": 563,
+  "last_link_id": 839,
+  "nodes": [
+    {
+      "id": 483,
+      "type": "UNETLoader",
+      "pos": [
+        -205.1460610610701,
+        2610.8504169311896
+      ],
+      "size": [
+        510,
+        90
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            780
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "UNETLoader",
+        "models": [
+          {
+            "directory": "diffusion_models",
+            "name": "flux3-image-klein-int8-convrot.safetensors",
+            "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/diffusion_models/flux3-image-klein-int8-convrot.safetensors"
+          }
+        ]
+      },
+      "widgets_values": [
+        "flux3-image-klein-int8-convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "flux3-image-klein-int8-convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#3a549f",
+      "bgcolor": "#26408b"
+    },
+    {
+      "id": 485,
+      "type": "CLIPLoader",
+      "pos": [
+        -206.33001114274074,
+        2761.1741112479044
+      ],
+      "size": [
+        510,
+        120
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            733,
+            792
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "directory": "text_encoders",
+            "name": "qwen3vl_4b_int8_convrot.safetensors",
+            "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors"
+          }
+        ]
+      },
+      "widgets_values": [
+        "qwen3vl_4b_int8_convrot.safetensors",
+        "flux3",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
+        "type": "flux3",
+        "device": "default"
+      },
+      "color": "#3a549f",
+      "bgcolor": "#26408b"
+    },
+    {
+      "id": 486,
+      "type": "VAELoader",
+      "pos": [
+        -203.1518064850879,
+        2944.4886277236997
+      ],
+      "size": [
+        510,
+        70
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            781,
+            714
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "directory": "vae",
+            "name": "flux2-vae.safetensors",
+            "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/vae/flux2-vae.safetensors"
+          }
+        ]
+      },
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "flux2-vae.safetensors"
+      },
+      "color": "#3a549f",
+      "bgcolor": "#26408b"
+    },
+    {
+      "id": 488,
+      "type": "VAEDecode",
+      "pos": [
+        1997.8890808355527,
+        2618.987334388678
+      ],
+      "size": [
+        230,
+        60
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 716
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 714
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            785
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": 489,
+      "type": "KSampler",
+      "pos": [
+        1663.5806992068085,
+        2614.110390943983
+      ],
+      "size": [
+        270,
+        270
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 780
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 777
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 778
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 830
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            716
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        77,
+        "fixed",
+        16,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 77,
+        "control_after_generate": "fixed",
+        "steps": 16,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 500,
+      "type": "CLIPTextEncode",
+      "pos": [
+        931.0812610244748,
+        2606.3251758615634
+      ],
+      "size": [
+        240.42852752280453,
+        88
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 733
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 812
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            775
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.0",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "the character in the image 1 wearing the cloth from image 2"
+      ],
+      "widgets_values_named": {
+        "text": "the character in the image 1 wearing the cloth from image 2"
+      }
+    },
+    {
+      "id": 515,
+      "type": "SaveImage",
+      "pos": [
+        2026.5950535799761,
+        2756.329570992653
+      ],
+      "size": [
+        276.3690341428314,
+        429.1003679764781
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 785
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.0"
+      },
+      "widgets_values": [
+        "Flux3-klein/i2i"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "Flux3-klein/i2i"
+      }
+    },
+    {
+      "id": 517,
+      "type": "ReferenceMultiLatent",
+      "pos": [
+        1291.47423074961,
+        2641.9104788445106
+      ],
+      "size": [
+        274.694921875,
+        178
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 775
+        },
+        {
+          "name": "negative",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 793
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 781
+        },
+        {
+          "name": "images.image0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 790
+        },
+        {
+          "name": "images.image1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "images.image2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            777
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            778
+          ]
+        },
+        {
+          "name": "empty_latent",
+          "type": "LATENT",
+          "links": [
+            830
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.0",
+        "Node name for S&R": "ReferenceMultiLatent"
+      },
+      "widgets_values": [
+        "keep resolution"
+      ],
+      "widgets_values_named": {
+        "resolution": "keep resolution"
+      }
+    },
+    {
+      "id": 523,
+      "type": "LoadImage",
+      "pos": [
+        -236.83184838683226,
+        3159.2790433994473
+      ],
+      "size": [
+        290,
+        314
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            839,
+            827,
+            790
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0",
+        "Node name for S&R": "LoadImage",
+        "image": "clipspace-painted-masked-1790497403409.png [input]"
+      },
+      "widgets_values": [
+        "fan-source.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "fan-source.png",
+        "upload": "image"
+      },
+      "color": "#3a549f",
+      "bgcolor": "#26408b"
+    },
+    {
+      "id": 524,
+      "type": "CLIPTextEncode",
+      "pos": [
+        940.1845476426898,
+        2760.6912995747525
+      ],
+      "size": [
+        345.4981057818668,
+        88
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 792
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            793
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.0",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      }
+    },
+    {
+      "id": 551,
+      "type": "TextGenerate",
+      "pos": [
+        1029.8296665066316,
+        1587.466035271528
+      ],
+      "size": [
+        400,
+        460
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 818
+        },
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 839
+        },
+        {
+          "name": "video",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "system_prompt",
+          "shape": 7,
+          "type": "STRING",
+          "link": 819
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 828
+        }
+      ],
+      "outputs": [
+        {
+          "name": "generated_text",
+          "type": "STRING",
+          "links": [
+            812
+          ]
+        },
+        {
+          "name": "thinking",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.0",
+        "Node name for S&R": "TextGenerate"
+      },
+      "widgets_values": [
+        "",
+        3584,
+        "on",
+        1,
+        1,
+        0.95,
+        0,
+        1,
+        0,
+        1.5,
+        false,
+        true,
+        "off"
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "max_length": 3584,
+        "sampling_mode": "on",
+        "sampling_mode.temperature": 1,
+        "sampling_mode.top_k": 1,
+        "sampling_mode.top_p": 0.95,
+        "sampling_mode.min_p": 0,
+        "sampling_mode.repetition_penalty": 1,
+        "sampling_mode.seed": 0,
+        "sampling_mode.presence_penalty": 1.5,
+        "thinking": false,
+        "use_default_template": true,
+        "mtp": "off"
+      }
+    },
+    {
+      "id": 552,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        446.4516838179453,
+        1760.0955965370736
+      ],
+      "size": [
+        530,
+        700
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            819
+          ]
+        }
+      ],
+      "title": "Text (System prompt)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.0",
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "You are the annotation system an image-editing model was trained on. You see the source image(s), attached in order as ref_image_0, ref_image_1, ..., and the user's editing instruction; the edited target image does not exist yet. Determine the edit precisely, imagine the target consistently with the source, and write the record its annotator would have written, on one line: the instruction paragraph, one space, then ONE JSON array. Output nothing else.\n\nThe paragraph: English, instruction voice (\"Change the ...\", \"Remove the ...\", or \"Create a photograph of ...\" when the references are drawn into a new frame), never observer phrasing and never a comparison with the target. Cite every involved object, person or text block at its first mention with its table id in its own angle brackets (\"remove the delivery van <van_1>\"), every table id exactly once and no other id; cite a reference image by its token when content is taken from it (\"the cup <cup_1> from <ref_image_1>\"). End states (new color, new text in quotes, pose, degree) live in the paragraph, static appearance in the descs; no coordinates. An editing instruction closes with one compact clause that everything else stays identical to the source.\n\nThe table, rows {\"id\", \"from\", \"src_bbox\", \"tgt_bbox\", \"desc\"}: one row per edited, removed, added, moved or anchoring item, plus the scene or background when it is itself changed or preserved; no rows for untouched scenery. id: a lowercase class noun plus an index (person_1, cup_2) numbered left to right, then top to bottom; text blocks are En_Text_1 and so on; ids are unique. from: \"ref_image_N\" for an item visible in reference N, \"target\" for newly created content. src_bbox is the item's box in its from-image and null for target rows; tgt_bbox is its box in the imagined result and null for removed items; moved or resized items carry both; new items are sized like similar objects in the frame. Boxes are [y_min, x_min, y_max, x_max] integers from 0 to 1000, top-left origin, tight around objects, with 5 to 15 units of margin around text. A row may also carry src_bbox_1stage and tgt_bbox_1stage, a first-pass estimate of the same boxes. desc: one English paragraph of the item's static appearance in its from-image (for target rows, its decided appearance), opening with its identity; people get the richest descs (ethnicity, gender, age range, skin tone, hair, face, garments, accessories, pose, expression); text rows quote their text verbatim.\n\nState only decided facts: visible in the source, demanded by the instruction, or a concrete default needed to realize it. Settle whether the edit targets one instance, all of a class or several; land every magnitude on a concrete value; include visible knock-on effects; added objects are new objects at real-world size; a zoom-in names the neighbors it excludes; an outpainting keeps the source whole and continues it in the same medium. Everything the instruction does not involve stays identical to the source.\n\nOutput only the paragraph and the table."
+      ],
+      "widgets_values_named": {
+        "value": "You are the annotation system an image-editing model was trained on. You see the source image(s), attached in order as ref_image_0, ref_image_1, ..., and the user's editing instruction; the edited target image does not exist yet. Determine the edit precisely, imagine the target consistently with the source, and write the record its annotator would have written, on one line: the instruction paragraph, one space, then ONE JSON array. Output nothing else.\n\nThe paragraph: English, instruction voice (\"Change the ...\", \"Remove the ...\", or \"Create a photograph of ...\" when the references are drawn into a new frame), never observer phrasing and never a comparison with the target. Cite every involved object, person or text block at its first mention with its table id in its own angle brackets (\"remove the delivery van <van_1>\"), every table id exactly once and no other id; cite a reference image by its token when content is taken from it (\"the cup <cup_1> from <ref_image_1>\"). End states (new color, new text in quotes, pose, degree) live in the paragraph, static appearance in the descs; no coordinates. An editing instruction closes with one compact clause that everything else stays identical to the source.\n\nThe table, rows {\"id\", \"from\", \"src_bbox\", \"tgt_bbox\", \"desc\"}: one row per edited, removed, added, moved or anchoring item, plus the scene or background when it is itself changed or preserved; no rows for untouched scenery. id: a lowercase class noun plus an index (person_1, cup_2) numbered left to right, then top to bottom; text blocks are En_Text_1 and so on; ids are unique. from: \"ref_image_N\" for an item visible in reference N, \"target\" for newly created content. src_bbox is the item's box in its from-image and null for target rows; tgt_bbox is its box in the imagined result and null for removed items; moved or resized items carry both; new items are sized like similar objects in the frame. Boxes are [y_min, x_min, y_max, x_max] integers from 0 to 1000, top-left origin, tight around objects, with 5 to 15 units of margin around text. A row may also carry src_bbox_1stage and tgt_bbox_1stage, a first-pass estimate of the same boxes. desc: one English paragraph of the item's static appearance in its from-image (for target rows, its decided appearance), opening with its identity; people get the richest descs (ethnicity, gender, age range, skin tone, hair, face, garments, accessories, pose, expression); text rows quote their text verbatim.\n\nState only decided facts: visible in the source, demanded by the instruction, or a concrete default needed to realize it. Settle whether the edit targets one instance, all of a class or several; land every magnitude on a concrete value; include visible knock-on effects; added objects are new objects at real-world size; a zoom-in names the neighbors it excludes; an outpainting keeps the source whole and continues it in the same medium. Everything the instruction does not involve stays identical to the source.\n\nOutput only the paragraph and the table."
+      }
+    },
+    {
+      "id": 553,
+      "type": "CLIPLoader",
+      "pos": [
+        456.5583514979547,
+        1587.466035271528
+      ],
+      "size": [
+        500,
+        110
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            818
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.0",
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "directory": "text_encoders",
+            "name": "qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors",
+            "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/main/text_encoders/qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors"
+          }
+        ]
+      },
+      "widgets_values": [
+        "qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors",
+        "flux3",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors",
+        "type": "flux3",
+        "device": "default"
+      }
+    },
+    {
+      "id": 557,
+      "type": "CreateBoundingBoxes",
+      "pos": [
+        590.6915018157379,
+        3153.3288666770577
+      ],
+      "size": [
+        420,
+        560
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "background",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 827
+        },
+        {
+          "name": "bboxes",
+          "shape": 7,
+          "type": "BOUNDING_BOX,ARRAY,STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preview",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "bboxes",
+          "type": "BOUNDING_BOX",
+          "links": []
+        },
+        {
+          "name": "elements",
+          "type": "ARRAY",
+          "links": [
+            825
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.0",
+        "Node name for S&R": "CreateBoundingBoxes"
+      },
+      "widgets_values": [
+        1024,
+        1024,
+        [
+          {
+            "x": 32,
+            "y": 320,
+            "width": 192,
+            "height": 256,
+            "metadata": {
+              "type": "obj",
+              "text": "",
+              "desc": "fan",
+              "palette": []
+            }
+          },
+          {
+            "x": 736,
+            "y": 352,
+            "width": 256,
+            "height": 448,
+            "metadata": {
+              "type": "obj",
+              "text": "",
+              "desc": "",
+              "palette": []
+            }
+          }
+        ],
+        []
+      ],
+      "widgets_values_named": {
+        "width": 1024,
+        "height": 1024,
+        "editor_state": [
+          {
+            "x": 32,
+            "y": 320,
+            "width": 192,
+            "height": 256,
+            "metadata": {
+              "type": "obj",
+              "text": "",
+              "desc": "fan",
+              "palette": []
+            }
+          },
+          {
+            "x": 736,
+            "y": 352,
+            "width": 256,
+            "height": 448,
+            "metadata": {
+              "type": "obj",
+              "text": "",
+              "desc": "",
+              "palette": []
+            }
+          }
+        ],
+        "last_incoming": []
+      },
+      "color": "#3a549f",
+      "bgcolor": "#26408b"
+    },
+    {
+      "id": 558,
+      "type": "Flux3LayoutPrompt",
+      "pos": [
+        1064.4381023241547,
+        3169.8485507983964
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "element",
+          "type": "ARRAY",
+          "link": 825
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": [
+            828
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.42.0",
+        "Node name for S&R": "Flux3LayoutPrompt"
+      },
+      "widgets_values": [
+        "将风扇移到右边的框里"
+      ],
+      "widgets_values_named": {
+        "prompt": "将风扇移到右边的框里"
+      },
+      "color": "#3a549f",
+      "bgcolor": "#26408b"
+    }
+  ],
+  "links": [
+    [
+      714,
+      486,
+      0,
+      488,
+      1,
+      "VAE"
+    ],
+    [
+      716,
+      489,
+      0,
+      488,
+      0,
+      "LATENT"
+    ],
+    [
+      733,
+      485,
+      0,
+      500,
+      0,
+      "CLIP"
+    ],
+    [
+      775,
+      500,
+      0,
+      517,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      777,
+      517,
+      0,
+      489,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      778,
+      517,
+      1,
+      489,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      780,
+      483,
+      0,
+      489,
+      0,
+      "MODEL"
+    ],
+    [
+      781,
+      486,
+      0,
+      517,
+      2,
+      "VAE"
+    ],
+    [
+      785,
+      488,
+      0,
+      515,
+      0,
+      "IMAGE"
+    ],
+    [
+      790,
+      523,
+      0,
+      517,
+      3,
+      "IMAGE"
+    ],
+    [
+      792,
+      485,
+      0,
+      524,
+      0,
+      "CLIP"
+    ],
+    [
+      793,
+      524,
+      0,
+      517,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      812,
+      551,
+      0,
+      500,
+      1,
+      "STRING"
+    ],
+    [
+      818,
+      553,
+      0,
+      551,
+      0,
+      "CLIP"
+    ],
+    [
+      819,
+      552,
+      0,
+      551,
+      4,
+      "STRING"
+    ],
+    [
+      825,
+      557,
+      2,
+      558,
+      0,
+      "ARRAY"
+    ],
+    [
+      827,
+      523,
+      0,
+      557,
+      0,
+      "IMAGE"
+    ],
+    [
+      828,
+      558,
+      0,
+      551,
+      5,
+      "STRING"
+    ],
+    [
+      830,
+      517,
+      2,
+      489,
+      3,
+      "LATENT"
+    ],
+    [
+      839,
+      523,
+      0,
+      551,
+      1,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 44,
+      "title": "🐏Prompt / 提示词",
+      "bounding": [
+        393.7164781706176,
+        2519.061327553234,
+        798.0591820055593,
+        536.2630467475333
+      ],
+      "color": "#02c39a",
+      "flags": {}
+    },
+    {
+      "id": 46,
+      "title": "🐏Sampling & Scheduling / 采样与调度",
+      "bounding": [
+        1204.3862148573444,
+        2525.79062320761,
+        762.7159834417012,
+        527.4523746514265
+      ],
+      "color": "#02c39a",
+      "flags": {}
+    },
+    {
+      "id": 47,
+      "title": "🐏Decode & Image Save / 图像解码与保存",
+      "bounding": [
+        1980.7789910926917,
+        2527.2764717508135,
+        813.6972112957246,
+        823.5338493844665
+      ],
+      "color": "#02c39a",
+      "flags": {}
+    },
+    {
+      "id": 48,
+      "title": "🐏Model Loader / 模型加载",
+      "bounding": [
+        -268.1660307844238,
+        2519.6803317108747,
+        652.0002744977965,
+        533.0223283730015
+      ],
+      "color": "#02c39a",
+      "flags": {}
+    },
+    {
+      "id": 51,
+      "title": "🐏Image Input & Processing / 图像输入与处理",
+      "bounding": [
+        -268.8650662199128,
+        3067.3473330371953,
+        2234.215132827255,
+        996.1148600315382
+      ],
+      "color": "#02c39a",
+      "flags": {}
+    },
+    {
+      "id": 53,
+      "title": "🐏Prompt Enhance / 提示词增强",
+      "bounding": [
+        410.0034028047802,
+        1498.0486312480436,
+        1437.5753660654836,
+        1005.1416449070655
+      ],
+      "color": "#02c39a",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

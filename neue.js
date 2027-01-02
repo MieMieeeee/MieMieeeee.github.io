@@ -192,10 +192,16 @@ const classroom = {
 };
 function printWork(key, ratio, zh, en) {
   const qwen = key.startsWith("qwen-");
-  const id = qwen ? key : "h3-" + key;
-  const model = qwen ? "Qwen Image 2.1" : "MiniMax H3 Image";
-  const source = qwen ? SHOWCASE_ITEMS.find(item => item.model === model) : null;
+  const klein = key.startsWith("klein-");
+  const krea = key.startsWith("krea-");
+  const id = qwen || klein || krea ? key : "h3-" + key;
+  const model = krea ? "Krea-2 Turbo" : klein ? "FLUX.3 Image Klein" : qwen ? "Qwen Image 2.1" : "MiniMax H3 Image";
+  const source = krea ? SHOWCASE_ITEMS.find(item => item.model === "Moody Krea 2") : klein ? {
+    zh: {tutorialUrl: "https://www.bilibili.com/video/BV1ncnZ6nEvZ"},
+    en: {tutorialUrl: "https://www.youtube.com/watch?v=mmKyhpA_3kA"}
+  } : qwen ? SHOWCASE_ITEMS.find(item => item.model === model) : null;
   return {
+    thumbnail: klein || krea ? "assets/thumbs/" + id + ".webp" : undefined,
     type: "image", workId: id, image: "assets/works/" + id + ".webp", model, ratio,
     zh: {title: zh, sub: model, prompt: recipePrompts[id], tutorialUrl: source?.zh.tutorialUrl || "https://www.bilibili.com/video/BV1xty6zHEtA"},
     en: {title: en, sub: model, prompt: recipePrompts[id], tutorialUrl: source?.en.tutorialUrl || "https://www.youtube.com/watch?v=61b_Es9ToqQ"}
@@ -209,9 +215,10 @@ SHOWCASE_ITEMS.unshift(classroom,
 );
 
 function film(key, ratio, zh, en, tutorial = h3Tutorial) {
-  const id = "h3-" + key;
+  const ltx = key.startsWith("ltx-");
+  const id = ltx ? key : "h3-" + key;
   const base = "assets/works/" + id;
-  const model = "MiniMax H3";
+  const model = ltx ? "LTX 2.5" : "MiniMax H3";
   return {
     type: "video", workId: id, model, ratio, image: base + ".webp",
     video: base + ".mp4", previewVideo: base + "-preview.mp4",
@@ -219,17 +226,28 @@ function film(key, ratio, zh, en, tutorial = h3Tutorial) {
     en: {title: en, sub: model, tutorialUrl: tutorial.en}
   };
 }
+const ltxTutorial = {zh: "https://www.bilibili.com/video/BV1w4tJ6eEW9/", en: "https://www.youtube.com/watch?v=f4cBpgGfWd0"};
 SHOWCASE_ITEMS.unshift(
+  film("ltx-dragon", "1920 / 1088", "小龙烤饼干", "The Cookie Dragon", ltxTutorial),
+  printWork("krea-opera", "1024 / 1280", "凤冠红妆", "Peking Opera in Red"),
+  printWork("krea-jelly", "1 / 1", "水母微光", "Jellyfish Glow"),
+  film("ltx-moon", "1024 / 1024", "月球小羊", "A Lamb on the Moon", ltxTutorial),
+  printWork("krea-airship", "1344 / 768", "穿越雷云", "Through the Storm"),
+  film("ltx-manta", "1920 / 1088", "深蓝相遇", "A Manta Encounter", ltxTutorial),
   film("summer", "864 / 480", "从山坡到海边", "From Hilltop to Sea", officeCatsTutorial),
+  printWork("klein-lantern", "896 / 1152", "一盏纸灯", "Lantern Glow"),
   film("catfish", "544 / 960", "掌心里的猫鱼", "A Catfish in the Palm"),
   printWork("sunhat", "3552 / 4736", "柠檬黄的风", "A Breeze in Lemon Yellow"),
   film("forest", "864 / 480", "咪花森林奇遇", "The Catflower Forest", officeCatsTutorial),
+  printWork("klein-bird", "1 / 1", "枝头小雀", "A Bird on a Branch"),
   printWork("qwen-leopard", "2176 / 1440", "岩上雪豹", "Snow Leopard on the Ridge"),
   film("kungfu", "960 / 544", "屋脊上的功夫猫", "Rooftop Kung Fu"),
+  printWork("klein-pavilion", "1280 / 720", "云山孤亭", "Pavilion in the Mist"),
   printWork("nodegraph", "1 / 1", "NODE GRAPH 封面", "NODE GRAPH Cover"),
   film("family", "864 / 480", "小猫的回答", "The Kitten’s Answer", officeCatsTutorial),
   printWork("qwen-twilight", "1440 / 2560", "海崖暮色", "Twilight on the Cliff"),
   film("dinner", "480 / 864", "和爸爸吃饭", "Dinner with Dad"),
+  printWork("klein-bakery", "1280 / 720", "面包刚出炉", "Fresh Bread"),
   film("miki", "960 / 544", "MIKI 的剪贴世界", "MIKI in Collage"),
   printWork("farm", "3360 / 5024", "牧场合影", "Farm Portrait"),
   film("durian", "736 / 1152", "榴莲从天而降", "A Flying Durian")
@@ -1567,7 +1585,15 @@ const workRatios = {
   "assets/works/relayvsr-2x.webp": "720 / 720"
 };
 
-function buildWorkCard(item, isClone, {showRecipeLabel = true} = {}) {
+const galleryPosters = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (!isIntersecting || !target.isConnected) continue;
+    target.poster = target.dataset.poster;
+    galleryPosters.unobserve(target);
+  }
+}, {rootMargin:"320px"});
+
+function buildWorkCard(item, isClone, {showRecipeLabel = true, deferPoster = false} = {}) {
   const info = item[language];
   const isVideo = item.type === "video";
   const card = document.createElement(item.recipeUrl ? "a" : "button");
@@ -1590,8 +1616,8 @@ function buildWorkCard(item, isClone, {showRecipeLabel = true} = {}) {
   const objPos = item.pos ? ` style="object-position:${item.pos}"` : "";
   const previewSrc = info.video || item.previewVideo;
   const mediaMarkup = previewSrc
-    ? `<video src="${previewSrc}" poster="${item.image}"${objPos} muted loop playsinline preload="none"></video>`
-    : `<img src="${item.image}" alt="${info.title}"${objPos} loading="lazy" draggable="false">`;
+    ? `<video src="${previewSrc}" ${deferPoster ? "data-poster" : "poster"}="${item.image}"${objPos} muted loop playsinline preload="none"></video>`
+    : `<img src="${item.thumbnail || item.image}" alt="${info.title}"${objPos} loading="lazy" draggable="false">`;
 
   card.innerHTML = `
     <div class="work-media">
@@ -1658,10 +1684,15 @@ function renderGallery(works) {
   const all = document.querySelector("#showcase .all-works");
   all.textContent = language === "zh" ? "查看全部" : "View all";
   galleryTrack.innerHTML = "";
-  items.forEach(item => galleryTrack.appendChild(buildWorkCard(item, false)));
+  const featured = items.map(item => ["h3-sunhat", "h3-gongbi"].includes(item.recipeId)
+    ? {...item, recipeUrl: item.recipeUrl, ratio: item.ratio || workRatios[item.image],
+      image: "assets/thumbs/" + item.recipeId + ".webp"} : item);
+  galleryPosters.disconnect();
+  featured.forEach(item => galleryTrack.appendChild(buildWorkCard(item, false, {deferPoster:true})));
   if (!motionReduced.matches) {
-    items.forEach(item => galleryTrack.appendChild(buildWorkCard(item, true)));
+    featured.forEach(item => galleryTrack.appendChild(buildWorkCard(item, true, {deferPoster:true})));
   }
+  galleryTrack.querySelectorAll("video[data-poster]").forEach(video => galleryPosters.observe(video));
   galleryTrack.scrollLeft = 0;
   pauseGalleryBriefly(9000);
 }
